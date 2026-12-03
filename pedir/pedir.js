@@ -21,9 +21,28 @@
   async function cargar() {
     // Sin ?local, o un local que aún no pide por aquí: pantalla "elige tu local".
     // Los que siguen en Last App mandan a su tienda de Last App.
-    let propios = [];
-    try { propios = await api.localesConPedidos(); } catch (e) { /* sin lista: sólo enlaces de fuera */ }
+    // Rápido: todo se pide a la vez (antes eran dos rondas seguidas a Supabase) y, mientras
+    // llega, se enseña la última carta guardada en este móvil. Al llegar la de verdad se repinta.
+    const CLAVE_CACHE = 'op-cache-carta-' + LOCAL;
+    const pPropios = api.localesConPedidos().catch(() => []);
+    const pDatos = LOCAL ? Promise.all([api.carta(LOCAL), api.local(LOCAL), api.agotados(LOCAL)]) : null;
+    if (pDatos) pDatos.catch(() => {});
+    let deCache = false;
+    if (LOCAL && !DEMO) {
+      try {
+        const c = JSON.parse(localStorage.getItem(CLAVE_CACHE));
+        if (c && c.carta && c.local && c.local.acepta_pedidos) {
+          carta = c.carta; local = c.local; agotados = new Set(c.agotados || []); idx = indexar(carta);
+          $('#nombre-local').textContent = local.nombre.replace(/^Órale Padre\s*/, '') || local.nombre;
+          carrito = carrito.filter(l => idx.prod.has(l.producto));
+          pintaEstado(); pintaCarta(); pintaBarra(); pintaPagos(); deCache = true;
+        }
+      } catch (e) { deCache = false; }
+    }
+    const propios = (await pPropios) || [];
     if (!propios.some(l => l.id === LOCAL && l.acepta_pedidos)) {
+      if (deCache && !propios.length) { /* sin conexión con la lista: se queda la carta guardada */ return; }
+      try { localStorage.removeItem(CLAVE_CACHE); } catch (e) {}
       const d = LOCAL ? window.OPL.destino(LOCAL, 'pedir', propios) : null;
       if (d && d.tipo === 'fuera') { location.replace(d.url); return; }
       $('#vista-carta').hidden = true; $('#vista-elegir').hidden = false; $('#cambiar-local').hidden = true;
@@ -33,8 +52,10 @@
     }
     try { localStorage.setItem('op-local', LOCAL); } catch (e) {}
     try {
-      [carta, local, agotados] = await Promise.all([api.carta(LOCAL), api.local(LOCAL), api.agotados(LOCAL)]);
+      [carta, local, agotados] = await pDatos;
+      try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ carta, local, agotados: [...agotados] })); } catch (e) {}
     } catch (e) {
+      if (deCache) return;   // se queda la guardada; el pedido se valida igualmente en el servidor
       $('#carta').innerHTML = '<p class="error">No hemos podido cargar la carta. Recarga la página o llámanos.</p>';
       return;
     }
@@ -75,9 +96,9 @@
         ${c.dias ? `<p class="cat-nota">Solo hoy y los ${diasTxt(c.dias)}.</p>` : ''}
         ${c.productos.map(id => idx.prod.get(id)).filter(web).map(tarjeta).join('')}
       </section>`).join('');
-    $('#carta').addEventListener('click', e => {
+    $('#carta').onclick = e => {   // onclick (no addEventListener): pintaCarta se llama más de una vez
       const b = e.target.closest('[data-prod]'); if (b && !b.disabled) abreProducto(b.dataset.prod);
-    });
+    };
     vigilaCategorias();
   }
   function diasTxt(d) {
