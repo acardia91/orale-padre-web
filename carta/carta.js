@@ -14,18 +14,29 @@
 
   arrancar();
   async function arrancar() {
-    let propios = [];
-    try { propios = await api.localesConPedidos(); } catch (e) {}
+    // Todo a la vez (antes, dos rondas seguidas) y la última carta guardada se ve al instante.
+    const CLAVE = 'op-cache-cartaqr-' + LOCAL;
+    const pPropios = api.localesConPedidos().catch(() => []);
+    const pDatos = LOCAL ? Promise.all([api.local(LOCAL), api.carta(LOCAL), api.agotados(LOCAL).catch(() => new Set())]) : null;
+    if (pDatos) pDatos.catch(() => {});
+    let deCache = false;
+    if (LOCAL && !demo) {
+      try { const c = JSON.parse(localStorage.getItem(CLAVE)); if (c && c.local && c.carta) { pinta(c.local, c.carta, new Set(c.agotados || [])); deCache = true; } } catch (e) { deCache = false; }
+    }
+    const propios = (await pPropios) || [];
+    if (deCache && !propios.length) return;
     if (!LOCAL || !propios.some(l => l.id === LOCAL)) {
+      try { localStorage.removeItem(CLAVE); } catch (e) {}
       $('#vista-carta').hidden = true; $('#vista-elegir').hidden = false;
       $('#elegir').innerHTML = propios.length ? propios.map(l => `<p><a class="btn" style="display:block;text-decoration:none;text-align:center" href="?local=${esc(l.id)}${demo}">${esc(l.nombre.replace(/^Órale Padre\s*/, ''))}</a></p>`).join('')
         : '<p>Ahora mismo no podemos cargar la carta. <a href="/">Ver la web</a></p>';
       return;
     }
     try {
-      const [local, carta, agotados] = await Promise.all([api.local(LOCAL), api.carta(LOCAL), api.agotados(LOCAL).catch(() => new Set())]);
+      const [local, carta, agotados] = await pDatos;
       pinta(local, carta, agotados);
-    } catch (e) { $('#carta').innerHTML = '<p class="error">No hemos podido cargar la carta. Prueba otra vez en un momento.</p>'; }
+      try { localStorage.setItem(CLAVE, JSON.stringify({ local, carta, agotados: [...agotados] })); } catch (e) {}
+    } catch (e) { if (deCache) return; $('#carta').innerHTML = '<p class="error">No hemos podido cargar la carta. Prueba otra vez en un momento.</p>'; }
   }
 
   function pinta(local, carta, agotados) {
