@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Órale Padre Tomares</title>
+<meta name="description" content="La carta de Órale Padre Tomares: tacos de uno en uno, burritos, nachos y salsas de suave a peligro. Pide desde tu mesa o recoge en ventanilla.">
+<meta name="theme-color" content="#F3EBDD">
+<link rel="canonical" href="https://www.oralepadre.com/tomares/carta/">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://pnpmigcbqgcggtkfkqeh.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;125,400;125,700;125,800&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="carta.css?v=20261205d">
+</head>
+<body>
+<a class="saltar" href="#carta">Saltar a la carta</a>
+<div class="hola" id="hola" role="dialog" aria-modal="true" aria-labelledby="hola-tit" hidden></div>
+
+<header class="cab">
+  <div class="cab-fila">
+    <a class="logo" href="/" aria-label="Órale Padre, web principal"><b>ÓRALE</b><span>PADRE</span></a>
+    <span class="cab-local" id="cab-modo">Tomares</span>
+    <button class="idioma" id="idioma" type="button" aria-label="Change language to English">EN</button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Secciones de la carta"></nav>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtros"></div>
+</header>
+
+<p class="aviso-modo" id="aviso-modo" hidden></p>
+<main id="carta" class="carta" aria-live="polite"><p class="cargando">Cargando la carta…</p></main>
+
+<footer class="pie" id="pie"></footer>
+
+<div class="ronda" id="barra" hidden></div>
+<nav class="pie-fijo" id="pie-fijo" aria-label="Contacto"></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre"></dialog>
+<dialog class="ficha" id="dlg-alerg" aria-labelledby="alerg-titulo"></dialog>
+<dialog class="ficha" id="dlg-pedido" aria-labelledby="pedido-titulo"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/pedir/api.js"></script>
+<script src="carta.js?v=20261205d"></script>
+</body>
+</html>

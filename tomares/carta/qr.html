@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR de la carta · Órale Padre Tomares</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;125,400;125,700;125,800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{--crema:#F3EBDD;--tinta:#1A1414;--burdeos:#7A1F2B}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:#d9d2c6;color:var(--tinta);font:15px/1.4 'Courier Prime',monospace}
+  .barra{max-width:900px;margin:0 auto;padding:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .barra h1{flex-basis:100%;margin:0 0 4px;font:800 22px 'Archivo';font-stretch:125%;text-transform:uppercase}
+  .barra p{flex-basis:100%;margin:0 0 6px}
+  .barra button{min-height:46px;padding:0 18px;border:1px solid var(--tinta);background:var(--tinta);color:var(--crema);font:700 13px 'Archivo';font-stretch:125%;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+  .barra code{background:#fff;padding:2px 6px}
+  .hoja{background:#fff;margin:0 auto 30px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  .a4{width:210mm;height:297mm;padding:12mm 18mm;display:grid;grid-template-columns:repeat(2,70mm);grid-auto-rows:70mm;gap:14mm 20mm;justify-content:center;align-content:start}
+  .a5{width:148mm;height:210mm}
+
+  /* Pegatina 7 × 7 cm */
+  .peg{width:70mm;height:70mm;background:var(--crema);outline:.2mm dashed #b9ad9a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;padding:4mm}
+  .peg .qr{width:44mm;height:44mm}
+  .peg .txt{font:800 9pt 'Archivo';font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.1}
+  .peg .logo{font:400 8pt 'Archivo';font-stretch:125%;letter-spacing:.04em}
+
+  /* Cartel A5 */
+  .cartel{width:148mm;height:210mm;background:var(--crema);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16mm 14mm 14mm;text-align:center}
+  .cartel .logo{font:400 22pt 'Archivo';font-stretch:125%;letter-spacing:.03em}
+  .cartel h2{margin:0;font:800 26pt/1 'Archivo';font-stretch:125%;text-transform:uppercase;color:var(--burdeos)}
+  .cartel .qr{width:92mm;height:92mm}
+  .cartel p{margin:0;font-size:11pt}
+  .cartel .linea{width:100%;border-top:1px solid var(--tinta);padding-top:4mm;display:flex;justify-content:space-between;font:700 8.5pt 'Archivo';font-stretch:125%;text-transform:uppercase;letter-spacing:.06em}
+  .logo b{font-weight:800}
+
+  /* QR con el logo en el centro (corrección de errores alta) */
+  .qr{position:relative}
+  .qr svg{width:100%;height:100%;display:block}
+  .qr .centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;height:22%;background:var(--crema);display:grid;place-items:center;border:.4mm solid var(--crema)}
+  .qr .centro span{font:800 1em/1 'Archivo';font-stretch:125%;color:var(--tinta);letter-spacing:-.02em}
+  .peg .qr .centro span{font-size:8pt}
+  .cartel .qr .centro span{font-size:17pt}
+
+  @media print{
+    body{background:none}
+    .barra{display:none}
+    .hoja{box-shadow:none;margin:0}
+    body:not(.imp-a4) #h-a4, body:not(.imp-a5) #h-a5{display:none}
+  }
+</style>
+<style id="tam-pagina"></style>
+</head>
+<body>
+<div class="barra">
+  <h1>QR de la carta · Tomares</h1>
+  <p>QR de autoservicio: se pide desde el móvil y se recoge en ventanilla. Pegatinas de 7 × 7 cm (6 por A4) y cartel A5 para la ventanilla. Los QR de cada mesa (sala y terraza), que mandan el pedido a la cuenta de la mesa, se sacan desde el TPV con el botón «QR». Imprime al 100 %, sin «ajustar a la página», en papel adhesivo para las pegatinas.</p>
+  <button type="button" data-imp="a4">Imprimir pegatinas (A4)</button>
+  <button type="button" data-imp="a5">Imprimir cartel de ventanilla (A5)</button>
+</div>
+
+<div class="hoja a4" id="h-a4"></div>
+<div class="hoja a5" id="h-a5"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(() => {
+  const BASE = 'https://www.oralepadre.com/tomares/carta/';
+  const svgQR = url => {
+    const q = qrcode(0, 'H'); q.addData(url); q.make();
+    const n = q.getModuleCount(), m = 2; let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR: ${url}"><path fill="#1A1414" d="${d}"/></svg>`;
+  };
+  const qr = url => `<div class="qr">${svgQR(url)}<div class="centro"><span>ÓP</span></div></div>`;
+  const logo = '<span class="logo"><b>ÓRALE</b>PADRE</span>';
+
+  const peg = `<div class="peg">${qr(BASE + '?src=ventanilla')}<div class="txt">Escanea, pide y recoge en ventanilla</div>${logo}</div>`;
+  document.getElementById('h-a4').innerHTML = peg.repeat(6);
+  document.getElementById('h-a5').innerHTML = `<div class="cartel">${logo}<h2>Escanea, pide y recoge</h2>${qr(BASE + '?src=ventanilla')}
+    <p>Pide desde el móvil y te avisamos en la ventanilla.<br>Tacos de uno en uno, burritos y salsas de suave a peligro.</p>
+    <div class="linea"><span>@orale_padre</span><span>Tomares</span><span>oralepadre.com</span></div></div>`;
+
+  document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => {
+    const t = b.dataset.imp;
+    document.body.className = 'imp-' + t;
+    document.getElementById('tam-pagina').textContent = `@page{size:${t === 'a4' ? 'A4' : 'A5'};margin:0}`;
+    setTimeout(() => print(), 50);
+  });
+})();
+</script>
+</body>
+</html>
