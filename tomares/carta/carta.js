@@ -458,7 +458,7 @@
              : ['Pides desde aquí', 'Lo mandas a cocina con un toque y te avisamos con tu número para que lo recojas en la ventanilla.'],
         ['Salsas de suave a peligro', 'Cuatro niveles. La Verde mexicana va bajo tu responsabilidad.']
       ],
-      exp: 'Así funciona', picTit: '¿Cómo de picante vas hoy?', pic: ['Nada', 'Un poco', 'A tope'],
+      carta: 'La carta', exp: 'Así funciona', picTit: '¿Cómo de picante vas hoy?', pic: ['Nada', 'Un poco', 'A tope'],
       picRes: ['Te marcamos lo que no pica.', 'Busca los pimientos burdeos.', 'Valiente. Prueba la Verde mexicana.'],
       alerg: '¿Alguna alergia? Márcala aquí', entrar: () => puedePedir() ? 'Empezar a pedir' : 'Ver la carta', saltar: 'Saltar',
       cinta: ['Tacos de uno en uno', 'Crazy burritos', 'Salsas de suave a peligro', '#LaBabaHastaElSuelo'], ant: 'Anterior', sig: 'Siguiente'
@@ -473,7 +473,7 @@
              : ['Order from here', "Send it to the kitchen with one tap and we'll call your number at the pick-up window."],
         ['Salsas from mild to danger', 'Four levels. The Verde mexicana is at your own risk.']
       ],
-      exp: 'How it works', picTit: 'How spicy are you feeling?', pic: ['Not at all', 'A little', 'Bring it'],
+      carta: 'The menu', exp: 'How it works', picTit: 'How spicy are you feeling?', pic: ['Not at all', 'A little', 'Bring it'],
       picRes: ["We'll highlight what's not spicy.", 'Look for the burgundy chillies.', 'Brave. Try the Verde mexicana.'],
       alerg: 'Any allergies? Tick them here', entrar: () => puedePedir() ? 'Start ordering' : 'See the menu', saltar: 'Skip',
       cinta: ['Tacos one at a time', 'Crazy burritos', 'Salsas from mild to danger', '#LaBabaHastaElSuelo'], ant: 'Previous', sig: 'Next'
@@ -486,7 +486,8 @@
     el.innerHTML = `<div class="hola-in">
       <div class="hola-sup"><span class="logo"><b>ÓRALE</b><span>PADRE</span></span><span class="hola-btns"><button type="button" class="idioma" data-hola-lang aria-label="${esc(t('lang'))}">${esc(t('langBtn'))}</button><button type="button" class="hola-saltar" data-hola-fin>${esc(h.saltar)}</button></span></div>
       <p class="hola-saludo">${esc(h.saludo(hora))}.</p>
-      <h1 id="hola-tit" class="hola-tit"><span>Órale,</span><span>padre.</span></h1>
+      <p class="hola-carta">${esc(h.carta)}</p>
+      <h1 id="hola-tit" class="hola-tit"><span>Órale</span><span>Padre</span><span>Tacos.</span></h1>
       <p class="hola-donde">${esc(h.donde())}</p>
       <div class="hola-cinta" aria-hidden="true"><div>${cinta}${cinta}</div></div>
       <section class="hola-exp" aria-label="${esc(h.exp)}"><div class="hola-exp-cab"><h2>${esc(h.exp)}</h2>

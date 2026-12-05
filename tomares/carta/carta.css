@@ -260,3 +260,9 @@ body.con-hola{overflow:hidden}
 .mesa-acc button,.mesa-acc a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--burdeos);background:var(--burdeos);color:var(--crema);font:800 12.5px var(--titulo);font-stretch:125%;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;cursor:pointer}
 .mesa-acc a{background:none;color:var(--burdeos)}
 .mesa-acc button:disabled{opacity:.5}
+/* Bienvenida: «La carta» bien visible encima del nombre */
+.hola-carta{display:inline-block;margin:18px 0 0;padding:8px 14px 7px;background:var(--burdeos);color:var(--crema);font-family:var(--titulo);font-stretch:125%;font-weight:800;font-size:clamp(20px,6vw,30px);line-height:1;text-transform:uppercase;letter-spacing:.08em}
+.hola-carta+.hola-tit{margin-top:14px}
+.hola-tit span:nth-child(2){color:var(--burdeos)}
+.hola.visible .hola-carta{animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+.hola.visible .hola-tit span:nth-child(3){animation-delay:.2s}
