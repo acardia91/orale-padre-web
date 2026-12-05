@@ -255,3 +255,8 @@ body.con-hola{overflow:hidden}
 .prod.con-foto .prod-top{flex-wrap:wrap;gap:3px 10px}
 .prod.con-foto .prod-nombre{flex-basis:100%;overflow-wrap:anywhere}
 .prod.con-foto .puntos{display:none}
+/* Mesa: llamar al camarero / mi cuenta, siempre visibles */
+.mesa-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mesa-acc button,.mesa-acc a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--burdeos);background:var(--burdeos);color:var(--crema);font:800 12.5px var(--titulo);font-stretch:125%;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;cursor:pointer}
+.mesa-acc a{background:none;color:var(--burdeos)}
+.mesa-acc button:disabled{opacity:.5}

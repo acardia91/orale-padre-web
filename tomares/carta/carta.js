@@ -34,6 +34,8 @@
       avisoMesa: m => `Estás pidiendo para la ${m}. Lo que envíes va a cocina y a la cuenta de tu mesa.`,
       avisoVent: 'Pide desde aquí y recógelo en la ventanilla cuando te avisemos.',
       sinPedidosMesa: 'Mira la carta y, cuando quieras, pide al camarero.',
+      qrMal: 'Este código QR ya no vale. Pide ayuda al camarero; mientras, aquí tienes la carta.',
+      llamar: 'Llamar al camarero', miCuenta: 'Mi cuenta / pedir la cuenta', avisado: 'Hemos avisado al camarero: ya viene.',
       cerradoVent: 'Mira la carta con calma y pide en la ventanilla.',
       tuNombre: 'Tu nombre', tuNombrePh: 'Para saber de quién es', tel: 'Teléfono', email: 'Email (opcional, para el recibo)',
       notas: 'Notas para cocina (opcional)', enviarMesa: 'Enviar a cocina', enviarVent: 'Hacer pedido',
@@ -61,6 +63,8 @@
       avisoMesa: m => `You're ordering for ${m}. What you send goes to the kitchen and to your table's bill.`,
       avisoVent: "Order here and pick it up at the window when we call you.",
       sinPedidosMesa: 'Browse the menu and order with your server.',
+      qrMal: "This QR code is no longer valid. Please ask your server; meanwhile, here's the menu.",
+      llamar: 'Call the server', miCuenta: 'My bill / ask for the bill', avisado: "We've let your server know: they're on their way.",
       cerradoVent: 'Browse the menu and order at the window.',
       tuNombre: 'Your name', tuNombrePh: 'So we know whose it is', tel: 'Phone', email: 'Email (optional, for the receipt)',
       notas: 'Notes for the kitchen (optional)', enviarMesa: 'Send to kitchen', enviarVent: 'Place order',
@@ -124,11 +128,13 @@
   const guarda = () => ls(CLAVE, pedido);
 
   /* ---------- Carga ---------- */
+  let errMesa = null;   // si el QR de mesa no vale (caducado, mesa borrada…), el mensaje del servidor
+  const urlCuenta = () => `/mesa/?l=${LOCAL}&m=${encodeURIComponent(MESA.m)}&k=${encodeURIComponent(MESA.k)}&cuenta=1${DEMO ? '&demo' : ''}`;
   async function cargar() {
     $('#carta').innerHTML = `<p class="cargando">${esc(t('cargando'))}</p>`;
     try {
       [carta, local, agotados, info] = await Promise.all([api.carta(LOCAL), api.local(LOCAL), api.agotados(LOCAL),
-        MESA ? api.mesaQR(LOCAL, MESA.m, MESA.k).catch(() => null) : null]);
+        MESA ? api.mesaQR(LOCAL, MESA.m, MESA.k).catch(e => { const m = String(mensajeError(e) || ''); errMesa = m ? m[0].toUpperCase() + m.slice(1) : null; return null; }) : null]);
     } catch (err) { console.error(err); $('#carta').innerHTML = `<p class="cargando">${esc(t('error'))}</p>`; return; }
     idx = indexar(carta);
     CATS = carta.categorias.filter(c => c.carta_sala && !c.oculta && c.solo !== (MESA ? 'recoger' : 'local'));
@@ -147,7 +153,9 @@
     const bI = $('#idioma'); bI.textContent = t('langBtn'); bI.setAttribute('aria-label', t('lang'));
     $('#cab-modo').textContent = MESA ? (info ? info.mesa : 'Tomares') : (SRC === 'ventanilla' ? t('ventanilla') : 'Tomares');
     const av = $('#aviso-modo');
-    av.textContent = MESA ? (info && info.pedidos ? t('avisoMesa')(info.mesa) : t('sinPedidosMesa')) : (puedePedir() ? t('avisoVent') : t('cerradoVent'));
+    av.textContent = MESA ? (!info ? (errMesa || t('qrMal')) : info.pedidos ? t('avisoMesa')(info.mesa) : t('sinPedidosMesa')) : (puedePedir() ? t('avisoVent') : t('cerradoVent'));
+    // Llamar al camarero y pedir la cuenta: siempre a mano en la mesa, se pueda pedir o no desde el móvil.
+    if (MESA && info) av.insertAdjacentHTML('beforeend', `<span class="mesa-acc"><button type="button" data-avisar="camarero">${esc(t('llamar'))}</button><a href="${esc(urlCuenta())}">${esc(t('miCuenta'))}</a></span>`);
     av.hidden = !MESA && SRC !== 'ventanilla' && !puedePedir();
     const secs = CATS.filter(c => vivos(c).length);
     $('#tabs').innerHTML = secs.map((c, i) => `<a href="#s-${esc(c.clave)}" data-s="${esc(c.clave)}"${i ? '' : ' aria-current="true"'}>${esc(catTxt(c, 'nombre'))}</a>`).join('');
@@ -349,7 +357,7 @@
       if (MESA) {
         const r = await api.pedirEnMesa(LOCAL, MESA.m, MESA.k, lineas, f.notas, f.nombre);
         pedido = []; guarda(); $('#dlg-pedido').close(); pintar();
-        toast(t('marchando')(r.numero, euro(r.total)), `/mesa/?l=${LOCAL}&m=${encodeURIComponent(MESA.m)}&k=${encodeURIComponent(MESA.k)}&cuenta=1${DEMO ? "&demo" : ""}`, t("verCuenta"));
+        toast(t('marchando')(r.numero, euro(r.total)), urlCuenta(), t("verCuenta"));
       } else {
         const fs = franjas(local);
         if (!fs.length) throw new Error('CERRADO');
@@ -520,6 +528,13 @@
 
   /* ---------- Aviso flotante ---------- */
   let tT;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-avisar]'); if (!b || !MESA) return;
+    b.disabled = true;
+    try { await api.avisarMesa(LOCAL, MESA.m, MESA.k, b.dataset.avisar); toast(t('avisado')); }
+    catch (ex) { toast(mensajeError(ex)); }
+    setTimeout(() => { b.disabled = false; }, 30000);
+  });
   function toast(txt, href, enlace) {
     const el = $('#toast');
     el.innerHTML = esc(txt) + (href ? ` <a href="${esc(href)}">${esc(enlace)}</a>` : '');

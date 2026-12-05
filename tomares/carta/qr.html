@@ -55,7 +55,7 @@
 <body>
 <div class="barra">
   <h1>QR de la carta · Tomares</h1>
-  <p>QR de autoservicio: se pide desde el móvil y se recoge en ventanilla. Pegatinas de 7 × 7 cm (6 por A4) y cartel A5 para la ventanilla. Los QR de cada mesa (sala y terraza), que mandan el pedido a la cuenta de la mesa, se sacan desde el TPV con el botón «QR». Imprime al 100 %, sin «ajustar a la página», en papel adhesivo para las pegatinas.</p>
+  <p>QR de autoservicio: abre la carta en el móvil (cuando se activen los pedidos desde el QR, también se podrá pedir y recoger en ventanilla). Pegatinas de 7 × 7 cm (6 por A4) y cartel A5 para la ventanilla. Los QR de cada mesa (sala y terraza), que mandan el pedido a la cuenta de la mesa, se sacan desde el TPV con el botón «QR». Imprime al 100 %, sin «ajustar a la página», en papel adhesivo para las pegatinas.</p>
   <button type="button" data-imp="a4">Imprimir pegatinas (A4)</button>
   <button type="button" data-imp="a5">Imprimir cartel de ventanilla (A5)</button>
 </div>
@@ -76,10 +76,10 @@
   const qr = url => `<div class="qr">${svgQR(url)}<div class="centro"><span>ÓP</span></div></div>`;
   const logo = '<span class="logo"><b>ÓRALE</b>PADRE</span>';
 
-  const peg = `<div class="peg">${qr(BASE + '?src=ventanilla')}<div class="txt">Escanea, pide y recoge en ventanilla</div>${logo}</div>`;
+  const peg = `<div class="peg">${qr(BASE + '?src=ventanilla')}<div class="txt">Escanea y mira la carta</div>${logo}</div>`;
   document.getElementById('h-a4').innerHTML = peg.repeat(6);
-  document.getElementById('h-a5').innerHTML = `<div class="cartel">${logo}<h2>Escanea, pide y recoge</h2>${qr(BASE + '?src=ventanilla')}
-    <p>Pide desde el móvil y te avisamos en la ventanilla.<br>Tacos de uno en uno, burritos y salsas de suave a peligro.</p>
+  document.getElementById('h-a5').innerHTML = `<div class="cartel">${logo}<h2>Escanea la carta</h2>${qr(BASE + '?src=ventanilla')}
+    <p>Mírala con calma en el móvil y pide en la ventanilla.<br>Tacos de uno en uno, burritos y salsas de suave a peligro.</p>
     <div class="linea"><span>@orale_padre</span><span>Tomares</span><span>oralepadre.com</span></div></div>`;
 
   document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => {
