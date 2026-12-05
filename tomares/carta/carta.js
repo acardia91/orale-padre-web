@@ -453,7 +453,7 @@
       donde: () => MESA && info ? `Estás en la ${info.mesa}` : SRC === 'ventanilla' ? 'Estás en la ventanilla' : 'Bienvenido a Tomares',
       pasos: () => [
         ['Tacos de uno en uno', 'Mézclalos como quieras. Si vienes a comer, pide 3 o 4. Y si te quedas con hambre, otra ronda.'],
-        !puedePedir() ? ['Mira, elige y pide', MESA ? 'Echa un ojo a la carta con calma y, cuando lo tengas, pídeselo al camarero.' : 'Echa un ojo a la carta con calma y pide en la ventanilla.']
+        !puedePedir() ? ['Mira, elige y pide', MESA ? 'Echa un ojo a la carta con calma y, cuando lo tengas, pídeselo al camarero.' : SRC === 'ventanilla' ? 'Echa un ojo a la carta con calma y pide en la ventanilla.' : 'Echa un ojo a la carta con calma y, cuando lo tengas, pídenoslo.']
         : MESA ? ['Pides desde aquí', 'Lo mandas a cocina con un toque y te lo llevamos a la mesa. Pagas cuando quieras, desde el móvil o al camarero.']
              : ['Pides desde aquí', 'Lo mandas a cocina con un toque y te avisamos con tu número para que lo recojas en la ventanilla.'],
         ['Salsas de suave a peligro', 'Cuatro niveles. La Verde mexicana va bajo tu responsabilidad.']
@@ -468,7 +468,7 @@
       donde: () => MESA && info ? `You're at ${info.mesa}` : SRC === 'ventanilla' ? "You're at the pick-up window" : 'Welcome to Tomares',
       pasos: () => [
         ['Tacos, one at a time', 'Mix them however you like. Eating a full meal? Go for 3 or 4. Still hungry? Another round.'],
-        !puedePedir() ? ['Browse, choose, order', MESA ? 'Take your time with the menu and order with your server when ready.' : 'Take your time with the menu and order at the window.']
+        !puedePedir() ? ['Browse, choose, order', MESA ? 'Take your time with the menu and order with your server when ready.' : SRC === 'ventanilla' ? 'Take your time with the menu and order at the window.' : 'Take your time with the menu and order when you are ready.']
         : MESA ? ['Order from here', "Send it to the kitchen with one tap and we'll bring it to your table. Pay whenever you like, on your phone or with your server."]
              : ['Order from here', "Send it to the kitchen with one tap and we'll call your number at the pick-up window."],
         ['Salsas from mild to danger', 'Four levels. The Verde mexicana is at your own risk.']
