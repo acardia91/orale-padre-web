@@ -122,7 +122,7 @@
   const enLocal = !!MESA;
   const unitario = l => precioLinea(idx, l, enLocal);
   const precio = p => enLocal && Number.isInteger(p.precio_local) ? p.precio_local : p.precio;
-  const esTaco = p => p && Array.isArray(p.grupos) && COSTRA && p.grupos.includes(COSTRA.g) && !!p.tramo;
+  const esTaco = p => p && !!p.tramo;
   // Un solo interruptor (admin → Local → «Pedidos desde el QR») abre o cierra los pedidos desde esta carta, en mesa y en ventanilla.
   const puedePedir = () => MESA ? !!(info && info.pedidos) : !!(local && local.qr_pedidos !== false && local.acepta_pedidos && franjas(local).length);
   const guarda = () => ls(CLAVE, pedido);
@@ -139,7 +139,8 @@
     idx = indexar(carta);
     CATS = carta.categorias.filter(c => c.carta_sala && !c.oculta && c.solo !== (MESA ? 'recoger' : 'local'));
     const gc = carta.grupos.find(g => /costra/i.test(g.nombre) && g.opciones.length === 1);
-    COSTRA = gc ? { g: gc.id, o: gc.opciones[0].id, precio: gc.opciones[0].precio } : null;
+    // La costra solo sale si algún taco la lleva en el TPV (hoy no: se quitó el 5/12).
+    COSTRA = gc && carta.productos.some(p => p.tramo && (p.grupos || []).includes(gc.id)) ? { g: gc.id, o: gc.opciones[0].id, precio: gc.opciones[0].precio } : null;
     pedido = pedido.filter(l => idx.prod.has(l.producto));
     pintar();
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
