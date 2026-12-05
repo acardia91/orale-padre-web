@@ -23,7 +23,7 @@
     es: {
       cargando: 'Cargando la carta…', error: 'No hemos podido cargar la carta. Recarga la página o pídele la carta al equipo.',
       sinPicante: 'Sin picante', veggie: 'Vegetariano · Vegano', alergenos: 'Alérgenos',
-      pica: ['', 'Pica un poco', 'Pica'], vegetariano: 'Vegetariano', vegano: 'Vegano', pregunta: 'Pregunta al equipo',
+      pica: ['', 'Pica un poco', 'Pica'], vegetariano: 'Vegetariano', vegano: 'Vegano', pregunta: 'Pregunta al equipo', top: 'Favorito de la casa',
       consulta: 'Consulta alérgenos al equipo', sinAlerg: 'Sin alérgenos declarados', tAlerg: 'Alérgenos', tOpc: 'Opciones',
       porUnidad: 'por taco', cerrar: 'Cerrar', costra: 'Costra de 4 quesos', costraTxt: '+0,60 € por taco', agotado: 'Agotado',
       quitar: n => `Quitar uno: ${n}`, poner: n => `Añadir uno: ${n}`, anadir: 'Añadir', guardar: 'Guardar',
@@ -52,7 +52,7 @@
     en: {
       cargando: 'Loading the menu…', error: "We couldn't load the menu. Reload the page or ask the team for a menu.",
       sinPicante: 'Not spicy', veggie: 'Vegetarian · Vegan', alergenos: 'Allergens',
-      pica: ['', 'A little spicy', 'Spicy'], vegetariano: 'Vegetarian', vegano: 'Vegan', pregunta: 'Ask the team',
+      pica: ['', 'A little spicy', 'Spicy'], vegetariano: 'Vegetarian', vegano: 'Vegan', pregunta: 'Ask the team', top: 'House favourite',
       consulta: 'Ask the team about allergens', sinAlerg: 'No allergens declared', tAlerg: 'Allergens', tOpc: 'Options',
       porUnidad: 'per taco', cerrar: 'Close', costra: '4-cheese crust', costraTxt: '+€0.60 per taco', agotado: 'Sold out',
       quitar: n => `Remove one: ${n}`, poner: n => `Add one: ${n}`, anadir: 'Add', guardar: 'Save',
@@ -174,6 +174,8 @@
       `<button class="chip" type="button" data-f="veggie" aria-pressed="${F.veggie}">${esc(t('veggie'))}</button>`;
   }
 
+  // Estrella: los favoritos de la casa (campo «top» en el TPV).
+  const estrella = p => p.top ? `<span class="estrella" title="${esc(t('top'))}" aria-label="${esc(t('top'))}">★</span>` : '';
   const chiles = p => p.picante > 0 && p.picante < 3 ? `<span class="chiles" title="${esc(t('pica')[p.picante])}">${chile().repeat(p.picante)}<span class="sr">, ${esc(t('pica')[p.picante])}</span></span>` : '';
   const meta = p => {
     const m = [];
@@ -191,14 +193,14 @@
     const n = cuantos(p.id);
     const foto = p.foto ? `<span class="mini"><img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" width="84" height="84" onerror="this.parentNode.remove()"></span>` : '';
     return `<li class="prod${agotado(p) ? ' agotado' : ''}${foto ? ' con-foto' : ''}" data-uid="${p.id}"><button class="prod-boton" type="button" data-ficha="${p.id}"><span class="txt">
-      <span class="prod-top"><span class="prod-nombre">${esc(nom(p))}${chiles(p)}</span><span class="puntos"></span><span class="precio">${euro(precio(p))}</span></span>
+      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span><span class="puntos"></span><span class="precio">${euro(precio(p))}</span></span>
       ${desc(p) ? `<span class="prod-desc">${esc(desc(p))}${opc ? `<br>${esc(opc)}` : ''}</span>` : ''}${meta(p)}</span>${foto}</button>
       ${pedir ? `<button class="mas" type="button" data-rapido="${p.id}" aria-label="${esc(t('poner')(nom(p)))}"${agotado(p) ? ' disabled' : ''}>${n ? `<b>${n}</b>` : '+'}</button>` : ''}</li>`;
   }
   function filaTaco(p, conPrecio) {
     const r = estadoTaco(p.id), pedir = puedePedir();
     return `<li class="prod taco${agotado(p) ? ' agotado' : ''}" data-uid="${p.id}"><button class="prod-boton" type="button" data-ficha="${p.id}">
-      <span class="prod-top"><span class="prod-nombre">${esc(nom(p))}${chiles(p)}</span>${conPrecio ? `<span class="puntos"></span><span class="precio">${euro(precio(p))}</span>` : ''}</span>
+      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span>${conPrecio ? `<span class="puntos"></span><span class="precio">${euro(precio(p))}</span>` : ''}</span>
       ${desc(p) ? `<span class="prod-desc">${esc(desc(p))}</span>` : ''}${meta(p)}</button>
       ${pedir ? contador(p, r) + interruptor(p, r) : ''}</li>`;
   }
@@ -404,7 +406,7 @@
     }
     dlg.innerHTML = `<div class="ficha-in">${p.foto ? `<div class="foto"><img src="${esc(p.foto)}" alt="${esc(nom(p))}" loading="lazy" decoding="async"></div>` : ''}
       <button class="cerrar" type="button" data-cerrar aria-label="${esc(t('cerrar'))}">×</button>
-      <h2 id="ficha-nombre">${esc(nom(p))}</h2><div class="precio">${euro(precio(p))}${esTaco(p) ? ` <small style="font-weight:400">${esc(t('porUnidad'))}</small>` : ''}</div>
+      <h2 id="ficha-nombre">${estrella(p)}${esc(nom(p))}</h2><div class="precio">${euro(precio(p))}${esTaco(p) ? ` <small style="font-weight:400">${esc(t('porUnidad'))}</small>` : ''}</div>
       ${desc(p) ? `<p>${esc(desc(p))}</p>` : ''}${tags.length ? `<p class="prod-meta" style="font-size:14px">${tags.join(' · ')}</p>` : ''}
       <h3>${esc(t('tAlerg'))}</h3>${alerg}${cuerpo}
       <button class="boton sec-b" type="button" data-cerrar>${esc(t('seguir'))}</button></div>`;

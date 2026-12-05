@@ -266,3 +266,5 @@ body.con-hola{overflow:hidden}
 .hola-tit span:nth-child(2){color:var(--burdeos)}
 .hola.visible .hola-carta{animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
 .hola.visible .hola-tit span:nth-child(3){animation-delay:.2s}
+/* Estrella de favorito de la casa */
+.estrella{display:inline-block;margin-right:6px;color:#B8791A;font-size:1.05em;line-height:1;transform:translateY(-1px)}
