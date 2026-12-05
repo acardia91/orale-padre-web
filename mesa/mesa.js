@@ -38,6 +38,7 @@
     $('#m-app').hidden = false;
     pintaCarta(); pintaCuenta(); pintaBarra();
     if (!info.pedidos) { $('#m-nota').hidden = false; $('#m-nota').textContent = 'Mira la carta y, cuando quieras pedir, llama al camarero con el botón de arriba.'; }
+    if (q.has('cuenta')) { tab('cuenta'); refresca(); }
     if (vuelta) volverDePago();
     setInterval(refresca, 20000);
   }

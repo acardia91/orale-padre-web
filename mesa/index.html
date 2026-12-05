@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* Tomares tiene carta propia para pedir desde la mesa; aquí solo se ve la cuenta y se paga. */
+(function(){var q=new URLSearchParams(location.search);if(q.get('l')==='tomares'&&q.get('m')&&q.get('k')&&!q.has('cuenta')&&!q.has('pago'))location.replace('/tomares/carta/?m='+encodeURIComponent(q.get('m'))+'&k='+encodeURIComponent(q.get('k'))+(q.has('demo')?'&demo':''));})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu mesa · Órale Padre</title>
 <meta name="robots" content="noindex">
