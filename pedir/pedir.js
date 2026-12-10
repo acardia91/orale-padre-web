@@ -76,12 +76,27 @@
   document.addEventListener('change', e => { if (e.target.name === 'pago') { actualizaEmail(); $('#hc-enviar').textContent = e.target.value === 'stripe' ? 'Pagar y hacer pedido' : 'Hacer pedido'; } });
 
   function abierto() { return local.acepta_pedidos && franjas(local).length > 0; }
+  /** Si ahora está cerrado pero abre más tarde hoy, devuelve la primera hora de recogida (la de apertura). */
+  function abreLuego() {
+    const fs = franjas(local); if (!fs.length) return null;
+    const margen = (local.minutos_prep + 10) * 60000;
+    return fs[0].getTime() - Date.now() > margen ? fs[0] : null;
+  }
+  // Frases de la nota que hablan de hora ("paso en 20 min", "a las 19:30", "llego ya"…)
+  const HORA_EN_NOTA = /\b(\d{1,2}[:.h]\d{2}|\d{1,2}\s*(h|hrs?|horas?)\b|en\s+\d+\s*m|\d+\s*min|a\s+las\s+\d|ya\s+(voy|paso|estoy|llego)|paso\s+(en|a\s|ahora|ya|por)|llego|voy\s+(para|ya|en)|ahora\s+mismo|lo\s+antes|cuanto\s+antes|r[aá]pido|prisa|asap|media\s+hora|un\s+cuarto)/i;
+  function pintaAvisoApertura() {
+    const a = abreLuego(); const el = $('#aviso-apertura'); if (!el) return;
+    el.hidden = !a;
+    if (a) el.innerHTML = `<b>🕗 Abrimos a las ${hhmm(a)}.</b> Puedes dejar tu pedido ya y lo recoges <b>a partir de las ${hhmm(a)}</b>: antes no podemos entregarlo.`;
+  }
 
   function pintaEstado() {
     const el = $('#estado-local'); el.hidden = false;
     if (!local.acepta_pedidos) { el.textContent = 'Pausado'; el.className = 'estado-local cerrado'; }
     else if (!franjas(local).length) { el.textContent = 'Cerrado hoy'; el.className = 'estado-local cerrado'; }
+    else if (abreLuego()) { el.textContent = 'Abrimos a las ' + hhmm(abreLuego()); el.className = 'estado-local luego'; }
     else { el.textContent = 'Abierto'; el.className = 'estado-local'; }
+    pintaAvisoApertura();
   }
 
   /* ── Carta ── */
@@ -239,11 +254,35 @@
 
   function rellenaHoras() {
     const sel = $('#hc-hora'); const prev = sel.value; const fs = franjas(local);
-    sel.innerHTML = fs.map((d, i) => `<option value="${d.toISOString()}">${i === 0 ? 'Lo antes posible · ' : ''}${hhmm(d)}</option>`).join('');
+    const a = abreLuego();
+    sel.innerHTML = fs.map((d, i) => `<option value="${d.toISOString()}">${i === 0 ? (a ? 'En cuanto abramos · ' : 'Lo antes posible · ') : ''}${hhmm(d)}</option>`).join('');
     if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-    $('#hc-hora-ayuda').textContent = fs.length ? `Tardamos unos ${local.minutos_prep} minutos en prepararlo.` : 'Hoy ya no quedan horas de recogida.';
+    const ay = $('#hc-hora-ayuda');
+    ay.classList.toggle('aviso', !!a);
+    ay.innerHTML = !fs.length ? 'Hoy ya no quedan horas de recogida.'
+      : a ? `<b>Ahora estamos cerrados: abrimos a las ${hhmm(a)}.</b> Tu pedido estará listo a la hora que elijas, nunca antes de las ${hhmm(a)}.`
+      : `Tardamos unos ${local.minutos_prep} minutos en prepararlo. Pasa a la hora que elijas: antes puede que no esté listo.`;
+    revisaNota();
     $('#hc-enviar').disabled = !fs.length;
   }
+  let notaConfirmada = '';
+  function notaHablaDeHora() { const v = $('#hc-notas').value; return HORA_EN_NOTA.test(v) && v !== notaConfirmada; }
+  function revisaNota() {
+    const el = $('#hc-notas-aviso'); if (!el) return;
+    const sel = $('#hc-hora'); const opt = sel.options[sel.selectedIndex];
+    el.hidden = !notaHablaDeHora() || !opt;
+    if (el.hidden) return;
+    const a = abreLuego(); const h = hhmm(new Date(sel.value));
+    el.innerHTML = `<b>🕒 Ojo: la cocina se guía por la hora de recogida, no por la nota.</b> Ahora tienes elegidas las <b>${h}</b>${a ? ` (abrimos a las ${hhmm(a)}, antes no podemos entregarlo)` : ''}.
+      <span class="na-btns"><button type="button" class="btn btn-sec" data-na="cambiar">Cambiar la hora</button><button type="button" class="btn btn-sec" data-na="ok">Vale, las ${h}</button></span>`;
+  }
+  $('#hc-notas').addEventListener('input', revisaNota);
+  $('#hc-hora').addEventListener('change', revisaNota);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-na]'); if (!b) return;
+    if (b.dataset.na === 'cambiar') { const s = $('#hc-hora'); s.scrollIntoView({ block: 'center' }); s.focus(); try { s.showPicker(); } catch (x) {} }
+    else { notaConfirmada = $('#hc-notas').value; revisaNota(); $('#hc-error').hidden = true; }
+  });
   function rellenaCliente() {
     pintaCuentaEnPedido();
     try { const c = JSON.parse(localStorage.getItem(CLAVE_CLIENTE)) || {};
@@ -260,6 +299,7 @@
     if (tel.replace(/[^0-9]/g, '').length < 9) return muestra('Revisa el teléfono.', '#hc-tel');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#hc-email').value.trim())) return muestra('Escribe tu email: te mandamos ahí la confirmación.', '#hc-email');
     if (!$('#hc-hora').value) return muestra('Elige una hora de recogida.', '#hc-hora');
+    if (notaHablaDeHora()) { revisaNota(); $('#hc-notas-aviso').scrollIntoView({ block: 'center' }); return muestra('Tu nota habla de una hora. Revisa la hora de recogida y pulsa «Vale» o cámbiala.'); }
     const btn = $('#hc-enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       const pago = document.querySelector('[name=pago]:checked').value; const email = $('#hc-email').value.trim();
@@ -305,7 +345,8 @@
         ${p.estado !== 'cancelado' && p.estado !== 'pendiente_pago' ? `<ol class="pasos">${PASOS.map((s, j) => `<li class="${j <= i ? 'hecho' : ''}">${['Recibido', 'Preparando', 'Listo', 'Recogido'][j]}</li>`).join('')}</ol>` : ''}
         <div class="seg-caja">
           <p class="seg-k">Recogida</p>
-          <p style="margin:2px 0 12px"><strong>${hhmm(new Date(p.recogida))}</strong> en ${esc(p.local)}${p.direccion ? ' · ' + esc(p.direccion) : ''}</p>
+          <p style="margin:2px 0 4px"><strong class="seg-hora">${hhmm(new Date(p.recogida))}</strong> en ${esc(p.local)}${p.direccion ? ' · ' + esc(p.direccion) : ''}</p>
+          ${['nuevo', 'preparando', 'pendiente_pago'].includes(p.estado) ? `<p class="seg-aviso">Te lo tenemos listo a las ${hhmm(new Date(p.recogida))}. Pasa a partir de esa hora: antes no estará listo.</p>` : '<p style="margin:0 0 12px"></p>'}
           <ul>${p.lineas.map(l => `<li><span>${l.cantidad}× ${esc(l.nombre)}
             ${l.opciones.length ? `<small>${esc(l.opciones.map(o => o.nombre).join(' · '))}</small>` : ''}
             ${l.nota ? `<small>“${esc(l.nota)}”</small>` : ''}</span><span>${euros(l.unitario * l.cantidad)}</span></li>`).join('')}

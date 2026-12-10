@@ -188,3 +188,13 @@ input:user-invalid{border-color:var(--rojo)}
 .seg-estrellas a{font-size:40px;line-height:1;color:#DDD0C2;text-decoration:none;padding:2px}
 .seg-estrellas a.on,.seg-estrellas:hover a{color:#E0A100}
 .seg-estrellas a:hover~a{color:#DDD0C2}
+
+/* Aviso de apertura / hora de recogida */
+.aviso-apertura{margin:0 auto 14px;max-width:var(--ancho,720px);padding:12px 14px;border-radius:12px;background:#FFF1D6;border:1px solid #F0D9A8;font-size:15px;line-height:1.4}
+.estado-local.luego{background:#FFF1D6;color:#7A4B00}
+.ayuda.aviso{background:#FFF1D6;border:1px solid #F0D9A8;border-radius:10px;padding:9px 11px;color:inherit}
+.notas-aviso{margin:-6px 0 14px;padding:10px 12px;border-radius:10px;background:#FFF1D6;border:1px solid #F0D9A8;font-size:14.5px;line-height:1.4}
+.notas-aviso .na-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.notas-aviso .btn{padding:8px 12px;font-size:14px;min-height:0}
+.seg-hora{font-size:22px}
+.seg-aviso{margin:0 0 12px;font-size:14px;background:#FFF1D6;border-radius:8px;padding:7px 10px}

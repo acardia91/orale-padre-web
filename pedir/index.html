@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://pnpmigcbqgcggtkfkqeh.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="pedir.css">
+<link rel="stylesheet" href="pedir.css?v=20261210a">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
     <h1>Pide y <span>pasa a recoger</span></h1>
     <p>Lo tienes listo a la hora que elijas. Pagas en el local, en efectivo o con tarjeta.</p>
   </section>
+  <p class="aviso-apertura" id="aviso-apertura" role="status" hidden></p>
   <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
   <div id="carta" class="carta" aria-live="polite"><p class="cargando">Cargando la carta…</p></div>
 </main>
@@ -123,7 +124,8 @@
       </fieldset>
 
       <label class="campo"><span>Notas para la cocina <em>(opcional)</em></span>
-        <textarea id="hc-notas" maxlength="300" rows="2"></textarea></label>
+        <textarea id="hc-notas" maxlength="300" rows="2" placeholder="Sin cebolla, alergias… (la hora se elige arriba)"></textarea></label>
+      <div class="notas-aviso" id="hc-notas-aviso" role="alert" hidden></div>
 
       <p class="legal">Usamos tu nombre y teléfono solo para preparar este pedido y avisarte. Responsable: La Baba Hasta El Suelo S.L. Más en el <a href="/legal.html" target="_blank" rel="noopener">aviso legal</a>.</p>
       <p class="error" id="hc-error" role="alert" hidden></p>
@@ -170,6 +172,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="api.js"></script>
 <script src="locales.js"></script>
-<script src="pedir.js?v=20261203"></script>
+<script src="pedir.js?v=20261210b"></script>
 </body>
 </html>
