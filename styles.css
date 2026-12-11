@@ -3823,3 +3823,4 @@ body{ touch-action:pan-y pinch-zoom; }
 .banner-foto-cat{ object-position:center 45%; }
 .banner picture{ display:contents; }
 @media (max-width:640px){ .banner-foto-cat{ object-position:center 40%; } }
+@media (max-width:360px){ .tira-btn{ font-size:13px; padding:0 6px; white-space:nowrap; letter-spacing:.03em; } }
