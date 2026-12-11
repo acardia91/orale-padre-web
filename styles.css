@@ -3781,3 +3781,45 @@ body{ touch-action:pan-y pinch-zoom; }
   }
 }
 @media (max-width:640px){ .flota-fresco{ width:64px; opacity:.12; } }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   TIRA · YA EN TOMARES — arriba del todo, antes de la portada
+   ═══════════════════════════════════════════════════════════════════ */
+.tira-tomares{ background:var(--burdeos); color:var(--crema); position:relative; overflow:hidden; }
+.tira-tomares::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background:repeating-linear-gradient(-45deg, transparent 0 14px, #000 14px 28px);
+}
+.tira-in{
+  position:relative; max-width:var(--max); margin:0 auto; padding:12px var(--gut);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px;
+}
+.tira-txt{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0; }
+.tira-chapa{
+  background:var(--oro); color:var(--tinta); font-size:11px; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; padding:4px 9px 3px; transform:rotate(-3deg); display:inline-block;
+}
+.tira-txt b{ font-family:var(--display); font-weight:400; font-size:clamp(22px,3.4vw,32px); line-height:1; text-transform:uppercase; letter-spacing:.02em; }
+.tira-dir{ font-size:14.5px; color:rgba(245,238,230,.88); }
+.tira-acc{ display:flex; flex-wrap:wrap; gap:8px; }
+.tira-btn{
+  display:inline-flex; align-items:center; min-height:42px; padding:0 16px; border:2px solid var(--crema);
+  font-family:var(--display); font-size:15px; letter-spacing:.05em; text-transform:uppercase; text-decoration:none;
+  color:var(--crema); transition:background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.tira-btn:hover{ background:var(--crema); color:var(--burdeos-d); transform:translateY(-1px); }
+.tira-btn-p{ background:var(--crema); color:var(--burdeos-d); }
+.tira-btn-p:hover{ background:#fff; }
+@media (max-width:620px){
+  .tira-in{ padding-top:10px; padding-bottom:12px; }
+  .tira-acc{ width:100%; } .tira-btn{ flex:1; justify-content:center; padding:0 10px; font-size:14px; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .tira-chapa{ animation:tira-late 2.4s ease-in-out infinite; }
+  @keyframes tira-late{ 0%,100%{ transform:rotate(-3deg) scale(1); } 50%{ transform:rotate(-3deg) scale(1.08); } }
+}
+
+.banner-foto-cat{ object-position:center 45%; }
+.banner picture{ display:contents; }
+@media (max-width:640px){ .banner-foto-cat{ object-position:center 40%; } }
