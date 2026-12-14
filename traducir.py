@@ -100,7 +100,8 @@ def traducir(arbol, dic, faltan, en_script_ld=False):
                 if h.tipo=="txt":
                     for k,v in dic.items():
                         if "<" in k: continue
-                        h.dato = h.dato.replace(json.dumps(k, ensure_ascii=False)[1:-1], json.dumps(v, ensure_ascii=False)[1:-1])
+                        # Solo valores enteros ("…"): así no toca claves como addressLocality.
+                        h.dato = h.dato.replace(json.dumps(k, ensure_ascii=False), json.dumps(v, ensure_ascii=False))
             return
         if n.tag in ("script","style"): return
         es_marca = any(k=="class" and "brand" in (v or "") for k,v in n.attrs)

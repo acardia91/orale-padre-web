@@ -37,6 +37,7 @@ const CONFIG = {
     sanLuis:     '672964907',
     remedios:    '658869341',
     sevillaEste: '672989917',
+    tomares:     '854698676',
   },
 
   /* Reserva online por local (Last App bookings). Solo Sevilla Este la

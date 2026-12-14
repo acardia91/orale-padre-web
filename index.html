@@ -121,6 +121,19 @@
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday","Saturday","Sunday"], "opens": "13:30", "closes": "16:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday","Saturday","Sunday"], "opens": "20:30", "closes": "23:30" }
       ]
+    },
+    {
+      "@type": "Restaurant",
+      "name": "Órale Padre · Tomares",
+      "parentOrganization": { "@id": "https://www.oralepadre.com/#marca" },
+      "url": "https://www.oralepadre.com/#tomares",
+      "image": "https://www.oralepadre.com/img/og.jpg",
+      "servesCuisine": "Mexicana",
+      "priceRange": "€",
+      "hasMenu": "https://www.oralepadre.com/tomares/carta/",
+      "acceptsReservations": "True",
+      "telephone": "+34854698676",
+      "address": { "@type": "PostalAddress", "streetAddress": "Avenida del Aljarafe, 14", "addressLocality": "Tomares", "postalCode": "41940", "addressCountry": "ES" }
     }
   ]
 }
@@ -2049,6 +2062,7 @@
       <a class="btn btn-p" href="/pedir/?local=tomares">Pedir para recoger</a>
       <a class="btn btn-ghost" href="/reservar/?local=tomares">Reservar mesa</a>
       <p class="mono tomares-nota">Pagas al recoger, en efectivo o con tarjeta. Las reservas se confirman al momento.</p>
+      <p class="mono tomares-nota tomares-tel">Av. del Aljarafe, 14 · <a href="tel:+34854698676">854 69 86 76</a></p>
     </div>
   </div>
 </section>
@@ -2070,6 +2084,7 @@
       <h2 class="big">Dinos cuándo<br>y cuántos</h2>
       <p>Elige local y reserva en un minuto. En Tomares la reserva queda confirmada al momento y te llega por email.</p>
       <ul class="res-tel mono" aria-label="Reservar por teléfono">
+        <li><span>Tomares</span><a href="tel:+34854698676">854 69 86 76</a></li>
         <li><span>Los Remedios</span><a href="tel:+34658869341">658 86 93 41</a></li>
         <li><span>Sevilla Este</span><a href="tel:+34672989917">672 98 99 17</a></li>
       </ul>
@@ -2158,6 +2173,7 @@
       <a href="tel:+34672964907">San Luis · 672 96 49 07</a>
       <a href="tel:+34658869341">Remedios · 658 86 93 41</a>
       <a href="tel:+34672989917">Sevilla Este · 672 98 99 17</a>
+      <a href="tel:+34854698676">Tomares · 854 69 86 76</a>
     </nav>
   </div>
   <div class="foot-insta">
@@ -2328,6 +2344,6 @@
   <a class="bp-sec" href="#carta">Carta</a>
 </div>
 
-<script src="script.js?v=5dcea8f6"></script>
+<script src="script.js?v=3a8b2a94"></script>
 </body>
 </html>
