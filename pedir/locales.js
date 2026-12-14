@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   const LOCALES = [
-    { id: 'tomares', nombre: 'Tomares', barrio: 'Aljarafe', dir: 'Tomares (Sevilla)', lat: 37.3727, lng: -6.0456, tel: '' },
+    { id: 'tomares', nombre: 'Tomares', barrio: 'Aljarafe', dir: 'Av. del Aljarafe 14, Tomares', lat: 37.3727, lng: -6.0456, tel: '854698676' },
     { id: 'san-luis', nombre: 'San Luis', barrio: 'Macarena', dir: 'Calle San Luis 78, Sevilla', lat: 37.4010, lng: -5.9895, tel: '672964907',
       pedir: 'https://oralepadre.last.shop/l/orale-padre-san-luis', sinMesas: true },
     { id: 'remedios', nombre: 'Los Remedios', barrio: 'Los Remedios', dir: 'Calle Virgen de Loreto 16, Sevilla', lat: 37.3775, lng: -6.0080, tel: '658869341',
