@@ -423,6 +423,7 @@
       ms.find(x => x.id === mesaId).aviso = { tipo, cuando: new Date().toISOString() }; t[local] = ms; guarda(K.mesas, t); avisa(); },
     async prepararPagoMesa() { throw new Error('DEMO: en modo demo no se paga con tarjeta; el camarero cobra en el TPV'); },
     async estadoPagoMesa() { return null; },
+    async verificarPago() { return null; },
     async iniciarPago() { throw new Error('DEMO: en modo demo no hay pago online'); },
     async recuperarPassword() { throw new Error('DEMO: en modo demo no hay contraseñas'); },
     async cambiarClaveDe() { throw new Error('DEMO: en modo demo no hay contraseñas'); },
@@ -595,6 +596,13 @@
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.url) throw new Error('PAGO: ' + (d.error || 'no se ha podido iniciar el pago'));
       return d.url;
+    },
+    // Al volver de Stripe: el servidor pregunta a Stripe y, si está pagado, lo cobra (por si el aviso de Stripe no llegó).
+    async verificarPago(token) {
+      const r = await fetch(`${CONFIG.supabaseUrl}/functions/v1/stripe-checkout`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseKey },
+        body: JSON.stringify({ token, verificar: true }) });
+      return r.json().catch(() => null);
     },
     async localesConPedidos() { return ok(await cliente().from('locales').select('id,nombre,acepta_pedidos,pago_online,pago_local,acepta_reservas').order('nombre')); },
     // ── reservas (público) ──

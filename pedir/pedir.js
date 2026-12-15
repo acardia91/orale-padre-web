@@ -329,6 +329,7 @@
   const PASOS = ['nuevo', 'preparando', 'listo', 'entregado'];
   async function verPedido(tk) {
     $('#vista-carta').hidden = true; $('#vista-pedido').hidden = false;
+    if (new URLSearchParams(location.search).get('pago') === 'ok') { try { await api.verificarPago(tk); } catch (e) { /* lo confirma el aviso de Stripe */ } }
     const pinta = p => {
       if (!p) { $('#seguimiento').innerHTML = '<p class="error">No encontramos ese pedido.</p><p><a href="./">Volver a la carta</a></p>'; return; }
       const [tit, txt] = ESTADOS[p.estado] || ESTADOS.nuevo; const i = PASOS.indexOf(p.estado);
