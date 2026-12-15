@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ignacios, a la carta · Propuesta Órale Padre × Jumpers</title>
+<meta name="description" content="Propuesta privada de colaboración: los Ignacios de Jumpers convertidos en dos platos de edición limitada en Órale Padre.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#33237F">
+<meta property="og:title" content="Ignacios, a la carta · Órale Padre × Jumpers">
+<meta property="og:description" content="Propuesta de colaboración: dos platos de edición limitada con Ignacios.">
+<meta property="og:image" content="https://www.oralepadre.com/ignacios/img/banner.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --crema:#F5EEE6; --papel:#FBF7F1; --tinta:#241A1C; --humo:#6E5C60; --burdeos:#7C2430; --linea:#E2D6C8;
+  --j-morado:#33237F; --j-amarillo:#FFE800; --j-verde:#5DB531;
+  --atardecer:linear-gradient(180deg,#33237F 0%,#5B34A0 26%,#A8409A 52%,#E0607A 72%,#F0813F 90%,#FFB54A 100%);
+  --anton:Anton,Impact,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.in{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1,h2,h3{font-family:var(--anton);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(40px,11vw,76px)}
+h2 em{font-style:normal;color:var(--burdeos)}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--burdeos);margin-bottom:12px}
+section{padding:64px 0}
+.lede{font-size:18px;color:#3d2e31;max-width:60ch;margin-top:16px}
+
+/* Aviso superior */
+.aviso{background:var(--tinta);color:var(--crema);text-align:center;padding:9px 14px}
+.aviso b{color:var(--j-amarillo);font-weight:600}
+
+/* Portada */
+.hero{background:var(--atardecer);padding:28px 0 56px;color:#fff}
+.hero-grid{display:grid;gap:28px;align-items:center}
+.hero-cartel{width:100%;max-width:520px;margin:0 auto;border-radius:10px;box-shadow:0 30px 50px rgba(20,8,40,.5),0 0 0 4px #111}
+.hero h1{font-size:clamp(60px,17vw,128px);color:var(--j-amarillo);-webkit-text-stroke:2px #111;paint-order:stroke fill;
+  text-shadow:1px 1px 0 #111,2px 2px 0 #111,3px 3px 0 #111,4px 4px 0 #111,5px 5px 0 #111,6px 6px 0 #111,7px 7px 0 #111}
+.hero h1 span{display:block}
+.hero .chapa{display:inline-block;background:var(--crema);color:var(--tinta);border:2px solid #111;border-radius:999px;padding:8px 16px;margin-bottom:18px;font-weight:600}
+.hero p{font-size:20px;font-weight:600;margin-top:20px;max-width:34ch;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.hero p em{font-style:normal;color:var(--j-amarillo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:3px solid #111;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn-am{background:var(--j-amarillo);color:#111;box-shadow:4px 4px 0 #111}
+.btn-cl{background:var(--crema);color:var(--tinta)}
+.hero .btn{margin-top:26px}
+
+/* Banda verde */
+.banda{background:var(--j-verde);border-top:4px solid #111;border-bottom:4px solid #111;overflow:hidden;white-space:nowrap}
+.banda div{display:inline-block;font-family:var(--anton);text-transform:uppercase;color:var(--j-amarillo);font-size:22px;letter-spacing:.04em;padding:10px 0;text-shadow:2px 2px 0 rgba(0,0,0,.5);animation:corre 28s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.banda div{animation:none}}
+
+/* Idea */
+.idea-grid{display:grid;gap:14px;margin-top:30px}
+.dato{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:20px}
+.dato b{display:block;font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1;margin-bottom:8px}
+.dato p{color:var(--humo);font-size:16px}
+
+/* Plato */
+.plato-sec{background:var(--tinta);color:var(--crema)}
+.plato-sec .eyebrow{color:var(--j-amarillo)}
+.plato-sec h2 em{color:var(--j-amarillo)}
+.plato-grid{display:grid;gap:30px;align-items:center;margin-top:8px}
+.plato-foto{position:relative;max-width:520px;margin:0 auto;width:100%}
+.plato-foto img{border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 8px var(--j-amarillo),0 0 0 12px #111}
+.capas{list-style:none;margin-top:24px;counter-reset:c}
+.capas li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-top:1px dashed rgba(245,238,230,.25)}
+.capas li::before{content:counter(c);font-family:var(--anton);font-size:30px;color:var(--j-amarillo);line-height:1}
+.capas b{display:block;font-size:18px}
+.capas span{color:#cbbdb4;font-size:15px}
+.capas .nuevo b::after{content:"De Jumpers";font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--j-verde);color:#111;padding:3px 8px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.nota{font-size:13px;color:#b5a69d;margin-top:18px}
+
+
+/* Dos versiones */
+.versiones{display:grid;gap:22px;margin-top:30px}
+.ver{position:relative;border-radius:18px;overflow:hidden;border:3px solid #111;color:#fff}
+.ver.chi{background:linear-gradient(180deg,#33237F,#A8409A 60%,#E0607A)}
+.ver.man{background:linear-gradient(180deg,#2F86D6,#F5B21A 55%,#EE6A22)}
+.ver-foto{position:relative;aspect-ratio:4/3;overflow:hidden}
+.ver-foto img.f{width:100%;height:100%;object-fit:cover}
+.ver-foto img.b{position:absolute;right:10px;bottom:-26px;width:34%;max-width:170px;transform:rotate(9deg);filter:drop-shadow(6px 10px 10px rgba(0,0,0,.5))}
+.ver-txt{padding:20px 20px 24px}
+.ver .k{display:inline-block;background:var(--crema);color:var(--tinta);border:2px solid #111;border-radius:999px;padding:5px 12px;font-weight:600}
+.ver h3{font-size:clamp(38px,10vw,54px);color:var(--j-amarillo);-webkit-text-stroke:1.5px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #111;margin:12px 0 4px}
+.ver .base{font-weight:700;font-size:17px;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.ver ul{list-style:none;margin-top:14px;background:rgba(17,10,30,.42);border-radius:12px;padding:6px 14px}
+.ver li{padding:8px 0;border-top:1px dashed rgba(255,255,255,.28);font-size:16px;font-weight:600}
+.ver li:first-child{border-top:0}
+.ver li.j{color:var(--j-amarillo)}
+/* Formatos */
+.formatos{background:var(--tinta);color:var(--crema)}
+.formatos .eyebrow{color:var(--j-amarillo)}
+.formatos h2 em{color:var(--j-amarillo)}
+.formatos .lede{color:#d9ccc3}
+.fmt-grid{display:grid;gap:14px;margin-top:30px}
+.fmt{border:1px solid rgba(245,238,230,.22);border-radius:14px;padding:22px;background:rgba(255,255,255,.04)}
+.fmt .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--j-amarillo);font-weight:600}
+.fmt h3{font-size:34px;margin:8px 0 10px}
+.fmt li{margin:6px 0 0 18px;color:#e6dbd3;font-size:16px}
+/* Contenido */
+.cont-grid{display:grid;gap:14px;margin-top:22px}
+.sub{font-family:var(--anton);text-transform:uppercase;font-size:30px;line-height:1;margin-top:54px}
+.sub small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--burdeos);font-weight:600;margin-bottom:8px}
+.dos-peg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:22px auto 0}
+.dos-peg img{border-radius:50%}
+
+/* Selector de bando */
+.bando{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.bando button{font:inherit;cursor:pointer;border:3px solid #111;border-radius:16px;padding:14px 10px;background:var(--papel);color:var(--tinta);font-family:var(--anton);text-transform:uppercase;font-size:26px;line-height:1;transition:transform .15s,box-shadow .15s}
+.bando button small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;margin-top:6px;font-weight:600}
+.bando button.on{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #111;color:#fff}
+.bando .b-chi.on{background:linear-gradient(135deg,#33237F,#C4478E)}
+.bando .b-man.on{background:linear-gradient(135deg,#2F86D6,#F59A1E)}
+.picor{display:flex;align-items:center;gap:12px;margin-top:16px}
+.picor span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.picor i{flex:1;height:16px;border:3px solid #111;border-radius:999px;background:var(--papel);overflow:hidden}
+.picor b{display:block;height:100%;width:85%;background:linear-gradient(90deg,#FFC61A,#EE6A22,#C0182B);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.versiones[data-v="man"] ~ .picor b{width:14%}
+.versiones{margin-top:18px}
+.ver{transition:opacity .3s,transform .3s}
+@media (max-width:759px){
+  .versiones[data-v="chi"] .ver.man,.versiones[data-v="man"] .ver.chi{display:none}
+  .ver{animation:entra .35s ease}
+}
+@media (min-width:760px){
+  .versiones[data-v="chi"] .ver.man,.versiones[data-v="man"] .ver.chi{opacity:.45;transform:scale(.96)}
+}
+@keyframes entra{from{opacity:0;transform:translateY(14px) rotate(-1deg)}to{opacity:1;transform:none}}
+/* Ignacios que saltan */
+.saltan{margin-top:44px;background:var(--atardecer);border:3px solid #111;border-radius:18px;padding:22px 16px 10px;text-align:center;color:#fff;overflow:hidden}
+.saltan p{font-family:var(--anton);text-transform:uppercase;font-size:26px;line-height:1;color:var(--j-amarillo);text-shadow:2px 2px 0 #111}
+.saltan small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.saltan .fila{display:flex;justify-content:space-around;align-items:flex-end;height:170px;margin-top:6px}
+.saltan button{background:none;border:0;padding:0;cursor:pointer;width:17%;max-width:96px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.saltan button img{width:100%;filter:drop-shadow(0 10px 6px rgba(0,0,0,.35))}
+.saltan button.salta{animation:salto .7s cubic-bezier(.3,0,.4,1)}
+@keyframes salto{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-92px) rotate(160deg) scale(1.12)}100%{transform:translateY(0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.saltan button.salta,.ver{animation:none}}
+/* Reparto */
+.reparto{display:grid;gap:14px;margin-top:30px}
+.col{border-radius:16px;padding:24px;border:3px solid #111}
+.col.j{background:var(--atardecer);color:#fff}
+.col.o{background:var(--papel)}
+.col h3{font-size:34px}
+.col.j h3{color:var(--j-amarillo);text-shadow:2px 2px 0 #111}
+.col ul{list-style:none;margin-top:12px}
+.col li{padding:11px 0 11px 28px;position:relative;border-top:1px dashed rgba(0,0,0,.2);font-size:16px;font-weight:600}
+.col.j li{border-color:rgba(255,255,255,.32)}
+.col li::before{content:"✦";position:absolute;left:2px}
+.col li span{display:block;font-weight:400;font-size:14px;opacity:.88;margin-top:2px}
+footer .chapa-logo{width:112px;height:112px;border-radius:50%;background:var(--crema);border:3px solid #111;padding:14px 14px 10px;margin:0 auto 16px;object-fit:contain}
+
+/* Vídeo */
+.planos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.plano{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--atardecer);border:3px solid #111;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.plano img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plano::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78))}
+.plano .n{position:absolute;left:10px;top:10px;z-index:2;background:var(--j-amarillo);color:#111;font-family:var(--anton);font-size:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid #111}
+.plano .s{position:absolute;right:10px;top:14px;z-index:2;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px}
+.plano .grito{position:absolute;left:8px;right:8px;top:30%;z-index:2;text-align:center;font-family:var(--anton);text-transform:uppercase;font-size:clamp(24px,7vw,44px);line-height:.95;color:var(--j-amarillo);-webkit-text-stroke:1.5px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #111;transform:rotate(-5deg)}
+.plano .t{position:relative;z-index:2;padding:12px}
+.plano .t b{display:block;font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:19px;line-height:1}
+.plano .t span{display:block;font-size:13px;margin-top:5px;line-height:1.3;color:#f0e6df}
+
+/* Packaging */
+.pack{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.pack-img{border-radius:14px;border:1px solid var(--linea);margin-top:28px;box-shadow:0 20px 40px rgba(36,26,28,.12)}
+.pack-grid{display:grid;gap:18px;margin-top:22px;align-items:center}
+.pack-grid img{border-radius:14px}
+.pack-grid .peg{max-width:340px;margin:0 auto;border-radius:50%}
+.ticks{list-style:none;margin-top:6px}
+.ticks li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--linea);font-size:17px}
+.ticks li::before{content:"✦";position:absolute;left:2px;color:var(--burdeos)}
+
+/* Plan */
+.pasos{display:grid;gap:14px;margin-top:30px}
+.paso{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:22px;border-top:8px solid var(--burdeos)}
+.paso .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--burdeos);font-weight:600}
+.paso h3{font-size:30px;margin:8px 0 10px}
+.paso p,.paso li{color:#3d2e31;font-size:16px}
+.paso ul{margin:8px 0 0 18px}
+.paso li{margin-top:4px}
+
+/* Quiénes somos */
+.somos{background:var(--burdeos);color:var(--crema)}
+.somos .eyebrow{color:#f3c9cf}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.cifra{background:rgba(0,0,0,.18);border-radius:14px;padding:18px}
+.cifra b{display:block;font-family:var(--anton);font-weight:400;font-size:44px;line-height:1;color:var(--j-amarillo)}
+.cifra span{display:block;font-size:14px;margin-top:6px;color:#f3dfe1}
+
+/* Cierre */
+.cierre{background:var(--atardecer);color:#fff;text-align:center;padding:80px 0 90px}
+.cierre h2{color:var(--j-amarillo);-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:2px 2px 0 #111,4px 4px 0 #111,6px 6px 0 #111;font-size:clamp(46px,13vw,104px)}
+.cierre p{max-width:46ch;margin:22px auto 0;font-size:18px;font-weight:600;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cierre .acc{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:30px}
+.pide{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.pide li{background:rgba(17,10,30,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+footer{background:var(--tinta);color:#b5a69d;text-align:center;padding:26px 20px 34px}
+
+footer p{font-size:12px;max-width:70ch;margin:6px auto 0}
+
+@media (min-width:760px){
+  section{padding:96px 0}
+  .hero{padding:56px 0 80px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}
+  .hero-cartel{order:2}
+  .idea-grid,.pasos,.cont-grid{grid-template-columns:repeat(3,1fr)}
+  .versiones,.fmt-grid,.reparto{grid-template-columns:1fr 1fr}
+  .bando{max-width:520px}
+  .picor{max-width:520px}
+  .plato-grid{grid-template-columns:.9fr 1.1fr;gap:60px}
+  .planos{grid-template-columns:repeat(4,1fr);gap:16px}
+  .pack-grid{grid-template-columns:340px 1fr;gap:44px}
+  .cifras{grid-template-columns:repeat(4,1fr)}
+  .cierre .acc{flex-direction:row;justify-content:center}
+  .banda div{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<p class="aviso mono"><b>Propuesta privada</b> · Órale Padre × Jumpers · pendiente de aprobación</p>
+
+<header class="hero">
+  <div class="in hero-grid">
+    <img class="hero-cartel" src="img/cartel.jpg" width="1080" height="1350" alt="Cartel de la propuesta: Ignacios, a la carta. Ignacios Guadalupe, con la bolsa de Ignacios Chipotla y los logos de Órale Padre y Jumpers">
+    <div>
+      <span class="chapa mono">Para el equipo de Jumpers</span>
+      <h1><span>Ignacios,</span><span>a la carta</span></h1>
+      <p>Vuestros Ignacios de base y nuestros toppings encima. <em>Dos platos de edición limitada:</em> uno picante y otro no.</p>
+      <a class="btn btn-am" href="#prueba">¿Hacemos la primera prueba?</a>
+    </div>
+  </div>
+</header>
+
+<div class="banda" aria-hidden="true"><div>¿Picante o no picante? ✦ base Jumpers ✦ toppings Órale ✦ Chipotla ✦ Mantex-Mex ✦ en local y a domicilio ✦ ¿Picante o no picante? ✦ base Jumpers ✦ toppings Órale ✦ Chipotla ✦ Mantex-Mex ✦ en local y a domicilio ✦ </div></div>
+
+<main>
+
+<section>
+  <div class="in">
+    <p class="eyebrow">La idea</p>
+    <h2>Vuestra base, <em>nuestros toppings</em></h2>
+    <p class="lede">Es una fusión de producto, sin más vueltas: los Ignacios de Jumpers como base y, encima, todo lo que llevan nuestros nachos. Crujiente de bolsa, montado en cocina y servido caliente.</p>
+    <div class="idea-grid">
+      <div class="dato"><b>La base es Jumpers</b><p>Estrellas y ranitas de Ignacios en lugar de nuestros totopos, con vuestro nombre en la carta y en el envase.</p></div>
+      <div class="dato"><b>Los toppings son Órale</b><p>Carne, guacamole casero, cheddar, pico de gallo y nata agria: lo mismo que ya sale cada día de nuestras cocinas.</p></div>
+      <div class="dato"><b>Dos versiones</b><p>Una picante con Chipotla y jalapeños, y otra sin pique con Mantex-Mex. Para que elija todo el mundo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <p class="eyebrow">Los dos platos</p>
+    <h2>Dos Ignacios. <em>Dos platos.</em></h2>
+    <p class="lede">Cada sabor de Ignacios se monta con uno de nuestros dos nachos de carta. Los dos llevan guacamole, cheddar, pico de gallo y nata agria; el picante suma jalapeños.</p>
+    <div class="bando" role="group" aria-label="Elige versión">
+      <button type="button" class="b-chi on" data-v="chi" aria-pressed="true">Picante<small>Chipotla</small></button>
+      <button type="button" class="b-man" data-v="man" aria-pressed="false">No picante<small>Mantex-Mex</small></button>
+    </div>
+    <div class="versiones" data-v="chi">
+      <article class="ver chi">
+        <div class="ver-foto"><img class="f" src="img/plato.jpg" width="900" height="900" loading="lazy" alt="Nachos Guadalupe de Órale Padre: cheddar, guacamole, pico de gallo y crema agria"><img class="b" src="img/bolsa-chipotla.png" width="344" height="520" loading="lazy" alt="Bolsa de Ignacios Chipotla"></div>
+        <div class="ver-txt">
+          <span class="k mono">El picante</span>
+          <h3>Ignacios Guadalupe</h3>
+          <p class="base">Con Ignacios Chipotla</p>
+          <ul>
+            <li class="j">Base: Ignacios Chipotla, con su punto ahumado</li>
+            <li>Pulled pork bañado en salsa BBQ</li>
+            <li class="j">Jalapeños: aquí está el pique</li>
+            <li>Salsa de queso cheddar</li>
+            <li>Guacamole casero</li>
+            <li>Pico de gallo</li>
+            <li>Nata agria</li>
+          </ul>
+        </div>
+      </article>
+      <article class="ver man">
+        <div class="ver-foto"><img class="f" src="img/cienfuegos.jpg" width="760" height="1140" loading="lazy" alt="Nachos Cienfuegos de Órale Padre: guacamole, pico de gallo, quesos y nata agria"><img class="b" src="img/bolsa-mantex.png" width="330" height="520" loading="lazy" alt="Bolsa de Ignacios Mantex-Mex"></div>
+        <div class="ver-txt">
+          <span class="k mono">El no picante</span>
+          <h3>Ignacios Cienfuegos</h3>
+          <p class="base">Con Ignacios Mantex-Mex</p>
+          <ul>
+            <li class="j">Base: Ignacios Mantex-Mex, el sabor Jumpers de siempre</li>
+            <li>Carne picada sazonada</li>
+            <li>Mezcla de cuatro quesos</li>
+            <li>Salsa de queso cheddar</li>
+            <li>Guacamole casero</li>
+            <li>Pico de gallo</li>
+            <li>Nata agria</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="picor" aria-hidden="true"><span>Picante</span><i><b></b></i></div>
+    <div class="saltan">
+      <p>Son Jumpers: saltan</p>
+      <small>Toca un Ignacios</small>
+      <div class="fila">
+        <button type="button" aria-label="Hacer saltar un Ignacios"><img src="img/estrella-1.png" width="121" height="121" alt=""></button>
+        <button type="button" aria-label="Hacer saltar un Ignacios"><img src="img/estrella-2.png" width="143" height="151" alt=""></button>
+        <button type="button" aria-label="Hacer saltar un Ignacios"><img src="img/estrella-1.png" width="121" height="121" alt=""></button>
+        <button type="button" aria-label="Hacer saltar un Ignacios"><img src="img/estrella-2.png" width="143" height="151" alt=""></button>
+        <button type="button" aria-label="Hacer saltar un Ignacios"><img src="img/estrella-1.png" width="121" height="121" alt=""></button>
+      </div>
+    </div>
+    <p class="nota" style="color:var(--humo)">Recetas en prueba. Las fotos son de nuestros nachos actuales, con nuestros totopos; las versiones con Ignacios se fotografían en la primera prueba.</p>
+  </div>
+</section>
+
+<section class="formatos">
+  <div class="in">
+    <p class="eyebrow">Dónde se come</p>
+    <h2>En el local <em>y en casa</em></h2>
+    <p class="lede">Los dos platos salen en dos formatos, porque no es lo mismo servirlo en mesa que mandarlo en moto.</p>
+    <div class="fmt-grid">
+      <div class="fmt"><span class="k">Versión local</span><h3>Bandeja para compartir</h3><ul><li>Montado al momento y servido caliente en mesa.</li><li>La bolsa de Ignacios a la vista en la presentación.</li><li>Cartel en el local y mención en la carta.</li></ul></div>
+      <div class="fmt"><span class="k">Versión delivery</span><h3>Tarrina con pegatina</h3><ul><li>Nuestra tarrina redonda de reparto, cerrada con la pegatina de la edición.</li><li>Toppings húmedos aparte si la prueba dice que así llega más crujiente.</li><li>En Uber Eats, Glovo y recogida en local.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <p class="eyebrow">Cómo le damos bombo</p>
+    <h2>Vídeo, foto <em>y creadores</em></h2>
+    <p class="lede">Todo el contenido enseña lo mismo: el producto. La bolsa, la base, los toppings y el bocado. Lo producimos nosotros y pasa por vuestro visto bueno antes de publicarse.</p>
+    <div class="cont-grid" style="margin-top:30px">
+      <div class="dato"><b>Vídeos en la calle</b><p>Salimos por Sevilla con las dos bandejas y las dos bolsas. La gente prueba la versión picante y la no picante, y se queda con una.</p></div>
+      <div class="dato"><b>Vídeo de montaje</b><p>De la bolsa a la bandeja en pocos segundos: cae la base de Ignacios, la carne, el cheddar, el guacamole y el resto.</p></div>
+      <div class="dato"><b>Fotografía</b><p>Sesión de los dos platos: cenital, primer plano del bocado y la bolsa junto a la bandeja. Para carta, apps de reparto y cartelería.</p></div>
+      <div class="dato"><b>Creadores de contenido</b><p>Invitamos a creadores de Sevilla a probar las dos versiones en el local y a recibirlas en casa, para que enseñen también el delivery.</p></div>
+      <div class="dato"><b>En vuestros canales y los nuestros</b><p>Las piezas salen como publicación conjunta, con las dos marcas firmando.</p></div>
+      <div class="dato"><b>En el local</b><p>Cartel, mención en carta y las bolsas de Ignacios a la vista en barra.</p></div>
+    </div>
+    <p class="nota" style="color:var(--humo)">Qué creadores y con qué condiciones lo decidimos con vosotros. Aquí no hay nada cerrado con nadie.</p>
+  </div>
+</section>
+
+<section class="pack">
+  <div class="in">
+    <p class="eyebrow">El envase</p>
+    <h2>La tapa de siempre. <em>Una pegatina.</em></h2>
+    <p class="lede">No hay que fabricar nada nuevo. Usamos nuestra tarrina redonda de reparto y la cerramos con una pegatina de edición limitada, una por sabor: vuestra marca es lo primero que ve quien abre la bolsa del pedido.</p>
+    <img class="pack-img" src="img/dos.jpg" width="1800" height="1200" loading="lazy" alt="Las dos tarrinas cerradas con su pegatina: Ignacios Guadalupe con Chipotla e Ignacios Cienfuegos con Mantex-Mex, cada una junto a su bolsa">
+    <img class="pack-img" src="img/packaging.jpg" width="1800" height="1200" loading="lazy" alt="Maqueta del envase: tarrina redonda cerrada con la pegatina Ignacios Guadalupe en la tapa y, al lado, abierta con el plato">
+    <div class="dos-peg">
+      <img src="img/pegatina.jpg" width="1200" height="1200" loading="lazy" alt="Pegatina redonda Ignacios Guadalupe, versión Chipotla">
+      <img src="img/pegatina-mantex.jpg" width="1200" height="1200" loading="lazy" alt="Pegatina redonda Ignacios Cienfuegos, versión Mantex-Mex">
+    </div>
+    <ul class="ticks" style="margin-top:22px">
+      <li>Pegatina redonda de unos 9 cm, se pega en cocina al cerrar el pedido.</li>
+      <li>Cada versión con los colores del envase de su sabor.</li>
+      <li>Sirve igual para sala, recogida y reparto.</li>
+      <li>El arte final se hace con vuestros logos originales y vuestro visto bueno.</li>
+    </ul>
+    <img class="pack-img" src="img/banner.jpg" width="1920" height="1080" loading="lazy" alt="Banner de la campaña: Ignacios, a la carta, con el plato y la bolsa de Ignacios Chipotla">
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="in">
+    <p class="eyebrow">Esto es cosa de dos</p>
+    <h2>Qué pone <em>cada uno</em></h2>
+    <p class="lede">Nosotros ponemos la cocina, los locales y el contenido. Nos gustaría que Jumpers se sumara con algo más que el permiso. Esto es lo que se nos ocurre; decidnos qué encaja y qué no.</p>
+    <div class="reparto">
+      <div class="col j">
+        <h3>Jumpers</h3>
+        <ul>
+          <li>Producto para la prueba y el piloto<span>Ignacios Chipotla y Mantex-Mex para las dos recetas.</span></li>
+          <li>Publicación conjunta en redes<span>Los vídeos salen como colaboración entre vuestro perfil y el nuestro.</span></li>
+          <li>Un detalle para el cliente<span>Una bolsita de Ignacios de regalo con cada pedido de la edición.</span></li>
+          <li>Material para los locales<span>Bolsas y elementos de marca para vestir barra y escaparate.</span></li>
+          <li>Logotipos originales y visto bueno a los artes</li>
+          <li>Si os encaja: apoyo para creadores o producción</li>
+        </ul>
+      </div>
+      <div class="col o">
+        <h3>Órale Padre</h3>
+        <ul>
+          <li>Las dos recetas y la prueba en cocina</li>
+          <li>Cuatro locales y nuestro reparto<span>Sala, recogida, Uber Eats y Glovo.</span></li>
+          <li>Vídeos y sesión de fotos<span>Los producimos nosotros.</span></li>
+          <li>Pegatinas, cartelería y carta</li>
+          <li>Coordinación con creadores de Sevilla</li>
+          <li>Datos del piloto<span>Qué se vende de cada sabor y qué dice la gente.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="in">
+    <p class="eyebrow">Cómo lo haríamos</p>
+    <h2>Primero la prueba, <em>luego el ruido</em></h2>
+    <div class="pasos">
+      <div class="paso"><span class="k">Paso 1 · Cocina</span><h3>Prueba en dos locales</h3><p>Los dos platos, en Tomares y Los Remedios.</p><ul><li>Ración montada frente a toppings húmedos aparte.</li><li>Crujiente recién hecho, a los 15 y a los 30 minutos.</li><li>Coste y margen de la ración.</li></ul></div>
+      <div class="paso"><span class="k">Paso 2 · Si funciona</span><h3>Piloto de dos semanas</h3><p>En los cuatro locales, en sala, recogida y reparto, con las pegatinas, los vídeos en la calle, las fotos y los creadores. Os pasamos lo que se venda de cada sabor y lo que diga la gente.</p></div>
+      <div class="paso"><span class="k">Paso 3 · A valorar juntos</span><h3>Empujón en reparto</h3><p>Ver con Uber Eats y Glovo si tiene sentido destacarlo en sus aplicaciones. Hoy no hay nada hablado con ellos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="somos">
+  <div class="in">
+    <p class="eyebrow">Quiénes somos</p>
+    <h2>Órale Padre</h2>
+    <p class="lede" style="color:#f6e7e8">Mexican street food en Sevilla desde 2021. Burritos, tacos y nachos, que están entre lo que más vendemos.</p>
+    <div class="cifras">
+      <div class="cifra"><b>4</b><span>locales: San Luis, Los Remedios, Sevilla Este y Tomares</span></div>
+      <div class="cifra"><b>4,5</b><span>en Google, con 766 reseñas</span></div>
+      <div class="cifra"><b>98 %</b><span>de valoración positiva en Glovo</span></div>
+      <div class="cifra"><b>4,4</b><span>en Uber Eats (Los Remedios)</span></div>
+    </div>
+    <p class="nota" style="color:#f3c9cf">Valoraciones consultadas el 11 de diciembre de 2026.</p>
+  </div>
+</section>
+
+<section class="cierre" id="prueba">
+  <div class="in">
+    <h2>¿Hacemos la primera prueba?</h2>
+    <p>Con unas bolsas de Chipotla y de Mantex-Mex montamos los dos platos en cocina y os enseñamos el resultado en foto y vídeo.</p>
+    <div class="acc">
+      <a class="btn btn-am" href="mailto:orale.padre.food@gmail.com?subject=Ignacios%2C%20a%20la%20carta%20%C2%B7%20primera%20prueba">Escribirnos por email</a>
+      <a class="btn btn-cl" href="https://instagram.com/orale_padre" target="_blank" rel="noopener">@orale_padre en Instagram</a>
+    </div>
+    <ul class="pide" aria-label="Lo que necesitaríamos de Jumpers">
+      <li>Para empezar solo hace falta producto</li>
+      <li>El resto lo hablamos después de probarlo</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img class="chapa-logo" src="img/logo-orale.png" width="280" height="337" alt="Órale Padre">
+  <p class="mono">Órale Padre × Jumpers · propuesta de colaboración</p>
+  <p>Documento privado para el equipo de Jumpers. La colaboración no está aprobada: Jumpers, Ignacios, Chipotla y Mantex-Mex son marcas de sus titulares y se muestran aquí solo para ilustrar la propuesta. Página no enlazada ni indexada.</p>
+</footer>
+
+<script>
+(function () {
+  var caja = document.querySelector('.versiones');
+  document.querySelectorAll('.bando button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      caja.dataset.v = b.dataset.v;
+      document.querySelectorAll('.bando button').forEach(function (x) {
+        var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+      });
+    });
+  });
+  var nachos = [].slice.call(document.querySelectorAll('.saltan button'));
+  function salta(n) { n.classList.remove('salta'); void n.offsetWidth; n.classList.add('salta'); }
+  nachos.forEach(function (n) { n.addEventListener('click', function () { salta(n); }); });
+  // Uno salta solo de vez en cuando, para que se entienda que se pueden tocar
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () { salta(nachos[Math.floor(Math.random() * nachos.length)]); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>
