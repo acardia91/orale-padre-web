@@ -40,12 +40,15 @@
   .dest-txt h3{margin:0 0 4px;font-size:16px;line-height:1.2}
   .dest-txt p{margin:0 0 6px;font-size:13px;color:var(--tinta-2)}
   .dest-txt .precio{font-weight:800;font-size:17px;color:var(--burdeos)}
+  /* Botón de idioma */
+  .idioma{margin-left:auto;min-width:48px;min-height:40px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:800 14px/1 'Archivo',sans-serif;letter-spacing:.06em;cursor:pointer}
 </style>
 </head>
 <body>
 <header class="cab">
   <a class="cab-logo" href="/" aria-label="Órale Padre, web principal"><img src="/img/logo-tinta.png" alt="Órale Padre" width="120" height="40"></a>
   <div class="cab-local"><span class="cab-k">Carta de</span><strong id="nombre-local">Órale Padre</strong></div>
+  <button type="button" class="idioma" id="idioma" lang="en" aria-label="See the menu in English">EN</button>
 </header>
 
 <main id="vista-elegir" hidden>
@@ -63,6 +66,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/pedir/api.js?v=20261124h"></script>
-<script src="carta.js?v=3"></script>
+<script src="en.js?v=1"></script>
+<script src="carta.js?v=4"></script>
 </body>
 </html>
