@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caja de tacos para montar en casa · envío 24/48 h · Órale Padre</title>
+<meta name="description" content="Te mandamos la caja de tacos de Órale Padre a casa en 24/48 h, refrigerada: la carne cocinada en Sevilla, tortillas, guacamole y salsas. Tú solo calientas y montas. Envío a toda la península.">
+<link rel="canonical" href="https://www.oralepadre.com/en-casa/">
+<meta name="theme-color" content="#241A1C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Órale Padre">
+<meta property="og:title" content="Órale en casa · la caja de tacos para montar donde quieras">
+<meta property="og:description" content="Carne de Órale Padre, tortillas, guacamole y salsas. Llega refrigerada en 24/48 h a toda la península.">
+<meta property="og:url" content="https://www.oralepadre.com/en-casa/">
+<meta property="og:image" content="https://www.oralepadre.com/img/og.jpg">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   ÓRALE EN CASA · caja de tacos para montar, con envío a la península
+   Página suelta con el CSS dentro, como /catering y /vecino.
+   Mismos colores y letras que la web: crema, tinta y burdeos.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --crema:#F5EEE6; --crema-2:#EDE2D6; --crema-3:#FBF7F2; --linea:#DDD0C2;
+  --tinta:#241A1C; --tinta-2:#574548; --humo:#6E5C60;
+  --burdeos:#7C2430; --burdeos-d:#5E1A24; --burdeos-cl:#F2E0DF;
+  --oro:#C98A12; --nopal:#4F7A3A; --azul:#2E5E7E;
+  --filete:rgba(124,36,48,.34);
+  --display:'Anton','Arial Narrow',Impact,sans-serif;
+  --texto:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --gut:clamp(18px,5vw,64px); --max:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:70px}
+body{background:var(--crema); color:var(--tinta); font-family:var(--texto); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip}
+img{max-width:100%; height:auto; display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+.env{width:100%; max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
+.k{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--burdeos)}
+h1,h2{font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.005em; text-wrap:balance}
+h2{font-size:clamp(38px,7.4vw,76px); line-height:.94}
+.lede{color:var(--tinta-2); max-width:58ch; font-size:clamp(16px,1.9vw,19px)}
+section{padding:clamp(52px,8vw,104px) 0}
+.cab{display:grid; gap:14px; margin-bottom:clamp(26px,4.5vw,44px)}
+:focus-visible{outline:3px solid var(--azul); outline-offset:3px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 26px; border-radius:2px; font-family:var(--display); font-size:19px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; border:2px solid transparent; transition:transform .15s ease, background-color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-burdeos{background:var(--burdeos); color:var(--crema)} .btn-burdeos:hover{background:var(--burdeos-d)}
+.btn-crema{background:var(--crema); color:var(--tinta)} .btn-crema:hover{background:#fff}
+.btn-linea{border-color:currentColor; background:transparent}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none}
+
+/* Barra */
+.barra{position:sticky; top:0; z-index:40; background:rgba(36,26,28,.96); color:var(--crema); backdrop-filter:blur(8px)}
+.barra-in{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:58px}
+.marca{display:flex; align-items:center; gap:10px; text-decoration:none}
+.marca img{width:32px}
+.marca span{font-family:var(--display); font-size:17px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap}
+.marca small{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#E9A9A0; margin-left:2px}
+.barra nav{display:flex; align-items:center; gap:clamp(10px,2.4vw,26px); font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase}
+.barra nav a{text-decoration:none; padding:8px 0}
+.barra nav a.ir{background:var(--crema); color:var(--tinta); padding:9px 14px; font-weight:600; white-space:nowrap}
+@media (max-width:720px){ .barra nav a:not(.ir){display:none} .marca small{display:none} }
+@media (max-width:420px){ .barra nav a.ir{padding:8px 10px; letter-spacing:.08em} .portada-acc .btn{padding:0 18px; font-size:17px} }
+
+/* Portada */
+.portada{background:var(--tinta); color:var(--crema); padding:0; overflow:hidden}
+.portada-in{display:grid; grid-template-columns:7fr 5fr; min-height:min(80svh,700px)}
+.portada-txt{padding:clamp(40px,7vw,92px) var(--gut); display:flex; flex-direction:column; justify-content:center; gap:18px; max-width:760px; margin-left:auto; width:100%}
+.portada .k{color:#F0998C}
+h1{font-size:clamp(52px,10vw,124px); line-height:.86}
+h1 em{font-style:normal; color:#F0998C}
+.portada-sub{font-size:clamp(17px,2.1vw,22px); max-width:38ch; color:rgba(245,238,230,.88)}
+.portada-acc{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px}
+.portada-datos{list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:rgba(245,238,230,.74)}
+.portada-datos li::before{content:"✦ "; color:#F0998C}
+/* Mosaico: la caja «por dentro». Tacos arriba y abajo, carne y guacamole en medio */
+.portada-foto{position:relative; height:min(80svh,700px); min-height:420px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:4px; background:var(--tinta); padding:4px 0 4px 4px; overflow:hidden}
+.portada-foto img{width:100%; height:100%; object-fit:cover; min-height:0}
+.pf-a{grid-column:1/-1} .pf-b{grid-row:2/4; object-position:center 80%} .pf-c{object-position:center 60%}
+.portada-foto::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, var(--tinta) 0, rgba(36,26,28,0) 22%)}
+@media (max-width:860px){
+  .portada-in{grid-template-columns:1fr; min-height:0}
+  .portada-foto{order:-1; height:44svh; min-height:260px; padding:0; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  .pf-a{grid-column:1; grid-row:1/3} .pf-b{grid-column:2; grid-row:1/3} .pf-c{grid-column:3; grid-row:1} .pf-d{grid-column:3; grid-row:2}
+  .portada-foto::after{background:linear-gradient(180deg, rgba(36,26,28,0) 45%, var(--tinta) 100%)}
+  .portada-txt{padding-top:8px}
+}
+
+/* Cómo funciona */
+.como ol{list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:p}
+.como li{background:var(--crema-3); border:1px solid var(--filete); padding:20px 18px; display:grid; gap:8px; align-content:start}
+.como li b{font-family:var(--display); font-weight:400; font-size:30px; line-height:1; color:var(--burdeos)}
+.como li h3{font-size:18px; font-weight:800; line-height:1.2}
+.como li p{font-size:14.5px; color:var(--tinta-2)}
+@media (max-width:860px){ .como ol{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .como ol{grid-template-columns:1fr} }
+
+/* Configurador */
+.pedido{background:var(--crema-2)}
+.pedido-in{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(22px,4vw,48px); align-items:start}
+.pasos{display:grid; gap:14px}
+.paso{background:var(--crema-3); border:1px solid var(--filete); padding:clamp(16px,2.6vw,26px)}
+.paso-cab{display:flex; align-items:baseline; gap:12px; margin-bottom:14px}
+.paso-n{font-family:var(--display); font-size:30px; line-height:1; color:var(--burdeos)}
+.paso h3{font-size:19px; font-weight:800; line-height:1.2}
+.paso-nota{font-size:14px; color:var(--humo); margin-top:10px}
+.cajas{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.caja{text-align:left; border:2px solid var(--tinta); background:var(--crema-3); padding:14px 14px 16px; border-radius:2px; display:grid; gap:3px; position:relative}
+.caja b{font-family:var(--display); font-weight:400; font-size:clamp(30px,4vw,40px); line-height:.95}
+.caja span{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-2)}
+.caja strong{font-size:18px; font-weight:800; margin-top:6px}
+.caja small{font-size:12.5px; color:var(--humo)}
+.caja em{position:absolute; top:-11px; right:10px; background:var(--oro); color:var(--tinta); font-style:normal; font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:3px 7px}
+.caja[aria-pressed=true]{background:var(--tinta); color:var(--crema)}
+.caja[aria-pressed=true] span, .caja[aria-pressed=true] small{color:rgba(245,238,230,.8)}
+
+
+.prots{display:grid; gap:10px}
+.prot{display:grid; grid-template-columns:64px 1fr auto; gap:14px; align-items:center; border:1px solid var(--filete); background:#fff; padding:10px 12px}
+.prot img{width:64px; height:64px; object-fit:cover; border-radius:2px}
+.prot b{display:block; font-size:17px}
+.prot span{font-size:13.5px; color:var(--tinta-2); line-height:1.35; display:block}
+.paso-cont{display:flex; align-items:center; gap:4px}
+.paso-cont button{width:40px; height:40px; border:2px solid var(--tinta); background:var(--crema-3); font-weight:800; font-size:20px; line-height:1; border-radius:2px}
+.paso-cont button:disabled{opacity:.3; cursor:not-allowed}
+.paso-cont output{min-width:2.4ch; text-align:center; font-family:var(--display); font-size:26px; font-variant-numeric:tabular-nums}
+.cuenta-kg{margin-top:12px; font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; padding:9px 11px; background:var(--burdeos-cl); color:var(--burdeos-d); border-left:3px solid var(--burdeos)}
+.cuenta-kg.ok{background:#E3EEDC; color:#2F5222; border-color:var(--nopal)}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{min-height:44px; padding:0 16px; border:2px solid var(--tinta); background:transparent; border-radius:999px; font-weight:700; font-size:15px}
+.chip[aria-pressed=true]{background:var(--tinta); color:var(--crema)}
+.chip:disabled{opacity:.35; cursor:not-allowed}
+
+.lleva{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:15px}
+.lleva li{display:flex; gap:8px} .lleva li::before{content:"✓"; color:var(--nopal); font-weight:800}
+.lleva li b{font-variant-numeric:tabular-nums}
+@media (max-width:520px){ .lleva{grid-template-columns:1fr} }
+
+.extras{display:grid; gap:8px}
+.extra{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--filete)}
+.extra:first-child{border-top:0}
+.extra b{display:block; font-size:16px}
+.extra span{font-size:13.5px; color:var(--tinta-2)}
+
+.campos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.campo{display:grid; gap:5px}
+.campo.ancho{grid-column:1/-1}
+.campo label{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--humo)}
+.campo input,.campo select,.campo textarea{min-height:48px; padding:10px 12px; border:2px solid var(--tinta); background:#fff; border-radius:2px; width:100%}
+.campo textarea{min-height:84px; resize:vertical}
+.campo .err{font-size:13px; color:var(--burdeos); font-weight:700}
+.legal{display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:14px; color:var(--tinta-2); margin-top:12px}
+.legal input{width:20px; height:20px; accent-color:var(--burdeos); margin-top:2px}
+@media (max-width:560px){ .campos{grid-template-columns:1fr} }
+.fechas{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.fecha{border:2px solid var(--tinta); background:var(--crema-3); min-height:64px; border-radius:2px; display:grid; place-content:center; text-align:center; line-height:1.15}
+.fecha b{font-family:var(--display); font-weight:400; font-size:22px}
+.fecha small{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase}
+.fecha[aria-pressed=true]{background:var(--tinta); color:var(--crema)}
+@media (max-width:520px){ .fechas{grid-template-columns:repeat(3,1fr)} }
+
+/* Tique */
+.tique{position:sticky; top:74px; background:#fff; padding:22px 20px 34px; font-family:var(--mono); font-size:13.5px; box-shadow:0 14px 34px -18px rgba(36,26,28,.5);
+  --d:10px; -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--d) 100%; mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--d) 100%}
+.tique-cab{text-align:center; border-bottom:2px dashed var(--linea); padding-bottom:12px; margin-bottom:12px}
+.tique-cab b{font-family:var(--display); font-weight:400; font-size:26px; letter-spacing:.04em; text-transform:uppercase; display:block; line-height:1}
+.tique-cab span{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--humo)}
+.tique dl{display:grid; grid-template-columns:1fr auto; gap:7px 12px}
+.tique dt{color:var(--tinta-2)} .tique dd{text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+.tique .sub{grid-column:1/-1; border-top:2px dashed var(--linea); margin:6px 0 2px}
+.tique .total dt,.tique .total dd{font-family:var(--display); font-weight:400; font-size:30px; text-transform:uppercase; color:var(--burdeos); line-height:1.1}
+.tique-pp{text-align:center; margin:12px 0 0; font-size:12.5px; color:var(--tinta-2)}
+.tique-aviso{font-family:var(--texto); font-size:13px; background:var(--burdeos-cl); color:var(--burdeos-d); padding:9px 11px; margin-top:12px; border-left:3px solid var(--burdeos)}
+.tique .btn{width:100%; margin-top:16px; font-size:18px}
+.tique-pie{font-family:var(--texto); font-size:12px; color:var(--humo); margin-top:10px; text-align:center}
+@media (max-width:920px){ .pedido-in{grid-template-columns:1fr} .tique{position:static} }
+
+.hecho{background:var(--tinta); color:var(--crema); padding:clamp(22px,4vw,34px); display:grid; gap:12px}
+.hecho h3{font-family:var(--display); font-weight:400; font-size:clamp(32px,5vw,46px); text-transform:uppercase; line-height:.95}
+.hecho p{color:rgba(245,238,230,.86)}
+.btn-wa{background:#1FA855; color:#fff; border-color:#1FA855}
+
+/* Preguntas */
+.faq details{border-top:2px solid var(--tinta); padding:16px 0}
+.faq details:last-child{border-bottom:2px solid var(--tinta)}
+.faq summary{font-weight:800; font-size:18px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.faq summary::after{content:"+"; font-family:var(--display); font-size:26px; line-height:1; color:var(--burdeos)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px; color:var(--tinta-2); max-width:70ch}
+
+footer{border-top:2px solid var(--tinta); padding:28px 0 calc(40px + env(safe-area-inset-bottom)); font-size:14.5px; color:var(--tinta-2)}
+.pie{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; justify-content:space-between}
+.pie nav{display:flex; flex-wrap:wrap; gap:6px 22px}
+.pie-marca{display:flex; align-items:center; gap:12px} .pie-marca img{width:40px}
+
+/* Barra fija en móvil con el total */
+.fija{position:fixed; left:0; right:0; bottom:0; z-index:45; background:var(--tinta); color:var(--crema); display:none; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.fija small{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.8}
+.fija b{font-family:var(--display); font-weight:400; font-size:26px}
+.fija .btn{min-height:46px; font-size:16px; padding:0 18px}
+@media (max-width:920px){ body.con-fija .fija{display:flex} footer{padding-bottom:110px} }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="env barra-in">
+    <a class="marca" href="/" aria-label="Órale Padre, inicio"><img src="/img/logo.png" alt="" width="280" height="347"><span>Órale Padre</span><small>En casa</small></a>
+    <nav aria-label="Secciones">
+      <a href="#como">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="ir" href="#pedido">Montar mi caja</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="portada">
+  <div class="portada-in">
+    <div class="portada-txt">
+      <p class="k">Órale en casa · envío a toda la península</p>
+      <h1>Tus tacos.<br>Tu casa.<br><em>Tu fiesta.</em></h1>
+      <p class="portada-sub">Te mandamos la carne de Órale Padre cocinada en Sevilla, las tortillas, el guacamole y las salsas. Tú calientas, montas y quedas como un rey.</p>
+      <div class="portada-acc">
+        <a class="btn btn-crema" href="#pedido">Montar mi caja</a>
+        <a class="btn btn-linea" href="#como">Cómo funciona</a>
+      </div>
+      <ul class="portada-datos">
+        <li>Llega en 24/48 h</li>
+        <li>Refrigerada, sin congelar</li>
+        <li>Desde 6 personas</li>
+      </ul>
+    </div>
+    <div class="portada-foto" role="img" aria-label="Lo que va en la caja: tacos de cochinita, carne cocinada, guacamole de casa y tacos de pollo">
+      <img class="pf-a" src="/img/carta/taco-lady-cochinita.jpg" alt="" width="900" height="900" fetchpriority="high">
+      <img class="pf-b" src="/img/textura-carne.jpg" alt="" width="1000" height="1294">
+      <img class="pf-c" src="/img/guacamole.jpg" alt="" width="760" height="1351">
+      <img class="pf-d" src="/img/carta/taco-buffalo.jpg" alt="" width="900" height="900">
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <div class="env">
+    <div class="cab">
+      <p class="k">Cómo funciona</p>
+      <h2>Cuatro pasos<br>y a comer</h2>
+    </div>
+    <ol>
+      <li><b>01</b><h3>Eliges tu caja</h3><p>Para cuántos sois y qué carnes queréis. Cada kilo de carne da para unas 6 personas.</p></li>
+      <li><b>02</b><h3>La cocinamos</h3><p>En nuestra cocina de Sevilla, el día antes de salir. Envasada al vacío, sin congelar.</p></li>
+      <li><b>03</b><h3>Sale refrigerada</h3><p>Caja isotérmica con frío. La recibes el día que elijas, de martes a viernes.</p></li>
+      <li><b>04</b><h3>Calientas y montas</h3><p>5 minutos en la sartén. Tortilla, carne, guacamole, salsa y a disfrutar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pedido" id="pedido">
+  <div class="env">
+    <div class="cab">
+      <p class="k">Haz tu pedido</p>
+      <h2>Monta tu caja</h2>
+      <p class="lede">Elige para cuántos sois, reparte los kilos de carne entre los sabores que quieras y dinos dónde y cuándo te la llevamos.</p>
+    </div>
+
+    <div class="pedido-in">
+      <form class="pasos" id="form" novalidate>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">1</span><h3>¿Para cuántos sois?</h3></div>
+          <div class="cajas" id="cajas"></div>
+          <p class="paso-nota">Calculamos 4 tacos por persona (unos 160 g de carne). Si sois de mucho comer, añade un kilo extra abajo.</p>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">2</span><h3>Elige las carnes · paquetes de 1 kg</h3></div>
+          <div class="prots" id="prots"></div>
+          <p class="cuenta-kg" id="cuenta-kg" role="status"></p>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">3</span><h3>Elige las salsas</h3></div>
+          <div class="chips" id="salsas"></div>
+          <p class="paso-nota" id="salsas-nota"></p>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">4</span><h3>Lo que lleva tu caja</h3></div>
+          <ul class="lleva" id="lleva"></ul>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">5</span><h3>¿Algo más?</h3></div>
+          <div class="extras" id="extras"></div>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">6</span><h3>¿Cuándo la quieres recibir?</h3></div>
+          <div class="fechas" id="fechas"></div>
+          <p class="paso-nota" id="fechas-nota"></p>
+        </div>
+
+        <div class="paso">
+          <div class="paso-cab"><span class="paso-n">7</span><h3>¿Dónde te la llevamos?</h3></div>
+          <div class="campos">
+            <div class="campo"><label for="nombre">Nombre y apellidos</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="120"></div>
+            <div class="campo"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required maxlength="20"></div>
+            <div class="campo ancho"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+            <div class="campo ancho"><label for="dir">Dirección (calle, número, piso)</label><input id="dir" name="dir" autocomplete="street-address" required maxlength="200"></div>
+            <div class="campo"><label for="cp">Código postal</label><input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required maxlength="5" pattern="[0-9]{5}"><span class="err" id="cp-err" hidden></span></div>
+            <div class="campo"><label for="ciudad">Población</label><input id="ciudad" name="ciudad" autocomplete="address-level2" required maxlength="100"></div>
+            <div class="campo ancho"><label for="notas">Notas para el repartidor o para nosotros (opcional)</label><textarea id="notas" name="notas" maxlength="600" placeholder="Horario en el que hay alguien, alergias, si es un regalo…"></textarea></div>
+          </div>
+          <label class="legal"><input type="checkbox" id="acepto" required><span>He leído el <a href="/legal.html" target="_blank" rel="noopener">aviso legal, la privacidad y los alérgenos</a>. Usaremos tus datos solo para este pedido.</span></label>
+        </div>
+      </form>
+
+      <aside>
+        <div class="tique" id="tique" aria-live="polite">
+          <div class="tique-cab"><b>Tu caja</b><span>Órale en casa</span></div>
+          <dl id="tique-lineas"></dl>
+          <p class="tique-pp" id="tique-pp"></p>
+          <p class="tique-aviso" id="tique-aviso" hidden></p>
+          <button class="btn btn-burdeos" type="submit" form="form" id="enviar">Pedir y pagar</button>
+          <p class="tique-pie">Pagas con tarjeta en el paso siguiente, en la página segura de Stripe. Después te escribimos para confirmar la entrega.</p>
+        </div>
+        <div class="hecho" id="hecho" tabindex="-1" hidden>
+          <h3>¡Pedido recibido!</h3>
+          <p id="hecho-txt"></p>
+          <button class="btn btn-burdeos" type="button" id="hecho-pagar" hidden>Volver a pagar</button>
+          <a class="btn btn-wa" id="hecho-wa" href="#" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="env">
+    <div class="cab">
+      <p class="k">Preguntas</p>
+      <h2>Lo que nos<br>preguntáis</h2>
+    </div>
+    <details><summary>¿A dónde enviáis?</summary><p>A toda la península: España sin Baleares, Canarias, Ceuta ni Melilla. Lo comprobamos con tu código postal antes de que hagas el pedido.</p></details>
+    <details><summary>¿Cuándo llega?</summary><p>Eliges el día de entrega, de martes a viernes. La caja sale de Sevilla el día laborable anterior y llega en 24/48 h. No enviamos en fin de semana para que no pase días en un almacén.</p></details>
+    <details><summary>¿Cómo se conserva?</summary><p>Llega refrigerada en caja isotérmica. Mételo todo en la nevera nada más recibirlo. La carne va envasada al vacío y cada paquete lleva su fecha de consumo.</p></details>
+    <details><summary>¿Cómo lo preparo?</summary><p>Calienta la carne 5 minutos en una sartén con su jugo. Las tortillas, 20-30 segundos por cada lado en la sartén seca. Luego tortilla, carne, guacamole, cebolla, queso y salsa. Dentro de la caja van las instrucciones.</p></details>
+    <details><summary>¿Y los alérgenos?</summary><p>Tienes la información de cada producto en el <a href="/legal.html">apartado de alérgenos</a>. Si tienes una alergia, dínoslo en las notas y te llamamos antes de prepararlo.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Con tarjeta, al hacer el pedido, en la página segura de Stripe (la misma que usamos para los pedidos para recoger). La caja se prepara solo cuando está pagada, y después te escribimos para confirmar la entrega.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="env pie">
+    <p class="pie-marca"><img src="/img/logo.png" alt="" width="280" height="347"><span>Órale Padre · Mexican street food · Sevilla, desde 2021</span></p>
+    <nav aria-label="Pie">
+      <a href="/">Web</a>
+      <a href="/catering/">Catering</a>
+      <a href="https://instagram.com/orale_padre" target="_blank" rel="noopener">Instagram</a>
+      <a href="/legal.html">Aviso legal y alérgenos</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="fija" id="fija">
+  <div><small id="fija-txt"></small><b id="fija-total">—</b></div>
+  <a class="btn btn-crema" href="#tique">Ver mi caja</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ══ CONFIGURACIÓN · todo con IVA incluido ═════════════════════════════
+     PRECIOS PROVISIONALES: hay que cerrarlos con el escandallo y la tarifa
+     real de la mensajería en frío. Si se cambian aquí, hay que cambiarlos
+     también en supabase/98-pedidos-en-casa.sql (allí se recalcula el total
+     y el que vale es ese). */
+  var CONFIG = {
+    whatsapp: '34661018380',
+    supabase: { url: 'https://pnpmigcbqgcggtkfkqeh.supabase.co', clave: 'sb_publishable_O52yBoiZ7mtqR4Y1E6JsjQ_L8pK_mUZ' },
+    personasPorKg: 6, tacosPorPersona: 4,
+    /* Cajas: kilos de carne → precio. Lo demás sale de los kilos. */
+    cajas: [
+      { kg: 1, precio: 54 },
+      { kg: 2, precio: 99, top: 'La más pedida' },
+      { kg: 3, precio: 139 },
+      { kg: 4, precio: 179 }
+    ],
+    proteinas: [
+      { id: 'cochinita', nombre: 'Cochinita pibil', desc: 'Cerdo marinado en achiote y naranja, a baja temperatura.', foto: '/img/carta/taco-lady-cochinita.jpg' },
+      { id: 'pastor', nombre: 'Pollo al pastor', desc: 'Pollo con chile morita y achiote, al estilo de la calle.', foto: '/img/carta/burro-pollo-pastor.jpg' },
+      { id: 'butter', nombre: 'Butter chicken', desc: 'Pollo en mantequilla con especias, cremoso y suave.', foto: '/img/carta/quesadilla-butter-chicken.jpg' }
+    ],
+    salsas: ['Mayo lima', 'Mayo chipotle', 'Verde-guacamole', 'Sriracha de coco', 'Verde mexicana'],
+    /* Por cada kilo de carne */
+    porKg: { tortillas: 24, guacamole: 300, cebolla: 200, queso: 200, limas: 3 },
+    salsasIncluidas: function (kg) { return kg + 1; },
+    extras: [
+      { id: 'kg', nombre: 'Kilo extra de carne', desc: 'Para 6 personas más, con sus tortillas, guacamole y demás. Eliges el sabor arriba.', precio: 42, esKg: true },
+      { id: 'tortillas', nombre: 'Paquete de 12 tortillas', desc: 'Maíz, como las del local.', precio: 2.5 },
+      { id: 'guaca', nombre: 'Guacamole extra (300 g)', desc: 'El de casa, con su lima.', precio: 5.5 },
+      { id: 'salsa', nombre: 'Salsa extra (150 ml)', desc: 'Se suma a las que elijas arriba.', precio: 3 }
+    ],
+    envio: { precio: 9.9, gratisDesde: 120 },
+    /* Días sin entregas ni salidas (festivos nacionales) */
+    festivos: ['2026-12-25', '2027-01-01', '2027-01-06', '2027-03-25', '2027-03-26', '2027-05-01', '2027-08-15', '2027-10-12', '2027-11-01', '2027-12-06', '2027-12-08', '2027-12-25'],
+    horaCorte: 12   /* Pedido hecho antes de las 12:00 del día de salida */
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var eur = function (n) { return n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+  var E = { caja: 1, prot: { cochinita: 1, pastor: 0, butter: 0 }, salsas: [], extras: { kg: 0, tortillas: 0, guaca: 0, salsa: 0 }, fecha: null };
+
+  function kgTotal() { return CONFIG.cajas[E.caja].kg + E.extras.kg; }
+  function kgElegidos() { var s = 0; for (var k in E.prot) s += E.prot[k]; return s; }
+
+  /* ── Paso 1: cajas ── */
+  function pintarCajas() {
+    $('#cajas').innerHTML = CONFIG.cajas.map(function (c, i) {
+      var p = c.kg * CONFIG.personasPorKg;
+      return '<button type="button" class="caja" data-caja="' + i + '" aria-pressed="' + (E.caja === i) + '">' +
+        (c.top ? '<em>' + c.top + '</em>' : '') +
+        '<span>Para</span><b>' + p + ' pers.</b><span>' + c.kg + ' kg de carne</span>' +
+        '<strong>' + eur(c.precio) + '</strong><small>' + eur(c.precio / p) + ' por persona</small></button>';
+    }).join('');
+  }
+  $('#cajas').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-caja]'); if (!b) return;
+    E.caja = +b.dataset.caja; ajustarKg(); pintar();
+  });
+
+  /* ── Paso 2: carnes ── */
+  function ajustarKg() {
+    /* Si sobran kilos (se ha bajado de caja), se quitan empezando por el último sabor */
+    var total = kgTotal(), ids = CONFIG.proteinas.map(function (p) { return p.id; });
+    for (var i = ids.length - 1; i >= 0 && kgElegidos() > total; i--) {
+      while (E.prot[ids[i]] > 0 && kgElegidos() > total) E.prot[ids[i]]--;
+    }
+    /* Si faltan y solo hay un sabor elegido, se completa con ese */
+    var conKg = ids.filter(function (id) { return E.prot[id] > 0; });
+    if (kgElegidos() < total && conKg.length <= 1) E.prot[conKg[0] || ids[0]] += total - kgElegidos();
+    var max = CONFIG.salsasIncluidas(CONFIG.cajas[E.caja].kg);
+    if (E.salsas.length > max) E.salsas = E.salsas.slice(0, max);
+  }
+  function pintarProts() {
+    var total = kgTotal(), lleno = kgElegidos() >= total;
+    $('#prots').innerHTML = CONFIG.proteinas.map(function (p) {
+      var n = E.prot[p.id];
+      return '<div class="prot"><img src="' + p.foto + '" alt="" width="64" height="64" loading="lazy"><div><b>' + p.nombre + '</b><span>' + p.desc + '</span></div>' +
+        '<div class="paso-cont"><button type="button" data-prot="' + p.id + '" data-d="-1" aria-label="Quitar un kilo de ' + p.nombre + '"' + (n ? '' : ' disabled') + '>−</button>' +
+        '<output aria-label="Kilos de ' + p.nombre + '">' + n + '</output>' +
+        '<button type="button" data-prot="' + p.id + '" data-d="1" aria-label="Añadir un kilo de ' + p.nombre + '"' + (lleno ? ' disabled' : '') + '>+</button></div></div>';
+    }).join('');
+    var falta = total - kgElegidos(), c = $('#cuenta-kg');
+    c.className = 'cuenta-kg' + (falta ? '' : ' ok');
+    c.textContent = falta ? 'Te ' + (falta === 1 ? 'falta 1 kilo' : 'faltan ' + falta + ' kilos') + ' por elegir (' + kgElegidos() + ' de ' + total + ').' : '✓ ' + total + (total === 1 ? ' kilo elegido' : ' kilos elegidos') + '. Puedes repetir sabor.';
+  }
+  $('#prots').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-prot]'); if (!b || b.disabled) return;
+    var d = +b.dataset.d, id = b.dataset.prot;
+    if (d > 0 && kgElegidos() >= kgTotal()) return;
+    E.prot[id] = Math.max(0, E.prot[id] + d); pintar();
+  });
+
+  /* ── Paso 3: salsas ── */
+  function pintarSalsas() {
+    var max = CONFIG.salsasIncluidas(CONFIG.cajas[E.caja].kg);
+    $('#salsas').innerHTML = CONFIG.salsas.map(function (s) {
+      var on = E.salsas.indexOf(s) >= 0;
+      return '<button type="button" class="chip" data-salsa="' + s + '" aria-pressed="' + on + '"' + (!on && E.salsas.length >= max ? ' disabled' : '') + '>' + s + '</button>';
+    }).join('');
+    $('#salsas-nota').textContent = 'Tu caja lleva ' + max + ' botes de salsa de 150 ml. Elegidas ' + E.salsas.length + ' de ' + max + (E.salsas.length < max ? ' (si no eliges, ponemos las favoritas de la casa).' : '.');
+  }
+  $('#salsas').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-salsa]'); if (!b || b.disabled) return;
+    var s = b.dataset.salsa, i = E.salsas.indexOf(s);
+    if (i >= 0) E.salsas.splice(i, 1); else E.salsas.push(s);
+    pintar();
+  });
+
+  /* ── Paso 4: lo que lleva ── */
+  function contenido() {
+    var kg = kgTotal(), q = CONFIG.porKg, ex = E.extras;
+    return {
+      kg: kg,
+      personas: kg * CONFIG.personasPorKg,
+      tortillas: kg * q.tortillas + ex.tortillas * 12,
+      guacamole: kg * q.guacamole + ex.guaca * 300,
+      salsas: CONFIG.salsasIncluidas(CONFIG.cajas[E.caja].kg) + ex.salsa,
+      cebolla: kg * q.cebolla, queso: kg * q.queso, limas: kg * q.limas
+    };
+  }
+  function gramos(g) { return g >= 1000 ? (g / 1000).toLocaleString('es-ES') + ' kg' : g + ' g'; }
+  function pintarLleva() {
+    var c = contenido();
+    var carnes = CONFIG.proteinas.filter(function (p) { return E.prot[p.id]; }).map(function (p) { return E.prot[p.id] + ' kg ' + p.nombre.toLowerCase(); }).join(' + ');
+    $('#lleva').innerHTML = [
+      '<b>' + (carnes || c.kg + ' kg de carne') + '</b>',
+      '<b>' + c.tortillas + '</b> tortillas de maíz',
+      '<b>' + gramos(c.guacamole) + '</b> de guacamole',
+      '<b>' + c.salsas + '</b> salsas de 150 ml',
+      '<b>' + gramos(c.cebolla) + '</b> de cebolla encurtida',
+      '<b>' + gramos(c.queso) + '</b> de mezcla 4 quesos',
+      '<b>' + c.limas + '</b> limas',
+      'Instrucciones para montarlo'
+    ].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('');
+  }
+
+  /* ── Paso 5: extras ── */
+  function pintarExtras() {
+    $('#extras').innerHTML = CONFIG.extras.map(function (x) {
+      var n = E.extras[x.id];
+      return '<div class="extra"><div><b>' + x.nombre + ' · ' + eur(x.precio) + '</b><span>' + x.desc + '</span></div>' +
+        '<div class="paso-cont"><button type="button" data-extra="' + x.id + '" data-d="-1" aria-label="Quitar ' + x.nombre + '"' + (n ? '' : ' disabled') + '>−</button>' +
+        '<output>' + n + '</output><button type="button" data-extra="' + x.id + '" data-d="1" aria-label="Añadir ' + x.nombre + '"' + (n >= 10 ? ' disabled' : '') + '>+</button></div></div>';
+    }).join('');
+  }
+  $('#extras').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-extra]'); if (!b || b.disabled) return;
+    var id = b.dataset.extra; E.extras[id] = Math.min(10, Math.max(0, E.extras[id] + (+b.dataset.d)));
+    if (id === 'kg') ajustarKg();
+    pintar();
+  });
+
+  /* ── Paso 6: fechas ──
+     Entrega de martes a viernes. Sale el día laborable anterior (lunes a jueves)
+     y el pedido tiene que entrar antes de las 12:00 de ese día (hora de Madrid). */
+  function madrid() {
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var o = {}; f.forEach(function (p) { o[p.type] = p.value; });
+    return { fecha: o.year + '-' + o.month + '-' + o.day, hora: +o.hour };
+  }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function fechasEntrega(n) {
+    var ahora = madrid(), out = [], d = new Date(ahora.fecha + 'T12:00:00Z');
+    for (var i = 0; i < 40 && out.length < n; i++) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      var dow = d.getUTCDay(); if (dow < 2 || dow > 5) continue;                 /* martes (2) a viernes (5) */
+      if (CONFIG.festivos.indexOf(iso(d)) >= 0) continue;
+      var sal = new Date(d); sal.setUTCDate(sal.getUTCDate() - 1);
+      if (CONFIG.festivos.indexOf(iso(sal)) >= 0) continue;
+      var s = iso(sal);
+      if (s < ahora.fecha || (s === ahora.fecha && ahora.hora >= CONFIG.horaCorte)) continue;
+      out.push(iso(d));
+    }
+    return out;
+  }
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function pintarFechas() {
+    var fs = fechasEntrega(8);
+    if (!E.fecha || fs.indexOf(E.fecha) < 0) E.fecha = fs[0];
+    $('#fechas').innerHTML = fs.map(function (f) {
+      var d = new Date(f + 'T12:00:00Z');
+      return '<button type="button" class="fecha" data-fecha="' + f + '" aria-pressed="' + (E.fecha === f) + '"><small>' + DIAS[d.getUTCDay()] + '</small><b>' + d.getUTCDate() + '</b><small>' + MESES[d.getUTCMonth()] + '</small></button>';
+    }).join('');
+    $('#fechas-nota').textContent = 'Entregamos de martes a viernes. Si haces el pedido antes de las 12:00, puede salir hoy mismo. La mensajería entrega en horario de mañana y tarde; si tienes preferencia, dilo en las notas.';
+  }
+  $('#fechas').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-fecha]'); if (!b) return; E.fecha = b.dataset.fecha; pintar();
+  });
+  function fechaLarga(f) {
+    var d = new Date(f + 'T12:00:00Z');
+    return ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getUTCMonth()];
+  }
+
+  /* ── Código postal: solo península ── */
+  function cpValido(cp) {
+    if (!/^\d{5}$/.test(cp)) return 'Escribe los 5 números del código postal.';
+    var p = +cp.slice(0, 2);
+    if (p < 1 || p > 52) return 'Ese código postal no existe.';
+    if (p === 7) return 'Por ahora no enviamos a Baleares.';
+    if (p === 35 || p === 38) return 'Por ahora no enviamos a Canarias.';
+    if (p === 51 || p === 52) return 'Por ahora no enviamos a Ceuta ni Melilla.';
+    return '';
+  }
+
+  /* ── Cuenta ── */
+  function calcular() {
+    var lineas = [], caja = CONFIG.cajas[E.caja];
+    lineas.push(['Caja ' + caja.kg * CONFIG.personasPorKg + ' personas', caja.precio]);
+    CONFIG.extras.forEach(function (x) { if (E.extras[x.id]) lineas.push([E.extras[x.id] + '× ' + x.nombre, E.extras[x.id] * x.precio]); });
+    var sub = lineas.reduce(function (s, l) { return s + l[1]; }, 0);
+    var envio = sub >= CONFIG.envio.gratisDesde ? 0 : CONFIG.envio.precio;
+    return { lineas: lineas, sub: sub, envio: envio, total: Math.round((sub + envio) * 100) / 100 };
+  }
+  function pintarTique() {
+    var c = calcular(), k = contenido();
+    $('#tique-lineas').innerHTML = c.lineas.map(function (l) { return '<dt>' + l[0] + '</dt><dd>' + eur(l[1]) + '</dd>'; }).join('') +
+      '<dt>Envío 24/48 h refrigerado</dt><dd>' + (c.envio ? eur(c.envio) : 'Gratis') + '</dd>' +
+      '<span class="sub"></span><div class="total" style="display:contents"><dt>Total</dt><dd>' + eur(c.total) + '</dd></div>';
+    $('#tique-pp').innerHTML = 'Para ' + k.personas + ' personas · ' + k.personas * CONFIG.tacosPorPersona + ' tacos · ' + eur(c.total / k.personas) + ' por persona' +
+      (c.envio ? '<br>Envío gratis a partir de ' + eur(CONFIG.envio.gratisDesde) : '');
+    var falta = kgTotal() - kgElegidos(), aviso = $('#tique-aviso');
+    aviso.hidden = !falta; aviso.textContent = falta ? 'Reparte los ' + kgTotal() + ' kilos de carne entre los sabores (paso 2).' : '';
+    $('#fija-txt').textContent = 'Caja ' + k.personas + ' personas · envío ' + (c.envio ? eur(c.envio) : 'gratis');
+    $('#fija-total').textContent = eur(c.total);
+  }
+
+  function pintar() { pintarCajas(); pintarProts(); pintarSalsas(); pintarLleva(); pintarExtras(); pintarFechas(); pintarTique(); }
+
+  /* Barra fija en el móvil mientras se monta la caja */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle('con-fija', es[0].isIntersecting); }, { rootMargin: '0px 0px -40% 0px' }).observe($('#form'));
+  }
+
+  $('#cp').addEventListener('input', function () {
+    var v = this.value.replace(/\D/g, '').slice(0, 5); this.value = v;
+    var e = v.length === 5 ? cpValido(v) : ''; $('#cp-err').hidden = !e; $('#cp-err').textContent = e;
+  });
+
+  function resumen(c) {
+    var k = contenido(), carnes = CONFIG.proteinas.filter(function (p) { return E.prot[p.id]; }).map(function (p) { return E.prot[p.id] + ' kg ' + p.nombre; }).join(', ');
+    return [
+      'Caja ' + k.personas + ' personas (' + k.kg + ' kg): ' + carnes,
+      'Salsas: ' + (E.salsas.length ? E.salsas.join(', ') : 'las de la casa') + ' · ' + k.salsas + ' botes',
+      k.tortillas + ' tortillas · ' + gramos(k.guacamole) + ' guacamole · ' + gramos(k.cebolla) + ' cebolla · ' + gramos(k.queso) + ' queso · ' + k.limas + ' limas'
+    ].concat(c.lineas.slice(1).map(function (l) { return 'Extra: ' + l[0] + ' ' + eur(l[1]); }))
+     .concat(['Envío: ' + (c.envio ? eur(c.envio) : 'gratis'), 'Total: ' + eur(c.total), 'Entrega: ' + fechaLarga(E.fecha)]).join('\n');
+  }
+
+  $('#form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, malo = null;
+    if (kgTotal() - kgElegidos()) { $('#prots').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var cpE = cpValido(f.cp.value.trim());
+    $('#cp-err').hidden = !cpE; $('#cp-err').textContent = cpE;
+    ['nombre', 'tel', 'email', 'dir', 'cp', 'ciudad'].forEach(function (n) { if (!malo && (!f[n].value.trim() || !f[n].checkValidity())) malo = f[n]; });
+    if (!malo && cpE) malo = f.cp;
+    if (!malo && !$('#acepto').checked) malo = $('#acepto');
+    if (malo) { malo.focus(); if (malo.reportValidity) malo.reportValidity(); return; }
+
+    var c = calcular(), txt = resumen(c), b = $('#enviar');
+    b.disabled = true; b.textContent = 'Enviando…';
+    var cuerpo = {
+      nombre: f.nombre.value.trim(), telefono: f.tel.value.trim(), email: f.email.value.trim(),
+      direccion: f.dir.value.trim(), cp: f.cp.value.trim(), poblacion: f.ciudad.value.trim(),
+      notas: f.notas.value.trim() || null, fecha_entrega: E.fecha,
+      caja_kg: CONFIG.cajas[E.caja].kg, proteinas: E.prot, salsas: E.salsas, extras: E.extras,
+      total_web_cent: Math.round(c.total * 100), resumen: txt
+    };
+    function fin(ok, numero) {
+      mostrar(ok
+        ? 'Hemos guardado tu pedido nº ' + numero + ', pero no hemos podido abrir el pago ahora mismo. Te escribimos en menos de 24 horas a ' + cuerpo.email + ' con el enlace para pagar con tarjeta.'
+        : 'No hemos podido guardar el pedido por internet. Mándanoslo por WhatsApp con el botón de abajo y lo apuntamos nosotros.',
+        ok ? '¡Pedido guardado!' : 'Algo ha fallado', numero, txt);
+    }
+    var S = CONFIG.supabase;
+    fetch(S.url + '/rest/v1/rpc/pedir_en_casa', {
+      method: 'POST',
+      headers: { apikey: S.clave, Authorization: 'Bearer ' + S.clave, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p: cuerpo })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (r.ok && d && d.numero) {
+          b.textContent = 'Abriendo el pago…';
+          try { sessionStorage.setItem('enCasa:' + d.token, JSON.stringify({ numero: d.numero, email: cuerpo.email, fecha: E.fecha, txt: txt })); } catch (e) {}
+          return irAPagar(d.token).catch(function () { fin(true, d.numero); });
+        }
+        var m = (d && d.message) || '';
+        if (/^DATOS: /.test(m)) { b.disabled = false; b.textContent = 'Pedir y pagar'; alert(m.replace('DATOS: ', '')); return; }
+        fin(false);
+      });
+    }).catch(function () { fin(false); });
+  });
+
+  /* ── Pago con Stripe (misma función y cuenta que los pedidos para recoger) ── */
+  function cobro(datos) {
+    var S = CONFIG.supabase;
+    return fetch(S.url + '/functions/v1/stripe-checkout', {
+      method: 'POST',
+      headers: { apikey: S.clave, Authorization: 'Bearer ' + S.clave, 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ tipo: 'caja' }, datos))
+    }).then(function (r) { return r.json().then(function (d) { d._estado = r.status; return d; }); });
+  }
+  function irAPagar(token) {
+    return cobro({ token: token, volver: location.origin + location.pathname }).then(function (d) {
+      if (d && d.url) { location.href = d.url; return; }
+      var e = new Error((d && d.error) || 'pago'); e.estado = d && d._estado; throw e;
+    });
+  }
+  function mostrar(texto, titulo, numero, txt, token) {
+    var wa = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Hola, os escribo por mi pedido de Órale en casa' + (numero ? ' (nº ' + numero + ')' : '') + '.' + (txt ? '\n\n' + txt : ''));
+    $('#hecho h3').textContent = titulo;
+    $('#hecho-wa').href = wa;
+    $('#hecho-txt').textContent = texto;
+    var bp = $('#hecho-pagar'); bp.hidden = !token;
+    bp.onclick = token ? function () {
+      bp.disabled = true; bp.textContent = 'Abriendo el pago…';
+      irAPagar(token).catch(function (e) {
+        bp.hidden = true;
+        $('#hecho-txt').textContent = e.estado === 410 || e.estado === 409
+          ? 'Este pedido ya no se puede pagar (ha pasado el tiempo o ya estaba cerrado). Haz el pedido otra vez o escríbenos por WhatsApp.'
+          : 'No hemos podido abrir el pago. Inténtalo en un momento o escríbenos por WhatsApp.';
+      });
+    } : null;
+    $('#tique').hidden = true; $('#hecho').hidden = false;
+    $('#pedido').scrollIntoView({ block: 'start' }); $('#hecho').focus();
+  }
+
+  /* Vuelta de Stripe: ?caja=<token>&pago=ok|cancelado */
+  (function vuelta() {
+    var q = new URLSearchParams(location.search), token = q.get('caja'), pago = q.get('pago');
+    if (!token || !/^[0-9a-f-]{36}$/i.test(token) || !pago) return;
+    history.replaceState(null, '', location.pathname + '#pedido');
+    var g = {}; try { g = JSON.parse(sessionStorage.getItem('enCasa:' + token)) || {}; } catch (e) {}
+    if (pago === 'cancelado') {
+      mostrar('No se ha completado el pago, así que el pedido' + (g.numero ? ' nº ' + g.numero : '') + ' no está confirmado. Puedes volver a pagar ahora.', 'Falta el pago', g.numero, g.txt, token);
+      return;
+    }
+    mostrar('Comprobando el pago…', 'Un momento', g.numero, g.txt);
+    cobro({ token: token, verificar: true }).then(function (d) {
+      if (d && d.estado === 'pagado') {
+        try { sessionStorage.removeItem('enCasa:' + token); } catch (e) {}
+        mostrar('Pedido' + (g.numero ? ' nº ' + g.numero : '') + ' pagado. Te mandamos la confirmación' + (g.email ? ' a ' + g.email : '') + ' y te escribimos para avisarte de la entrega' + (g.fecha ? ' del ' + fechaLarga(g.fecha) : '') + '.', '¡Pedido pagado!', g.numero, g.txt);
+      } else if (d && d.estado === 'pendiente_pago') {
+        mostrar('Aún no nos ha llegado la confirmación del pago. Si te ha llegado el cargo, no hagas nada: lo veremos y te escribimos. Si no, puedes volver a pagar.', 'Comprobando el pago', g.numero, g.txt, token);
+      } else {
+        mostrar('El pago de este pedido no se completó a tiempo. Haz el pedido otra vez o escríbenos por WhatsApp.', 'Pedido sin pagar', g.numero, g.txt);
+      }
+    }).catch(function () {
+      mostrar('No hemos podido comprobar el pago ahora mismo. Si te ha llegado el cargo, el pedido está bien: te escribimos. Si tienes dudas, escríbenos por WhatsApp.', 'Comprobando el pago', g.numero, g.txt);
+    });
+  })();
+
+  ajustarKg(); pintar();
+})();
+</script>
+</body>
+</html>
