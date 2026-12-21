@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR de la carta · Órale Padre Tomares</title>
+<title>QR de la carta · Órale Padre</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;125,400;125,700;125,800&family=Courier+Prime:wght@400;700&display=swap">
@@ -16,6 +16,11 @@
   .barra p{flex-basis:100%;margin:0 0 6px}
   .barra button{min-height:46px;padding:0 18px;border:1px solid var(--tinta);background:var(--tinta);color:var(--crema);font:700 13px 'Archivo';font-stretch:125%;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
   .barra code{background:#fff;padding:2px 6px}
+  .barra button.en{background:var(--burdeos);border-color:var(--burdeos)}
+  .barra .locs{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}
+  .barra .locs a{padding:6px 12px;border:1px solid var(--tinta);color:var(--tinta);text-decoration:none;font:700 12px 'Archivo';text-transform:uppercase}
+  .barra .locs a[aria-current]{background:var(--tinta);color:var(--crema)}
+  .etiq{max-width:900px;margin:0 auto 8px;padding:0 20px;font:800 14px 'Archivo';font-stretch:125%;text-transform:uppercase}
   .hoja{background:#fff;margin:0 auto 30px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
   .a4{width:210mm;height:297mm;padding:12mm 18mm;display:grid;grid-template-columns:repeat(2,70mm);grid-auto-rows:70mm;gap:14mm 20mm;justify-content:center;align-content:start}
   .a5{width:148mm;height:210mm}
@@ -45,28 +50,51 @@
 
   @media print{
     body{background:none}
-    .barra{display:none}
+    .barra,.etiq{display:none}
     .hoja{box-shadow:none;margin:0}
-    body:not(.imp-a4) #h-a4, body:not(.imp-a5) #h-a5{display:none}
+    body:not(.imp-a4) #h-a4, body:not(.imp-a5) #h-a5, body:not(.imp-a4en) #h-a4en, body:not(.imp-a5en) #h-a5en{display:none}
   }
 </style>
 <style id="tam-pagina"></style>
 </head>
 <body>
 <div class="barra">
-  <h1>QR de la carta · Tomares</h1>
-  <p>QR general de la carta: abre la carta de Tomares en el móvil, sin mesa ni ventanilla. Pegatinas de 7 × 7 cm (6 por A4) y cartel A5 (barra, ventanilla o entrada). Los QR de cada mesa (sala y terraza), que mandan el pedido a la cuenta de la mesa, se sacan desde el TPV con el botón «QR». Imprime al 100 %, sin «ajustar a la página», en papel adhesivo para las pegatinas.</p>
-  <button type="button" data-imp="a4">Imprimir pegatinas (A4)</button>
-  <button type="button" data-imp="a5">Imprimir cartel (A5)</button>
+  <h1 id="tit">QR de la carta</h1>
+  <nav class="locs" id="locs" aria-label="Local"></nav>
+  <p>QR general de la carta: abre la carta del local en el móvil, sin mesa ni ventanilla. Hay versión en <b>castellano</b> y en <b>inglés</b> (abre la carta ya en inglés, para guiris y turistas). Pegatinas de 7 × 7 cm (6 por A4) y cartel A5 (barra, ventanilla o entrada). Imprime al 100 %, sin «ajustar a la página», en papel adhesivo para las pegatinas.</p>
+  <button type="button" data-imp="a4">Pegatinas ES (A4)</button>
+  <button type="button" data-imp="a5">Cartel ES (A5)</button>
+  <button type="button" class="en" data-imp="a4en">Pegatinas EN (A4)</button>
+  <button type="button" class="en" data-imp="a5en">Cartel EN (A5)</button>
+  <p>Enlaces: <code id="url-es"></code> · <code id="url-en"></code></p>
 </div>
-
+<p class="etiq">Castellano</p>
 <div class="hoja a4" id="h-a4"></div>
 <div class="hoja a5" id="h-a5"></div>
-
+<p class="etiq">English</p>
+<div class="hoja a4" id="h-a4en"></div>
+<div class="hoja a5" id="h-a5en"></div>
+<script>window.QR_LOCAL_DEFECTO = 'tomares';</script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (() => {
-  const BASE = 'https://www.oralepadre.com/tomares/carta/';
+  // Un mismo diseño para los 4 locales: ?local=tomares|san-luis|remedios|sevilla-este
+  const LOCALES = {
+    'tomares': { nombre: 'Tomares', base: 'https://www.oralepadre.com/tomares/carta/' },
+    'san-luis': { nombre: 'San Luis', base: 'https://www.oralepadre.com/carta/?local=san-luis' },
+    'remedios': { nombre: 'Los Remedios', base: 'https://www.oralepadre.com/carta/?local=remedios' },
+    'sevilla-este': { nombre: 'Sevilla Este', base: 'https://www.oralepadre.com/carta/?local=sevilla-este' }
+  };
+  const pedido = new URLSearchParams(location.search).get('local');
+  const LOCAL = LOCALES[pedido] ? pedido : (window.QR_LOCAL_DEFECTO || 'tomares');
+  const L = LOCALES[LOCAL];
+  const URL_ES = L.base, URL_EN = L.base + (L.base.includes('?') ? '&' : '?') + 'lang=en';
+  document.title = 'QR de la carta · Órale Padre ' + L.nombre;
+  document.getElementById('tit').textContent = 'QR de la carta · ' + L.nombre;
+  document.getElementById('url-es').textContent = URL_ES;
+  document.getElementById('url-en').textContent = URL_EN;
+  document.getElementById('locs').innerHTML = Object.entries(LOCALES).map(([id, l]) =>
+    `<a href="/carta/qr.html?local=${id}"${id === LOCAL ? ' aria-current="page"' : ''}>${l.nombre}</a>`).join('');
   const svgQR = url => {
     const q = qrcode(0, 'H'); q.addData(url); q.make();
     const n = q.getModuleCount(), m = 2; let d = '';
@@ -75,17 +103,19 @@
   };
   const qr = url => `<div class="qr">${svgQR(url)}<div class="centro"><span>ÓP</span></div></div>`;
   const logo = '<span class="logo"><b>ÓRALE</b>PADRE</span>';
-
-  const peg = `<div class="peg">${qr(BASE)}<div class="txt">Escanea y mira la carta</div>${logo}</div>`;
-  document.getElementById('h-a4').innerHTML = peg.repeat(6);
-  document.getElementById('h-a5').innerHTML = `<div class="cartel">${logo}<h2>Escanea la carta</h2>${qr(BASE)}
-    <p>Mírala con calma en el móvil.<br>Tacos de uno en uno, burritos y salsas de suave a peligro.</p>
-    <div class="linea"><span>@orale_padre</span><span>Tomares</span><span>oralepadre.com</span></div></div>`;
-
+  const hoja = (url, peg, h2, p, id) => {
+    document.getElementById('h-a4' + id).innerHTML = `<div class="peg">${qr(url)}<div class="txt">${peg}</div>${logo}</div>`.repeat(6);
+    document.getElementById('h-a5' + id).innerHTML = `<div class="cartel">${logo}<h2>${h2}</h2>${qr(url)}
+      <p>${p}</p>
+      <div class="linea"><span>@orale_padre</span><span>${L.nombre}</span><span>oralepadre.com</span></div></div>`;
+  };
+  const tom = LOCAL === 'tomares';
+  hoja(URL_ES, 'Escanea y mira la carta', 'Escanea la carta', 'Mírala con calma en el móvil.<br>' + (tom ? 'Tacos de uno en uno, burritos y salsas de suave a peligro.' : 'Burritos, tacos y salsas de suave a peligro.'), '');
+  hoja(URL_EN, 'Scan for the menu · English', 'Scan the menu', 'The menu in English on your phone.<br>' + (tom ? 'Tacos one by one, burritos and sauces from mild to danger.' : 'Burritos, tacos and sauces from mild to danger.'), 'en');
   document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => {
     const t = b.dataset.imp;
     document.body.className = 'imp-' + t;
-    document.getElementById('tam-pagina').textContent = `@page{size:${t === 'a4' ? 'A4' : 'A5'};margin:0}`;
+    document.getElementById('tam-pagina').textContent = `@page{size:${t.startsWith('a4') ? 'A4' : 'A5'};margin:0}`;
     setTimeout(() => print(), 50);
   });
 })();

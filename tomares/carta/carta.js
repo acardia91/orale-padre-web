@@ -109,14 +109,19 @@
 
   /* ---------- Estado ---------- */
   let carta, idx, local, info = null, agotados = new Set(), CATS = [], COSTRA = null;
-  let LANG = ls('op-carta-lang') === 'en' ? 'en' : 'es';
+  // ?lang=en (QR en inglés) manda; si no, lo último que eligió en el botón.
+  let LANG = q.get('lang') === 'en' || q.get('lang') === 'es' ? q.get('lang') : (ls('op-carta-lang') === 'en' ? 'en' : 'es');
+  if (q.get('lang')) ls('op-carta-lang', LANG);
+  const DIC = window.OP_EN || {};
+  const dic = s => (s && DIC[String(s).trim()]) || '';
+  const en = s => (LANG === 'en' && dic(s)) || s;   // sólo para lo que se ve; lo que va a cocina sigue en castellano
   const F = { sinPicante: false, veggie: false, alerg: new Set(ss('op-carta-alerg') || []) };
   const CLAVE = 'op-carta-pedido-' + LOCAL + '-' + (MESA ? MESA.m : 'ventanilla');
   let pedido = (ls(CLAVE) || []).filter(l => l && l.producto && l.cantidad > 0);
   const t = k => T[LANG][k];
-  const nom = p => p.corto || p.nombre;
-  const desc = p => (LANG === 'en' && p.desc_en) || p.desc || '';
-  const catTxt = (c, k) => (LANG === 'en' && c[k + '_en']) || c[k];
+  const nom = p => (LANG === 'en' && (p.nombre_en || dic(p.corto || p.nombre))) || p.corto || p.nombre;
+  const desc = p => (LANG === 'en' && (p.desc_en || dic(p.desc))) || p.desc || '';
+  const catTxt = (c, k) => (LANG === 'en' && (c[k + '_en'] || dic(c[k]))) || c[k];
   const alergNombre = a => LANG === 'en' ? (ALERG_EN[a] || a) : a;
   const agotado = p => p.agotado || agotados.has(p.id);
   const enLocal = !!MESA;
@@ -179,7 +184,7 @@
   const chiles = p => p.picante > 0 && p.picante < 3 ? `<span class="chiles" title="${esc(t('pica')[p.picante])}">${chile().repeat(p.picante)}<span class="sr">, ${esc(t('pica')[p.picante])}</span></span>` : '';
   const meta = p => {
     const m = [];
-    if (p.etiqueta) m.push(`<span class="etq">${esc(p.etiqueta)}</span>`);
+    if (p.etiqueta) m.push(`<span class="etq">${esc(en(p.etiqueta))}</span>`);
     if (p.veg === 'vegano') m.push(`<span>${esc(t('vegano'))}</span>`); else if (p.veg === 'vegetariano') m.push(`<span>${esc(t('vegetariano'))}</span>`);
     m.push(`<span class="aviso">${esc(t('pregunta'))}</span>`, `<span class="ag">${esc(t('agotado'))}</span>`);
     return `<span class="prod-meta">${m.join('')}</span>`;
@@ -189,7 +194,7 @@
   function fila(p) {
     const pedir = puedePedir();
     const opc = p.grupos.map(g => idx.grupos.get(g)).filter(g => g && g.min === 0 && g.max === 1 && g.opciones.length <= 3 && !/costra/i.test(g.nombre))
-      .flatMap(g => g.opciones.map(o => `${o.nombre} ${euro(precio(p) + o.precio)}`)).join(' · ');
+      .flatMap(g => g.opciones.map(o => `${en(o.nombre)} ${euro(precio(p) + o.precio)}`)).join(' · ');
     const n = cuantos(p.id);
     const foto = p.foto ? `<span class="mini"><img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" width="84" height="84" onerror="this.parentNode.remove()"></span>` : '';
     return `<li class="prod${agotado(p) ? ' agotado' : ''}${foto ? ' con-foto' : ''}" data-uid="${p.id}"><button class="prod-boton" type="button" data-ficha="${p.id}"><span class="txt">
@@ -385,7 +390,7 @@
     const tags = [];
     if (p.picante > 0 && p.picante < 3) tags.push(`${chile().repeat(p.picante)} ${esc(t('pica')[p.picante])}`);
     if (p.veg) tags.push(esc(t(p.veg)));
-    if (p.etiqueta) tags.push(esc(p.etiqueta));
+    if (p.etiqueta) tags.push(esc(en(p.etiqueta)));
     if (agotado(p)) tags.push(`<b>${esc(t('agotado'))}</b>`);
     const alerg = p.alergenos_pendientes ? `<p class="consulta">${esc(t('consulta'))}</p>`
       : (p.alergenos || []).length ? `<ul class="alergs">${p.alergenos.map(a => `<li><span class="ico">${ICO[a] || ''}</span>${esc(alergNombre(a))}</li>`).join('')}</ul>` : `<p>${esc(t('sinAlerg'))}</p>`;
@@ -397,8 +402,8 @@
       const grupos = p.grupos.map(g => idx.grupos.get(g)).filter(Boolean);
       cuerpo = grupos.map(g => {
         const uno = g.max === 1, regla = g.min >= 1 ? (uno ? t('oblig') : t('elige')(g.min, g.max)) : (uno ? t('opcional') : t('hasta')(g.max));
-        return `<fieldset class="grupo-opc" data-grupo="${g.id}"><legend><span>${esc(g.nombre)}</span><small>${esc(regla)}</small></legend>
-          ${g.opciones.map(o => `<label class="radio"><input type="${uno ? 'radio' : 'checkbox'}" name="g-${g.id}" value="${o.id}"${pedir ? '' : ' disabled'}> <span>${esc(o.nombre)}</span>${o.precio ? `<b>+${euro(o.precio)}</b>` : ''}</label>`).join('')}</fieldset>`;
+        return `<fieldset class="grupo-opc" data-grupo="${g.id}"><legend><span>${esc(en(g.nombre))}</span><small>${esc(regla)}</small></legend>
+          ${g.opciones.map(o => `<label class="radio"><input type="${uno ? 'radio' : 'checkbox'}" name="g-${g.id}" value="${o.id}"${pedir ? '' : ' disabled'}> <span>${esc(en(o.nombre))}</span>${o.precio ? `<b>+${euro(o.precio)}</b>` : ''}</label>`).join('')}</fieldset>`;
       }).join('');
       if (pedir) cuerpo += `<label class="campo"><span>${esc(t('nota'))}</span><input id="fi-nota" maxlength="80" placeholder="${esc(t('notaPh'))}"></label>
         <div class="fila-add"><div class="contador"><button type="button" data-fmenos aria-label="−">−</button><output id="fi-cant">1</output><button type="button" data-fmas aria-label="+">+</button></div>
