@@ -72,8 +72,9 @@ dialog[open]{animation:abre .3s}@keyframes abre{from{opacity:0}}
 .abierta .gorda{animation:salta .55s}@keyframes salta{40%{transform:scale(1.1) rotate(-4deg)}70%{transform:scale(.97) rotate(2deg)}}
 .enlace{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px}
 .sube{animation:sube .5s .12s both}@keyframes sube{from{opacity:0;transform:translateY(34px)}}
-form{width:min(100%,390px);text-align:left;display:grid;gap:12px;margin-top:12px}
-label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:14px;border-radius:12px;border:2px solid var(--crema);background:#fff;color:var(--tinta)}
+form{width:min(100%,390px);text-align:left;display:grid;gap:12px;margin-top:12px}.dos{display:grid;grid-template-columns:2fr 3fr;gap:10px}.dos label{min-width:0}
+.datos .gorda{width:min(30vw,124px,20svh);margin:22px 0 4px;box-shadow:0 0 0 5px var(--oro),0 0 0 8px var(--hondo),0 0 0 10px var(--rojo)}.datos .gorda::before{top:-26px;width:26px;height:19px}.datos .gorda::after{top:-385px}.datos .gorda canvas{pointer-events:none}
+label{font-weight:700}input:not([type=checkbox]){display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:14px;border-radius:12px;border:2px solid var(--crema);background:#fff;color:var(--tinta)}
 .chk{display:grid;grid-template-columns:26px 1fr;gap:10px;font-weight:400;font-size:16px;line-height:1.4}.chk input{width:24px;height:24px;margin:0;accent-color:var(--rojo)}
 .mal{background:#fff;color:#A3172A;font-weight:700;border-radius:10px;padding:10px 12px;font-size:16px}
 .vale{width:min(100%,390px);background:var(--crema);color:var(--tinta);border-radius:16px 16px 0 0;padding:22px 20px 26px;margin:14px 0 26px;position:relative;text-align:center}
@@ -82,8 +83,7 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
 .codigo{display:block;font:400 38px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;border:3px dashed #7C2430;border-radius:12px;padding:12px 6px;margin:14px 0 4px;user-select:all}
 .vale b{white-space:nowrap}.vale .peq{font-size:15px;color:var(--tinta2)}
 #papel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
-.espera h2,.lista h2{order:1}.lista .enlace{order:2}.premio .gorda{width:min(44vw,172px,30svh);margin-top:20px;box-shadow:0 0 0 6px var(--oro),0 0 0 9px var(--hondo),0 0 0 11px var(--rojo)}.premio .gorda::before{top:-31px;width:32px;height:22px}.premio .gorda::after{top:-390px}.premio .faja{display:none}.premio .num{font-size:54px!important}.premio .sub{font-size:15px}.premio h2,.premio p,.premio form{order:0}
-.espera .gorda{animation:tiembla .5s infinite alternate}@keyframes tiembla{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.lista:not(.datos) h2{order:1}.lista .enlace{order:2}
 @media(min-width:860px){
  .zona{grid-template-columns:1fr 420px;align-items:center;align-content:center;justify-items:start;text-align:left;column-gap:50px}
  .zona>*{grid-column:1}.logo{margin:0 0 14px;width:92px}.zona p{margin-inline:0;font-size:20px}h1{font-size:clamp(58px,6.6vw,84px)}
@@ -119,9 +119,9 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
 <section class="bases" id="bases"><div>
  <h2>Bases y privacidad</h2>
  <h3>Quién lo organiza</h3><p>La Baba Hasta El Suelo S.L. (Órale Padre), CIF B56488323, Calle Japón 10, 41020 Sevilla. Contacto: orale.padre.food@gmail.com. Instagram no patrocina, avala ni organiza este juego.</p>
- <h3>Cómo se participa</h3><ul><li>Es gratis y no hay que comprar nada. Solo para mayores de 18 años.</li><li>Desde internet: dos jugadas por conexión y un premio por email. Con el QR que damos en los locales: una jugada por QR y un premio por email.</li><li>El premio sale al azar en el momento de jugar. Se puede jugar hasta el 6 de enero de 2027 o hasta agotar los premios.</li></ul>
+ <h3>Cómo se participa</h3><ul><li>Es gratis y no hay que comprar nada. Solo para mayores de 18 años.</li><li>Eliges una bola, pones tu nombre, tus apellidos y tu email, y rascas. El premio te llega a ese email.</li><li>Desde internet: dos jugadas por conexión y un premio por email. Con el QR que damos en los locales: una jugada por QR y un premio por email.</li><li>El premio sale al azar en el momento de jugar. Se puede jugar hasta el 6 de enero de 2027 o hasta agotar los premios.</li></ul>
  <h3>Cómo se usa el premio</h3><ul><li>Solo vale para tomar en el local o al recoger en el local. No vale en pedidos a domicilio.</li><li>Los premios de Tomares, solo en el local de Tomares.</li><li>Los premios ganados con el QR de un local valen a partir del día siguiente.</li><li>Hay que enseñar el código antes de pagar. Un premio por persona y visita, hasta el 31 de enero de 2027. No se cambia por dinero ni se suma a otras ofertas.</li><li>Los premios tienen unidades limitadas. Si tienes alergias, dínoslo antes de pedir.</li></ul>
- <h3>Tus datos</h3><p>Usamos tu email para mandarte el premio y comprobar que hay uno por persona. Si marcas la casilla, también para enviarte promociones, y puedes darte de baja cuando quieras. De la conexión guardamos solo una huella cifrada para contar las jugadas. Si no aceptas promociones, borramos tu email tres meses después de que caduquen los premios. Para ver, corregir o borrar tus datos, escríbenos a orale.padre.food@gmail.com. Más detalles en la <a href="/legal.html#privacidad">política de privacidad</a>.</p>
+ <h3>Tus datos</h3><p>Usamos tu nombre, tus apellidos y tu email para mandarte el premio, comprobar que hay uno por persona y saber de quién es al canjearlo. Si marcas la casilla, también para enviarte promociones, y puedes darte de baja cuando quieras. De la conexión guardamos solo una huella cifrada para contar las jugadas. Si no aceptas promociones, borramos tu nombre, tus apellidos y tu email tres meses después de que caduquen los premios. Para ver, corregir o borrar tus datos, escríbenos a orale.padre.food@gmail.com. Más detalles en la <a href="/legal.html#privacidad">política de privacidad</a>.</p>
  <p class="fin">Órale Padre. <a href="/">Volver a la web</a></p>
 </div></section>
 </main>
@@ -145,7 +145,7 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
   const GORDOS = ['cena', 'burritos-2', 'nachos', 'burrito', 'tacos-3', 'pack-tacos', 'margaritas'];
   const NO = { sin_jugadas: 'Desde esta conexión ya se ha rascado dos veces. ¿Quieres otra? Pide tu QR al pagar en cualquiera de nuestros locales.', terminado: 'El juego ha terminado. Gracias por rascar. Nos vemos en el local.', cerrado: 'El juego todavía no está abierto. Vuelve en un rato.',
     pase_usado: 'Este QR ya se ha usado: cada uno vale para una bola. Pide otro en tu próxima visita.', pase_malo: 'Este QR no es válido. Pide otro en el local.', sin_ip: 'No hemos podido comprobar tu conexión. Prueba con los datos del móvil.',
-    email_malo: 'Revisa el email: parece que falta algo.', email_usado: 'Ese email ya tiene su premio: busca nuestro correo (mira también en spam). Es uno por persona.', falta_edad: 'Marca la casilla de los 18 años y las bases para seguir.', agotado: 'Vaya, ese premio se ha agotado mientras tanto. Vuelve al árbol y prueba otra bola.', no_existe: 'No encontramos tu jugada. Vuelve al árbol y prueba otra vez.' };
+    email_malo: 'Revisa el email: parece que falta algo.', email_usado: 'Con ese email ya se ha jugado: busca nuestro correo (mira también en spam). Es un premio por persona.', falta_nombre: 'Escribe tu nombre.', falta_apellidos: 'Escribe tus apellidos.', falta_edad: 'Marca la casilla de los 18 años y las bases para seguir.', agotado: 'Vaya, ese premio se ha agotado mientras tanto. Vuelve al árbol y prueba otra bola.', no_existe: 'No encontramos tu jugada. Vuelve al árbol y prueba otra vez.' };
   const RED = 'No hay conexión con el árbol. Mira tu internet y prueba otra vez.';
   const nodo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const dia = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -168,24 +168,43 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
     try { const t = lee(); if (t) { mia = await pide('rasca_estado', { p_token: t }); if (!mia.token) { guarda(null); mia = null; } } e = await pide('rasca_estado', { p_pase: PASE }); }
     catch (x) { av.textContent = RED; av.hidden = false; return; }
     quedan = e.quedan || 0; const puede = e.estado === 'listo'; jugada = mia;
-    if (mia && mia.estado === 'pendiente') { rec.hidden = false; rec.firstChild.textContent = 'Recoger mi premio'; rec.firstChild.onclick = () => { abre(); premio(false); }; av.textContent = 'Tienes un premio rascado sin recoger.'; av.hidden = false; ar.classList.add('quieto'); bloquea(true); return; }
+    if (mia && mia.estado === 'pendiente') { rec.hidden = false; rec.firstChild.textContent = 'Recoger mi premio'; rec.firstChild.onclick = () => { abre(); datos(true); }; av.textContent = 'Tienes un premio rascado sin recoger.'; av.hidden = false; ar.classList.add('quieto'); bloquea(true); return; }
+    if (mia && mia.estado === 'sin_rascar') { rec.hidden = false; rec.firstChild.textContent = 'Rascar mi bola'; rec.firstChild.onclick = () => { abre(); rasca(); }; av.textContent = 'Tienes una bola a medio rascar.'; av.hidden = false; ar.classList.add('quieto'); bloquea(true); return; }
     if (mia) { rec.hidden = false; rec.firstChild.textContent = 'Ver mi código'; rec.firstChild.onclick = () => { abre(); vale(); }; }
     ar.classList.toggle('quieto', !puede); bloquea(!puede);
     if (!puede) { av.textContent = NO[e.estado] || NO.cerrado; av.hidden = false; }
-    else if (mia && !PASE) { av.textContent = 'Queda una jugada. Que rasque quien tengas al lado, con su email.'; av.hidden = false; }
+    else if (mia && !PASE) { av.textContent = 'Queda una jugada. Que rasque quien tengas al lado, con sus datos.'; av.hidden = false; }
   }
   const bloquea = s => $$('.bola').forEach(b => { b.disabled = s; });
 
   /* ── Elegir bola ── */
-  $('#arbol').addEventListener('click', async e => {
+  $('#arbol').addEventListener('click', e => {
     const b = e.target.closest('.bola'); if (!b || ocupado || b.disabled) return;
-    ocupado = true; b.classList.add('ida'); $('#cerrar').hidden = true;
-    sala.className = 'sala espera'; sala.replaceChildren(nodo('h2', '', 'Bajando tu bola…')); sala.firstChild.id = 't'; const g = gorda(); sala.append(g); abre(); pinta(g.querySelector('canvas'));
-    let r; try { [r] = await Promise.all([pide('rasca_jugar', { p_pase: PASE }), new Promise(k => setTimeout(k, quieto ? 0 : 650))]); } catch (x) { r = { ok: false, red: true }; }
-    ocupado = false; $('#cerrar').hidden = false;
-    if (!r.ok) { sala.className = 'sala'; sala.replaceChildren(nodo('h2', '', 'Esta bola no baja')); sala.firstChild.id = 't'; sala.append(nodo('p', '', r.red ? RED : NO[r.motivo] || RED)); return; }
-    jugada = r; guarda(r.token); rasca();
+    b.classList.add('ida'); abre(); datos(false);
   });
+
+  /* ── Antes de rascar: nombre, apellidos y email ── */
+  // pendiente = bola rascada con la versión anterior de la página, a la que solo le faltan los datos
+  function datos(pendiente) {
+    const g = gorda(); pinta(g.querySelector('canvas')); sala.className = 'sala datos llega'; if (pendiente) { rellena(g, jugada); g.querySelector('canvas').remove(); sala.classList.add('lista'); }
+    const TXT = pendiente ? 'Mandarme el premio' : 'A rascar', t = nodo('h2', '', pendiente ? '¡' + jugada.nombre + '!' : 'Antes de rascar'); t.id = 't'; t.tabIndex = -1; const f = nodo('form', ''); f.noValidate = true;
+    f.innerHTML = '<div class="dos"><label>Nombre<input type="text" name="nombre" autocomplete="given-name" autocapitalize="words" maxlength="60" required></label><label>Apellidos<input type="text" name="apellidos" autocomplete="family-name" autocapitalize="words" maxlength="90" required></label></div><label>Email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="nombre@gmail.com" required></label><label class="chk"><input type="checkbox" name="mayor"><span>Tengo 18 años o más y acepto las <a href="#bases" data-bases>bases y la privacidad</a>.</span></label><label class="chk"><input type="checkbox" name="promos"><span>Quiero enterarme de las promos de Órale Padre (opcional).</span></label><p class="mal" role="alert" hidden></p><button class="boton"></button>';
+    sala.replaceChildren(g, t, nodo('p', '', 'Te mandamos el premio a tu email, así que escríbelo bien.'), f); d.scrollTop = 0; t.focus({ preventScroll: true });
+    f.querySelector('[data-bases]').onclick = e => { e.preventDefault(); $('#cerrar').click(); setTimeout(() => $('#bases').scrollIntoView(), 350); };
+    const mal = f.querySelector('.mal'), bot = f.querySelector('.boton'), campo = { falta_nombre: 'nombre', falta_apellidos: 'apellidos', email_malo: 'email', email_usado: 'email', falta_edad: 'mayor' }; bot.textContent = TXT;
+    const error = m => { mal.textContent = NO[m] || RED; mal.hidden = false; bot.disabled = false; bot.textContent = TXT; if (campo[m]) f.elements[campo[m]].focus(); mal.scrollIntoView({ block: 'nearest' }); };
+    f.onsubmit = async e => {
+      e.preventDefault(); if (bot.disabled) return; mal.hidden = true; const v = k => f.elements[k].value.trim(), letras = x => x.length > 1 && /\p{L}/u.test(x);
+      if (!letras(v('nombre'))) return error('falta_nombre'); if (!letras(v('apellidos'))) return error('falta_apellidos');
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) return error('email_malo'); if (!f.elements.mayor.checked) return error('falta_edad');
+      bot.disabled = ocupado = true; $('#cerrar').hidden = true; bot.textContent = pendiente ? 'Mandando…' : 'Preparando tu bola…';
+      const q = { p_nombre: v('nombre'), p_apellidos: v('apellidos'), p_email: v('email'), p_mayor: true, p_marketing: f.elements.promos.checked }; let r;
+      try { r = await (pendiente ? pide('rasca_reclamar', { ...q, p_token: jugada.token }) : pide('rasca_participar', { ...q, p_pase: PASE })); } catch (x) { r = { ok: false }; }
+      ocupado = false; $('#cerrar').hidden = false;
+      if (!r.ok) { if (['agotado', 'no_existe'].includes(r.motivo)) guarda(null); return error(r.motivo); }
+      jugada = r; if (document.activeElement) document.activeElement.blur(); if (pendiente) return vale(true); guarda(r.token); rasca();
+    };
+  }
 
   function gorda() { const g = nodo('div', 'gorda'), c = document.createElement('canvas'); c.width = c.height = 600; c.setAttribute('aria-hidden', 'true'); g.append(nodo('div', 'dentro'), c); return g; }
   function rellena(g, p) {
@@ -202,7 +221,7 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
 
   /* ── Rascar ── */
   function rasca() {
-    sala.className = 'sala lista'; const t = sala.querySelector('h2'); t.textContent = 'Rasca con el dedo'; const g = sala.querySelector('.gorda'), c = g.querySelector('canvas'), x = c.getContext('2d'); rellena(g, jugada);
+    const t = nodo('h2', '', 'Rasca con el dedo'), g = gorda(), c = g.querySelector('canvas'), x = c.getContext('2d'); t.id = 't'; t.tabIndex = -1; sala.className = 'sala lista llega'; pinta(c); rellena(g, jugada); sala.replaceChildren(t, g); d.scrollTop = 0; t.focus({ preventScroll: true });
     const saltar = nodo('button', 'enlace', 'Abrirla sin rascar'); saltar.type = 'button'; sala.append(saltar);
     const L = 20, visto = new Uint8Array(L * L); let ult = null, hecho = false, dentro = 0; for (let i = 0; i < L * L; i++) if (Math.hypot(i % L - 9.5, (i / L | 0) - 9.5) < 9.6) dentro++;
     x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = 92;
@@ -210,27 +229,11 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
     const marca = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20) + 1; for (let k = 0; k <= n; k++) { const px = (a[0] + (b[0] - a[0]) * k / n) / 30, py = (a[1] + (b[1] - a[1]) * k / n) / 30; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const cx = Math.floor(px) + i, cy = Math.floor(py) + j; if (cx >= 0 && cy >= 0 && cx < L && cy < L && Math.hypot(cx + .5 - px, cy + .5 - py) < 1.6 && Math.hypot(cx - 9.5, cy - 9.5) < 9.6) visto[cy * L + cx] = 1; } } };
     const traza = e => { const p = pos(e), a = ult || p; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(p[0] + .1, p[1]); x.stroke(); marca(a, p); ult = p; if (Math.random() < .5) migas(e.clientX, e.clientY); if (visto.reduce((s, v) => s + v, 0) / dentro > .5) fin(); };
     c.onpointerdown = e => { try { c.setPointerCapture(e.pointerId); } catch (x) {} ult = null; traza(e); }; c.onpointermove = e => { if (ult) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(k => { if (!hecho) traza(k); }); }; c.onpointerup = c.onpointercancel = () => { ult = null; };
-    function fin() { if (hecho) return; hecho = true; if (navigator.vibrate) try { navigator.vibrate([40, 60, 90]); } catch (e) {} sala.classList.add('abierta'); saltar.remove(); setTimeout(() => premio(true), quieto ? 0 : 900); const r = c.getBoundingClientRect(); confeti(r.left + r.width / 2, r.top + r.height / 2, GORDOS.includes(jugada.premio) ? 150 : 70); }
+    function fin() { if (hecho) return; hecho = true; if (navigator.vibrate) try { navigator.vibrate([40, 60, 90]); } catch (e) {} sala.classList.add('abierta'); saltar.remove(); t.textContent = '¡' + jugada.nombre + '!'; pide('rasca_abrir', { p_token: jugada.token }).catch(() => {}); setTimeout(() => { if (d.open) vale(true); }, 2100); const r = c.getBoundingClientRect(); confeti(r.left + r.width / 2, r.top + r.height / 2, GORDOS.includes(jugada.premio) ? 150 : 70); }
     saltar.onclick = fin;
   }
 
-  /* ── Premio y email ── */
-  function premio(recien) {
-    let g = recien && sala.querySelector('.gorda'); sala.className = 'sala lista abierta premio'; if (!g) { g = gorda(); rellena(g, jugada); }
-    const t = nodo('h2', 'sube', '¡' + jugada.nombre + '!'); t.id = 't'; t.tabIndex = -1; const f = nodo('form', 'sube'); f.noValidate = true;
-    f.innerHTML = '<label>Tu email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="nombre@gmail.com" required></label><label class="chk"><input type="checkbox" name="mayor"><span>Tengo 18 años o más y acepto las <a href="#bases" data-bases>bases y la privacidad</a>.</span></label><label class="chk"><input type="checkbox" name="promos"><span>Quiero enterarme de las promos de Órale Padre (opcional).</span></label><p class="mal" role="alert" hidden></p><button class="boton">Mandarme el premio</button>';
-    sala.replaceChildren(g, t, nodo('p', 'sube', jugada.detalle + ' Dinos dónde te mandamos el código.'), f); d.scrollTop = 0; t.focus({ preventScroll: true });
-    f.querySelector('[data-bases]').onclick = e => { e.preventDefault(); $('#cerrar').click(); setTimeout(() => $('#bases').scrollIntoView(), 350); };
-    const mal = f.querySelector('.mal'), bot = f.querySelector('.boton'), error = m => { mal.textContent = m; mal.hidden = false; bot.disabled = false; bot.textContent = 'Mandarme el premio'; };
-    f.onsubmit = async e => {
-      e.preventDefault(); if (bot.disabled) return; mal.hidden = true; const em = f.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) { error(NO.email_malo); f.email.focus(); return; } if (!f.mayor.checked) { error(NO.falta_edad); f.mayor.focus(); return; }
-      bot.disabled = true; bot.textContent = 'Mandando…'; let r; try { r = await pide('rasca_reclamar', { p_token: jugada.token, p_email: em, p_mayor: true, p_marketing: f.promos.checked }); } catch (x) { return error(RED); }
-      if (!r.ok) { if (['agotado', 'no_existe'].includes(r.motivo)) guarda(null); return error(NO[r.motivo] || RED); }
-      jugada = r; vale(true);
-    };
-  }
-
+  /* ── El vale con el código ── */
   function vale(recien) {
     const j = jugada, v = nodo('div', 'vale sube'); sala.className = 'sala'; const t = nodo('h2', '', recien ? 'Es tuyo' : 'Tu premio'); t.id = 't'; t.tabIndex = -1;
     v.append(nodo('h3', '', j.nombre), nodo('p', '', j.detalle), nodo('span', 'codigo', j.codigo)); const c = nodo('p', ''); 
@@ -238,7 +241,7 @@ label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;
     else { c.append(j.origen === 'local' ? 'Vale desde mañana y hasta el ' : 'Vale hasta el ', nodo('b', '', dia(j.vale_hasta)), j.solo_tomares ? ', en Tomares.' : ', en cualquiera de nuestros locales.'); if (j.origen === 'local') c.firstChild.textContent = 'Vale del ' + dia(j.vale_desde) + ' al '; }
     v.append(c, nodo('p', 'peq', 'Enseña el código antes de pagar. Solo en el local o al recoger.'));
     const a = nodo('a', 'boton', j.solo_tomares ? 'Ver la carta de Tomares' : 'Ver los locales'); a.href = j.solo_tomares ? '/tomares/carta/' : '/#locales';
-    sala.replaceChildren(t, nodo('p', '', 'Te lo mandamos a ' + j.email + '. Por si acaso, haz captura de esta pantalla.'), v, a); d.scrollTop = 0; t.focus({ preventScroll: true }); if (recien) confeti(innerWidth / 2, innerHeight * .4, 90);
+    sala.replaceChildren(t, nodo('p', '', 'Te lo mandamos a ' + j.email + '. Si no lo ves en unos minutos, mira en spam. Por si acaso, haz captura de esta pantalla.'), v, a); d.scrollTop = 0; t.focus({ preventScroll: true }); if (recien) confeti(innerWidth / 2, innerHeight * .4, 90);
   }
 
   /* ── Papelillos ── */
