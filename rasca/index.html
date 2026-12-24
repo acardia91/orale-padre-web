@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rasca una bola y llévate premio · Órale Padre</title>
+<meta name="description" content="Elige una bola del árbol, ráscala y llévate algo de Órale Padre. Gratis, hasta el 6 de enero.">
+<meta name="theme-color" content="#5E1A24">
+<link rel="canonical" href="https://www.oralepadre.com/rasca/">
+<meta property="og:title" content="Rasca una bola y llévate premio">
+<meta property="og:description" content="Tacos, margaritas, nachos, descuentos. Todas las bolas llevan algo.">
+<meta property="og:image" content="https://www.oralepadre.com/rasca/compartir.jpg">
+<meta property="og:url" content="https://www.oralepadre.com/rasca/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&display=swap">
+<style>
+:root{--noche:#5E1A24;--hondo:#43111A;--crema:#F5EEE6;--oro:#E0A458;--rojo:#D6303F;--verde:#4FA06B;--tinta:#241A1C;--tinta2:#574548}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--noche)}
+body{background:var(--noche);color:var(--crema);font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,.anton{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+a{color:inherit}:focus-visible{outline:3px solid var(--oro);outline-offset:4px;border-radius:6px}h2:focus{outline:0}
+.gui{height:48px;background:url(guirnalda.svg) center top/200px 48px repeat-x}
+.juego{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.zona{flex:1;display:grid;align-content:start;justify-items:center;width:min(100%,1080px);margin:auto;padding:12px 20px 8px;text-align:center}
+.logo{width:72px;height:auto;display:block;margin:0 auto 8px}
+h1{font-size:clamp(37px,11.2vw,50px)}h1 span{color:var(--oro);display:block}
+.zona p{max-width:34ch;margin:8px auto 0;text-wrap:balance}
+.quedan{font-weight:700;color:var(--oro)}
+.arbol{position:relative;width:min(100%,360px,calc((100svh - 330px)*.62));min-width:270px;margin:14px auto 0}
+.copa{display:block;width:100%;height:auto;overflow:visible}
+.piso{transform-box:fill-box;transform-origin:50% 100%;animation:piso 2.7s calc(var(--i)*-.5s) ease-in-out infinite alternate}
+@keyframes piso{from{transform:skewX(-1.3deg)}to{transform:skewX(1.3deg)}}
+.luz{animation:luz 1.6s calc(var(--k)*.53s) steps(1) infinite}@keyframes luz{0%{fill:#FFF3C4}34%{fill:var(--c)}}
+.bola{position:absolute;width:17.5%;min-width:52px;aspect-ratio:1/1.16;padding:0;translate:-50% -8%;transform-origin:50% 0;animation:pende 2.1s calc(var(--n)*-.43s) ease-in-out infinite alternate}
+.bola svg{display:block;width:100%;height:100%;overflow:visible;transition:scale .2s cubic-bezier(.2,1.6,.4,1)}.bola:hover svg,.bola:focus-visible svg{scale:1.13}
+@keyframes pende{from{rotate:-6deg}to{rotate:6deg}}
+.bola.ida{visibility:hidden}.arbol.quieto .bola{pointer-events:none}.arbol.quieto .bola svg{opacity:.45}
+.copo{position:absolute;top:-20px;left:var(--x);width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(0 0,100% 0,100% 72%,83% 100%,67% 72%,50% 100%,33% 72%,17% 100%,0 72%);opacity:.5;pointer-events:none;animation:nieva var(--t) var(--d) linear infinite}
+@keyframes nieva{to{transform:translate(var(--v),110vh) rotate(680deg)}}
+.pie{padding:4px 20px 16px;text-align:center;font-size:15px}.pie a{font-weight:700;text-underline-offset:3px;display:inline-block;padding:9px 6px}
+.boton{display:inline-block;background:var(--rojo);color:#fff;font-weight:800;font-size:18px;text-decoration:none;text-align:center;padding:15px 28px;border-radius:12px;box-shadow:0 5px 0 #8E1826;transition:translate .1s,box-shadow .1s}
+.boton:hover{background:#C52535}.boton:active{translate:0 4px;box-shadow:0 1px 0 #8E1826}.boton[disabled]{opacity:.65;cursor:progress}
+.claro{background:var(--crema);color:var(--tinta)}.claro .gui{background-image:url(guirnalda-clara.svg)}
+.premios{padding:34px 0 46px}.premios>div,.bases>div{width:min(100% - 40px,1000px);margin:auto}
+h2{font-size:clamp(31px,8vw,46px);color:#7C2430}
+.fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0 22px;padding:0;list-style:none}
+.fotos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.fotos b{display:block;margin-top:7px;line-height:1.25}
+.fotos span{font-size:15px;color:var(--tinta2)}
+.premios p{max-width:62ch}
+.bases{background:#EDE2D6;color:var(--tinta);padding:30px 0 50px;font-size:16px}.bases h2{font-size:28px;margin-bottom:12px}.bases h3{font-size:17px;margin:18px 0 4px}.bases p,.bases li{max-width:70ch}.bases ul{padding-left:20px}.bases .fin{margin-top:22px;font-size:15px;color:var(--tinta2)}
+dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:var(--hondo);color:var(--crema);overflow:hidden auto}
+dialog::backdrop{background:var(--hondo)}
+dialog[open]{animation:abre .3s}@keyframes abre{from{opacity:0}}
+.sala{min-height:100%;display:grid;align-content:center;justify-items:center;gap:6px;padding:64px 20px 34px;text-align:center;position:relative}
+.cerrar{position:absolute;top:12px;left:12px;font-weight:700;padding:12px;z-index:3}
+.sala h2{color:var(--crema);font-size:clamp(32px,9.4vw,50px);max-width:15ch}
+.gorda{position:relative;width:min(76vw,300px,42svh);aspect-ratio:1;margin:34px 0 14px;border-radius:50%;box-shadow:0 0 0 9px var(--oro),0 0 0 13px var(--hondo),0 0 0 16px var(--rojo)}
+.gorda::before{content:"";position:absolute;left:50%;top:-42px;width:46px;height:28px;translate:-50% 0;background:var(--oro);border-radius:7px 7px 0 0}
+.gorda::after{content:"";position:absolute;left:50%;top:-400px;height:360px;width:3px;translate:-50% 0;background:var(--crema)}
+.llega .gorda{animation:llega .75s cubic-bezier(.2,1.3,.4,1)}@keyframes llega{from{transform:translateY(-110vh) rotate(24deg)}}
+.dentro,.gorda canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.dentro{background:var(--crema);color:#7C2430;display:grid;place-content:center;visibility:hidden}.lista .dentro{visibility:visible}
+.dentro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dentro .faja{position:absolute;left:0;right:0;bottom:0;background:#7C2430;color:var(--crema);font-size:clamp(21px,6.4vw,28px);padding:9px 34px 26px}
+.dentro .num{font-size:clamp(74px,24vw,102px)}.dentro .sub{font-size:23px;color:var(--tinta)}
+.gorda canvas{z-index:1;cursor:grab;touch-action:none;transition:opacity .45s,scale .45s}.gorda canvas:active{cursor:grabbing}.abierta canvas{opacity:0;scale:1.12;pointer-events:none}
+.abierta .gorda{animation:salta .55s}@keyframes salta{40%{transform:scale(1.1) rotate(-4deg)}70%{transform:scale(.97) rotate(2deg)}}
+.enlace{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px}
+.sube{animation:sube .5s .12s both}@keyframes sube{from{opacity:0;transform:translateY(34px)}}
+form{width:min(100%,390px);text-align:left;display:grid;gap:12px;margin-top:12px}
+label{font-weight:700}input[type=email]{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:14px;border-radius:12px;border:2px solid var(--crema);background:#fff;color:var(--tinta)}
+.chk{display:grid;grid-template-columns:26px 1fr;gap:10px;font-weight:400;font-size:16px;line-height:1.4}.chk input{width:24px;height:24px;margin:0;accent-color:var(--rojo)}
+.mal{background:#fff;color:#A3172A;font-weight:700;border-radius:10px;padding:10px 12px;font-size:16px}
+.vale{width:min(100%,390px);background:var(--crema);color:var(--tinta);border-radius:16px 16px 0 0;padding:22px 20px 26px;margin:14px 0 26px;position:relative;text-align:center}
+.vale::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:13px;background:radial-gradient(circle at 13px 0,var(--crema) 12px,transparent 12.6px) 0 0/26px 13px repeat-x}
+.vale h3{font:400 30px/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:#7C2430;text-wrap:balance}.vale p{margin-top:8px}
+.codigo{display:block;font:400 38px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;border:3px dashed #7C2430;border-radius:12px;padding:12px 6px;margin:14px 0 4px;user-select:all}
+.vale b{white-space:nowrap}.vale .peq{font-size:15px;color:var(--tinta2)}
+#papel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.espera h2,.lista h2{order:1}.lista .enlace{order:2}.premio .gorda{width:min(44vw,172px,30svh);margin-top:20px;box-shadow:0 0 0 6px var(--oro),0 0 0 9px var(--hondo),0 0 0 11px var(--rojo)}.premio .gorda::before{top:-31px;width:32px;height:22px}.premio .gorda::after{top:-390px}.premio .faja{display:none}.premio .num{font-size:54px!important}.premio .sub{font-size:15px}.premio h2,.premio p,.premio form{order:0}
+.espera .gorda{animation:tiembla .5s infinite alternate}@keyframes tiembla{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(min-width:860px){
+ .zona{grid-template-columns:1fr 420px;align-items:center;align-content:center;justify-items:start;text-align:left;column-gap:50px}
+ .zona>*{grid-column:1}.logo{margin:0 0 14px;width:92px}.zona p{margin-inline:0;font-size:20px}h1{font-size:clamp(58px,6.6vw,84px)}
+ .arbol{grid-column:2;grid-row:1/span 6;width:min(400px,calc((100svh - 170px)*.62))}.fotos{grid-template-columns:repeat(4,1fr);gap:20px}.pie{font-size:16px}}
+@media(max-height:620px) and (max-width:859px){.logo{width:50px}h1{font-size:33px}.zona p{font-size:16px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.copo{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="juego" id="juego">
+ <div class="gui" aria-hidden="true"></div>
+ <div class="zona">
+  <a href="/" aria-label="Órale Padre, ir a la web"><img class="logo" src="logo.webp" width="464" height="656" alt=""></a>
+  <h1>Rasca una bola <span>y llévate premio</span></h1>
+  <p id="lema">Todas llevan algo dentro. Elige la tuya.</p>
+  <p class="quedan" id="quedan" role="status" hidden></p>
+  <p id="recupera" hidden><button class="boton" type="button"></button></p>
+  <div class="arbol" id="arbol"><svg class="copa" viewBox="0 -8 380 622" aria-hidden="true"><path fill="#2B0B10" d="M160 560h60v52h-60z"/><path fill="#E0A458" d="M176 586l3.6 6l-3.6 6l-3.6 -6z"/><path fill="#E0A458" d="M190 586l3.6 6l-3.6 6l-3.6 -6z"/><path fill="#E0A458" d="M204 586l3.6 6l-3.6 6l-3.6 -6z"/><g class="piso" style="--i:4"><path fill="#1F4A30" transform="translate(0 6)" d="M70.0 426h240L378.0 572a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0z"/><path fill="#3F8F5C" d="M70.0 426h240L378.0 572a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0a12.53 12.53 0 0 1 -25.07 0z"/><circle class="luz" cx="22.0" cy="562" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="46.0" cy="562" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="70.0" cy="562" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="94.0" cy="562" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="118.0" cy="562" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="142.0" cy="562" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="166.0" cy="562" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="190.0" cy="562" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="214.0" cy="562" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="238.0" cy="562" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="262.0" cy="562" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="286.0" cy="562" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="310.0" cy="562" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="334.0" cy="562" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="358.0" cy="562" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/></g><g class="piso" style="--i:3"><path fill="#1F4A30" transform="translate(0 6)" d="M95.0 326h190L363.0 466a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0z"/><path fill="#2F7449" d="M95.0 326h190L363.0 466a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0a13.31 13.31 0 0 1 -26.62 0z"/><circle class="luz" cx="37.7" cy="456" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="63.1" cy="456" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="88.5" cy="456" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="113.8" cy="456" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="139.2" cy="456" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="164.6" cy="456" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="190.0" cy="456" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="215.4" cy="456" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="240.8" cy="456" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="266.2" cy="456" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="291.5" cy="456" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="316.9" cy="456" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="342.3" cy="456" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/></g><g class="piso" style="--i:2"><path fill="#1F4A30" transform="translate(0 6)" d="M120.0 226h140L338.0 366a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0z"/><path fill="#3F8F5C" d="M120.0 226h140L338.0 366a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0a13.45 13.45 0 0 1 -26.91 0z"/><circle class="luz" cx="62.7" cy="356" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="88.2" cy="356" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="113.6" cy="356" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="139.1" cy="356" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="164.5" cy="356" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="190.0" cy="356" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="215.5" cy="356" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="240.9" cy="356" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="266.4" cy="356" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="291.8" cy="356" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="317.3" cy="356" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/></g><g class="piso" style="--i:1"><path fill="#1F4A30" transform="translate(0 6)" d="M145.0 128h90L306.0 266a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0z"/><path fill="#2F7449" d="M145.0 128h90L306.0 266a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0a12.89 12.89 0 0 1 -25.78 0z"/><circle class="luz" cx="94.0" cy="256" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="118.0" cy="256" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="142.0" cy="256" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="166.0" cy="256" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="190.0" cy="256" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="214.0" cy="256" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="238.0" cy="256" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="262.0" cy="256" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="286.0" cy="256" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/></g><g class="piso" style="--i:0"><path fill="#1F4A30" transform="translate(0 6)" d="M170.0 44h40L273.0 168a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0z"/><path fill="#3F8F5C" d="M170.0 44h40L273.0 168a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0a11.86 11.86 0 0 1 -23.71 0z"/><circle class="luz" cx="125.7" cy="158" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="147.1" cy="158" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="168.6" cy="158" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="190.0" cy="158" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/><circle class="luz" cx="211.4" cy="158" r="4.2" fill="#E0A458" style="--c:#E0A458;--k:1"/><circle class="luz" cx="232.9" cy="158" r="4.2" fill="#F5EEE6" style="--c:#F5EEE6;--k:2"/><circle class="luz" cx="254.3" cy="158" r="4.2" fill="#D6303F" style="--c:#D6303F;--k:0"/></g><path fill="#E0A458" d="M190.0 -4.0L199.2 17.3L222.3 19.5L204.9 34.8L210.0 57.5L190.0 45.6L170.0 57.5L175.1 34.8L157.7 19.5L180.8 17.3z"/><circle cx="198.0" cy="31.0" r="3.4" fill="#43111A"/><circle cx="194.0" cy="37.9" r="3.4" fill="#43111A"/><circle cx="186.0" cy="37.9" r="3.4" fill="#43111A"/><circle cx="182.0" cy="31.0" r="3.4" fill="#43111A"/><circle cx="186.0" cy="24.1" r="3.4" fill="#43111A"/><circle cx="194.0" cy="24.1" r="3.4" fill="#43111A"/><circle cx="190" cy="31" r="3.4" fill="#43111A"/></svg><button class="bola" type="button" aria-label="Bola 1" style="left:50%;top:19%;--n:0" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#D6303F"/><circle cx="67.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="33.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="50" cy="64" r="7.1" fill="#F5EEE6"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 2" style="left:37%;top:34.5%;--n:1" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#F5EEE6"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#E0A458"/><circle cx="67.0" cy="64.0" r="7.1" fill="#7C2430"/><circle cx="58.5" cy="78.7" r="7.1" fill="#7C2430"/><circle cx="41.5" cy="78.7" r="7.1" fill="#7C2430"/><circle cx="33.0" cy="64.0" r="7.1" fill="#7C2430"/><circle cx="41.5" cy="49.3" r="7.1" fill="#7C2430"/><circle cx="58.5" cy="49.3" r="7.1" fill="#7C2430"/><circle cx="50" cy="64" r="7.1" fill="#7C2430"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 3" style="left:64%;top:34.5%;--n:2" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#F5EEE6"/><path fill="#D6303F" d="M50.0 39.0L56.2 55.5L73.8 56.3L60.0 67.2L64.7 84.2L50.0 74.5L35.3 84.2L40.0 67.2L26.2 56.3L43.8 55.5z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 4" style="left:27%;top:50.5%;--n:3" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#D6303F"/><path fill="#F5EEE6" d="M50.0 39.0L56.2 55.5L73.8 56.3L60.0 67.2L64.7 84.2L50.0 74.5L35.3 84.2L40.0 67.2L26.2 56.3L43.8 55.5z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 5" style="left:50%;top:49%;--n:4" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#F5EEE6"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#E0A458"/><path fill="#7C2430" d="M28 50l8.4 14l-8.4 14l-8.4 -14z"/><path fill="#7C2430" d="M50 40l14.4 24l-14.4 24l-14.4 -24z"/><path fill="#7C2430" d="M72 50l8.4 14l-8.4 14l-8.4 -14z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 6" style="left:73%;top:50.5%;--n:5" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#F5EEE6"/><path fill="#D6303F" d="M28 50l8.4 14l-8.4 14l-8.4 -14z"/><path fill="#D6303F" d="M50 40l14.4 24l-14.4 24l-14.4 -24z"/><path fill="#D6303F" d="M72 50l8.4 14l-8.4 14l-8.4 -14z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 7" style="left:15.5%;top:69%;--n:6" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#D6303F"/><circle cx="67.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="33.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="50" cy="64" r="7.1" fill="#F5EEE6"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 8" style="left:38.5%;top:67%;--n:7" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#F5EEE6"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#E0A458"/><circle cx="67.0" cy="64.0" r="7.1" fill="#7C2430"/><circle cx="58.5" cy="78.7" r="7.1" fill="#7C2430"/><circle cx="41.5" cy="78.7" r="7.1" fill="#7C2430"/><circle cx="33.0" cy="64.0" r="7.1" fill="#7C2430"/><circle cx="41.5" cy="49.3" r="7.1" fill="#7C2430"/><circle cx="58.5" cy="49.3" r="7.1" fill="#7C2430"/><circle cx="50" cy="64" r="7.1" fill="#7C2430"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 9" style="left:62%;top:67%;--n:8" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#F5EEE6"/><path fill="#D6303F" d="M50.0 39.0L56.2 55.5L73.8 56.3L60.0 67.2L64.7 84.2L50.0 74.5L35.3 84.2L40.0 67.2L26.2 56.3L43.8 55.5z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 10" style="left:84.5%;top:69%;--n:9" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#D6303F"/><path fill="#F5EEE6" d="M50.0 39.0L56.2 55.5L73.8 56.3L60.0 67.2L64.7 84.2L50.0 74.5L35.3 84.2L40.0 67.2L26.2 56.3L43.8 55.5z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 11" style="left:27%;top:83%;--n:10" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#F5EEE6"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#E0A458"/><path fill="#7C2430" d="M28 50l8.4 14l-8.4 14l-8.4 -14z"/><path fill="#7C2430" d="M50 40l14.4 24l-14.4 24l-14.4 -24z"/><path fill="#7C2430" d="M72 50l8.4 14l-8.4 14l-8.4 -14z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 12" style="left:50%;top:82%;--n:11" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#F5EEE6"/><path fill="#D6303F" d="M28 50l8.4 14l-8.4 14l-8.4 -14z"/><path fill="#D6303F" d="M50 40l14.4 24l-14.4 24l-14.4 -24z"/><path fill="#D6303F" d="M72 50l8.4 14l-8.4 14l-8.4 -14z"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button><button class="bola" type="button" aria-label="Bola 13" style="left:73%;top:83%;--n:12" disabled><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 0v14" stroke="#F5EEE6" stroke-width="3"/><rect x="38" y="10" width="24" height="15" rx="4" fill="#E0A458"/><circle cx="50" cy="66" r="47" fill="#1F4A30" opacity=".5"/><circle cx="50" cy="64" r="46" fill="#D6303F"/><circle cx="67.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="78.7" r="7.1" fill="#F5EEE6"/><circle cx="33.0" cy="64.0" r="7.1" fill="#F5EEE6"/><circle cx="41.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="58.5" cy="49.3" r="7.1" fill="#F5EEE6"/><circle cx="50" cy="64" r="7.1" fill="#F5EEE6"/><path d="M20 50a34 34 0 0 1 16-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg></button></div>
+ </div>
+ <div class="pie">Gratis. Hasta el 6 de enero. <a href="#premios">Qué puede tocarte</a> <a href="#bases">Bases</a></div>
+</section>
+<section class="claro"><div class="gui" aria-hidden="true"></div><div class="premios" id="premios"><div>
+ <h2>Qué hay en las bolas</h2>
+ <ul class="fotos">
+  <li><img src="margaritas.webp" width="560" height="560" loading="lazy" alt="Copa de margarita con lima"><b>Dos margaritas</b><span>En Tomares</span></li>
+  <li><img src="tacos.webp" width="560" height="560" loading="lazy" alt="Tacos de cochinita con guacamole"><b>Tacos para dos</b><span>En Tomares</span></li>
+  <li><img src="nachos.webp" width="560" height="560" loading="lazy" alt="Nachos Guadalupe con guacamole, pico de gallo y crema"><b>Nachos Guadalupe</b><span>En cualquier local</span></li>
+  <li><img src="burrito.webp" width="560" height="560" loading="lazy" alt="Burrito partido por la mitad"><b>Burritos</b><span>En cualquier local</span></li>
+ </ul>
+ <p>También hay invitaciones a la inauguración de Tomares, packs de tacos, packs de salsas, postres de pistacho, descuentos del 10, el 15 y el 20 %, y dos cenas para dos bien escondidas.</p>
+</div></div></section>
+<section class="bases" id="bases"><div>
+ <h2>Bases y privacidad</h2>
+ <h3>Quién lo organiza</h3><p>La Baba Hasta El Suelo S.L. (Órale Padre), CIF B56488323, Calle Japón 10, 41020 Sevilla. Contacto: orale.padre.food@gmail.com. Instagram no patrocina, avala ni organiza este juego.</p>
+ <h3>Cómo se participa</h3><ul><li>Es gratis y no hay que comprar nada. Solo para mayores de 18 años.</li><li>Desde internet: dos jugadas por conexión y un premio por email. Con el QR que damos en los locales: una jugada por QR y un premio por email.</li><li>El premio sale al azar en el momento de jugar. Se puede jugar hasta el 6 de enero de 2027 o hasta agotar los premios.</li></ul>
+ <h3>Cómo se usa el premio</h3><ul><li>Solo vale para tomar en el local o al recoger en el local. No vale en pedidos a domicilio.</li><li>Los premios de Tomares, solo en el local de Tomares.</li><li>Los premios ganados con el QR de un local valen a partir del día siguiente.</li><li>Hay que enseñar el código antes de pagar. Un premio por persona y visita, hasta el 31 de enero de 2027. No se cambia por dinero ni se suma a otras ofertas.</li><li>Los premios tienen unidades limitadas. Si tienes alergias, dínoslo antes de pedir.</li></ul>
+ <h3>Tus datos</h3><p>Usamos tu email para mandarte el premio y comprobar que hay uno por persona. Si marcas la casilla, también para enviarte promociones, y puedes darte de baja cuando quieras. De la conexión guardamos solo una huella cifrada para contar las jugadas. Si no aceptas promociones, borramos tu email tres meses después de que caduquen los premios. Para ver, corregir o borrar tus datos, escríbenos a orale.padre.food@gmail.com. Más detalles en la <a href="/legal.html#privacidad">política de privacidad</a>.</p>
+ <p class="fin">Órale Padre. <a href="/">Volver a la web</a></p>
+</div></section>
+</main>
+
+<dialog id="d" aria-labelledby="t">
+ <button class="cerrar" type="button" id="cerrar">← Volver al árbol</button>
+ <div class="sala" id="sala"></div>
+ <canvas id="papel" hidden aria-hidden="true"></canvas>
+</dialog>
+<noscript><p style="padding:20px;text-align:center">Para jugar hace falta activar JavaScript en el navegador.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = LOCAL ? '' : 'https://pnpmigcbqgcggtkfkqeh.supabase.co', CLAVE = 'sb_publishable_O52yBoiZ7mtqR4Y1E6JsjQ_L8pK_mUZ';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const PASE = (new URLSearchParams(location.search).get('q') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) || null;
+  const lee = () => { try { return localStorage.getItem('op-rasca'); } catch (e) { return null; } }, guarda = t => { try { t ? localStorage.setItem('op-rasca', t) : localStorage.removeItem('op-rasca'); } catch (e) {} };
+  // Lo que se ve dentro de la bola: foto y faja, o número grande.
+  const DENTRO = { inauguracion: ['neon', 'Inauguración'], margaritas: ['margaritas', '2 margaritas'], 'tacos-dos': ['tacos', 'Tacos para 2'], 'pack-tacos': ['tacos2', 'Pack de tacos'], pistacho: ['pistacho', '2 pistachos'], 'tacos-2': ['tacos3', '2 tacos'],
+    'tacos-3': ['tacos', '3 tacos'], burrito: ['burrito', '1 burrito'], nachos: ['nachos', 'Nachos'], 'burritos-2': ['burrito', '2 burritos'], cena: ['neon', 'Cena para 2'], 'dto-10': ['', '10%', 'de descuento'], 'dto-15': ['', '15%', 'de descuento'], 'dto-20': ['', '20%', 'de descuento'], salsas: ['', 'Salsas', 'Un pack entero'] };
+  const GORDOS = ['cena', 'burritos-2', 'nachos', 'burrito', 'tacos-3', 'pack-tacos', 'margaritas'];
+  const NO = { sin_jugadas: 'Desde esta conexión ya se ha rascado dos veces. ¿Quieres otra? Pide tu QR al pagar en cualquiera de nuestros locales.', terminado: 'El juego ha terminado. Gracias por rascar. Nos vemos en el local.', cerrado: 'El juego todavía no está abierto. Vuelve en un rato.',
+    pase_usado: 'Este QR ya se ha usado: cada uno vale para una bola. Pide otro en tu próxima visita.', pase_malo: 'Este QR no es válido. Pide otro en el local.', sin_ip: 'No hemos podido comprobar tu conexión. Prueba con los datos del móvil.',
+    email_malo: 'Revisa el email: parece que falta algo.', email_usado: 'Ese email ya tiene su premio: busca nuestro correo (mira también en spam). Es uno por persona.', falta_edad: 'Marca la casilla de los 18 años y las bases para seguir.', agotado: 'Vaya, ese premio se ha agotado mientras tanto. Vuelve al árbol y prueba otra bola.', no_existe: 'No encontramos tu jugada. Vuelve al árbol y prueba otra vez.' };
+  const RED = 'No hay conexión con el árbol. Mira tu internet y prueba otra vez.';
+  const nodo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const dia = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  async function pide(fn, datos) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+    try { const r = await fetch(API + '/rest/v1/rpc/' + fn, { method: 'POST', signal: c.signal, body: JSON.stringify(datos || {}), headers: { 'Content-Type': 'application/json', apikey: CLAVE } }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); }
+  }
+  const d = $('#d'), sala = $('#sala'); let jugada = null, ocupado = false, quedan = 0;
+
+  function abre() { if (!d.open) { d.showModal(); history.pushState({ rasca: 1 }, ''); } d.scrollTop = 0; }
+  function cerrado() { $$('.bola.ida').forEach(b => b.classList.remove('ida')); estado(); }
+  $('#cerrar').onclick = () => { if (ocupado) return; if (history.state && history.state.rasca) history.back(); else { d.close(); cerrado(); } };
+  d.addEventListener('cancel', e => { e.preventDefault(); $('#cerrar').click(); });
+  addEventListener('popstate', () => { if (d.open) { d.close(); cerrado(); } });
+
+  /* ── Estado: qué puede hacer esta persona ── */
+  async function estado() {
+    const av = $('#quedan'), rec = $('#recupera'), ar = $('#arbol'); av.hidden = rec.hidden = true;
+    let e, mia = null;
+    try { const t = lee(); if (t) { mia = await pide('rasca_estado', { p_token: t }); if (!mia.token) { guarda(null); mia = null; } } e = await pide('rasca_estado', { p_pase: PASE }); }
+    catch (x) { av.textContent = RED; av.hidden = false; return; }
+    quedan = e.quedan || 0; const puede = e.estado === 'listo'; jugada = mia;
+    if (mia && mia.estado === 'pendiente') { rec.hidden = false; rec.firstChild.textContent = 'Recoger mi premio'; rec.firstChild.onclick = () => { abre(); premio(false); }; av.textContent = 'Tienes un premio rascado sin recoger.'; av.hidden = false; ar.classList.add('quieto'); bloquea(true); return; }
+    if (mia) { rec.hidden = false; rec.firstChild.textContent = 'Ver mi código'; rec.firstChild.onclick = () => { abre(); vale(); }; }
+    ar.classList.toggle('quieto', !puede); bloquea(!puede);
+    if (!puede) { av.textContent = NO[e.estado] || NO.cerrado; av.hidden = false; }
+    else if (mia && !PASE) { av.textContent = 'Queda una jugada. Que rasque quien tengas al lado, con su email.'; av.hidden = false; }
+  }
+  const bloquea = s => $$('.bola').forEach(b => { b.disabled = s; });
+
+  /* ── Elegir bola ── */
+  $('#arbol').addEventListener('click', async e => {
+    const b = e.target.closest('.bola'); if (!b || ocupado || b.disabled) return;
+    ocupado = true; b.classList.add('ida'); $('#cerrar').hidden = true;
+    sala.className = 'sala espera'; sala.replaceChildren(nodo('h2', '', 'Bajando tu bola…')); sala.firstChild.id = 't'; const g = gorda(); sala.append(g); abre(); pinta(g.querySelector('canvas'));
+    let r; try { [r] = await Promise.all([pide('rasca_jugar', { p_pase: PASE }), new Promise(k => setTimeout(k, quieto ? 0 : 650))]); } catch (x) { r = { ok: false, red: true }; }
+    ocupado = false; $('#cerrar').hidden = false;
+    if (!r.ok) { sala.className = 'sala'; sala.replaceChildren(nodo('h2', '', 'Esta bola no baja')); sala.firstChild.id = 't'; sala.append(nodo('p', '', r.red ? RED : NO[r.motivo] || RED)); return; }
+    jugada = r; guarda(r.token); rasca();
+  });
+
+  function gorda() { const g = nodo('div', 'gorda'), c = document.createElement('canvas'); c.width = c.height = 600; c.setAttribute('aria-hidden', 'true'); g.append(nodo('div', 'dentro'), c); return g; }
+  function rellena(g, p) {
+    const x = DENTRO[p.premio] || ['', p.nombre], c = g.querySelector('.dentro'); c.replaceChildren();
+    if (x[0]) { const i = document.createElement('img'); i.src = x[0] + '.webp'; i.alt = ''; c.append(i, nodo('div', 'faja anton', x[1])); }
+    else c.append(nodo('div', 'num anton', x[1]), nodo('div', 'sub anton', x[2] || '')); if (p.premio === 'salsas') c.querySelector('.num').style.fontSize = 'clamp(54px,17vw,76px)';
+  }
+  // Capa dorada con flores de papel picado
+  function pinta(c) {
+    const x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#E0A458'; x.fillRect(0, 0, 600, 600); x.fillStyle = '#CB8B3E';
+    for (let f = 0; f < 8; f++) for (let k = 0; k < 8; k++) { const cx = k * 86 + (f % 2) * 43, cy = f * 80 + 20; for (let j = 0; j < 6; j++) { x.beginPath(); x.arc(cx + 17 * Math.cos(j * Math.PI / 3), cy + 17 * Math.sin(j * Math.PI / 3), 7.5, 0, 7); x.fill(); } x.beginPath(); x.arc(cx, cy, 7, 0, 7); x.fill(); }
+    x.fillStyle = '#7C2430'; x.fillRect(0, 226, 600, 148); x.fillStyle = '#F5EEE6'; x.font = '400 104px Anton, Impact, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('RASCA', 300, 306);
+  }
+
+  /* ── Rascar ── */
+  function rasca() {
+    sala.className = 'sala lista'; const t = sala.querySelector('h2'); t.textContent = 'Rasca con el dedo'; const g = sala.querySelector('.gorda'), c = g.querySelector('canvas'), x = c.getContext('2d'); rellena(g, jugada);
+    const saltar = nodo('button', 'enlace', 'Abrirla sin rascar'); saltar.type = 'button'; sala.append(saltar);
+    const L = 20, visto = new Uint8Array(L * L); let ult = null, hecho = false, dentro = 0; for (let i = 0; i < L * L; i++) if (Math.hypot(i % L - 9.5, (i / L | 0) - 9.5) < 9.6) dentro++;
+    x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = 92;
+    const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 600 / r.height]; };
+    const marca = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20) + 1; for (let k = 0; k <= n; k++) { const px = (a[0] + (b[0] - a[0]) * k / n) / 30, py = (a[1] + (b[1] - a[1]) * k / n) / 30; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const cx = Math.floor(px) + i, cy = Math.floor(py) + j; if (cx >= 0 && cy >= 0 && cx < L && cy < L && Math.hypot(cx + .5 - px, cy + .5 - py) < 1.6 && Math.hypot(cx - 9.5, cy - 9.5) < 9.6) visto[cy * L + cx] = 1; } } };
+    const traza = e => { const p = pos(e), a = ult || p; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(p[0] + .1, p[1]); x.stroke(); marca(a, p); ult = p; if (Math.random() < .5) migas(e.clientX, e.clientY); if (visto.reduce((s, v) => s + v, 0) / dentro > .5) fin(); };
+    c.onpointerdown = e => { try { c.setPointerCapture(e.pointerId); } catch (x) {} ult = null; traza(e); }; c.onpointermove = e => { if (ult) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(k => { if (!hecho) traza(k); }); }; c.onpointerup = c.onpointercancel = () => { ult = null; };
+    function fin() { if (hecho) return; hecho = true; if (navigator.vibrate) try { navigator.vibrate([40, 60, 90]); } catch (e) {} sala.classList.add('abierta'); saltar.remove(); setTimeout(() => premio(true), quieto ? 0 : 900); const r = c.getBoundingClientRect(); confeti(r.left + r.width / 2, r.top + r.height / 2, GORDOS.includes(jugada.premio) ? 150 : 70); }
+    saltar.onclick = fin;
+  }
+
+  /* ── Premio y email ── */
+  function premio(recien) {
+    let g = recien && sala.querySelector('.gorda'); sala.className = 'sala lista abierta premio'; if (!g) { g = gorda(); rellena(g, jugada); }
+    const t = nodo('h2', 'sube', '¡' + jugada.nombre + '!'); t.id = 't'; t.tabIndex = -1; const f = nodo('form', 'sube'); f.noValidate = true;
+    f.innerHTML = '<label>Tu email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="nombre@gmail.com" required></label><label class="chk"><input type="checkbox" name="mayor"><span>Tengo 18 años o más y acepto las <a href="#bases" data-bases>bases y la privacidad</a>.</span></label><label class="chk"><input type="checkbox" name="promos"><span>Quiero enterarme de las promos de Órale Padre (opcional).</span></label><p class="mal" role="alert" hidden></p><button class="boton">Mandarme el premio</button>';
+    sala.replaceChildren(g, t, nodo('p', 'sube', jugada.detalle + ' Dinos dónde te mandamos el código.'), f); d.scrollTop = 0; t.focus({ preventScroll: true });
+    f.querySelector('[data-bases]').onclick = e => { e.preventDefault(); $('#cerrar').click(); setTimeout(() => $('#bases').scrollIntoView(), 350); };
+    const mal = f.querySelector('.mal'), bot = f.querySelector('.boton'), error = m => { mal.textContent = m; mal.hidden = false; bot.disabled = false; bot.textContent = 'Mandarme el premio'; };
+    f.onsubmit = async e => {
+      e.preventDefault(); if (bot.disabled) return; mal.hidden = true; const em = f.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) { error(NO.email_malo); f.email.focus(); return; } if (!f.mayor.checked) { error(NO.falta_edad); f.mayor.focus(); return; }
+      bot.disabled = true; bot.textContent = 'Mandando…'; let r; try { r = await pide('rasca_reclamar', { p_token: jugada.token, p_email: em, p_mayor: true, p_marketing: f.promos.checked }); } catch (x) { return error(RED); }
+      if (!r.ok) { if (['agotado', 'no_existe'].includes(r.motivo)) guarda(null); return error(NO[r.motivo] || RED); }
+      jugada = r; vale(true);
+    };
+  }
+
+  function vale(recien) {
+    const j = jugada, v = nodo('div', 'vale sube'); sala.className = 'sala'; const t = nodo('h2', '', recien ? 'Es tuyo' : 'Tu premio'); t.id = 't'; t.tabIndex = -1;
+    v.append(nodo('h3', '', j.nombre), nodo('p', '', j.detalle), nodo('span', 'codigo', j.codigo)); const c = nodo('p', ''); 
+    if (j.premio === 'inauguracion') c.append('Guarda el código: es tu entrada.');
+    else { c.append(j.origen === 'local' ? 'Vale desde mañana y hasta el ' : 'Vale hasta el ', nodo('b', '', dia(j.vale_hasta)), j.solo_tomares ? ', en Tomares.' : ', en cualquiera de nuestros locales.'); if (j.origen === 'local') c.firstChild.textContent = 'Vale del ' + dia(j.vale_desde) + ' al '; }
+    v.append(c, nodo('p', 'peq', 'Enseña el código antes de pagar. Solo en el local o al recoger.'));
+    const a = nodo('a', 'boton', j.solo_tomares ? 'Ver la carta de Tomares' : 'Ver los locales'); a.href = j.solo_tomares ? '/tomares/carta/' : '/#locales';
+    sala.replaceChildren(t, nodo('p', '', 'Te lo mandamos a ' + j.email + '. Por si acaso, haz captura de esta pantalla.'), v, a); d.scrollTop = 0; t.focus({ preventScroll: true }); if (recien) confeti(innerWidth / 2, innerHeight * .4, 90);
+  }
+
+  /* ── Papelillos ── */
+  const cv = $('#papel'), cx = cv.getContext('2d'); let ps = [], vivo = false; const COL = ['#D6303F', '#E0A458', '#4FA06B', '#F5EEE6'];
+  function anima() { if (vivo || quieto) return; vivo = true; const k = Math.min(devicePixelRatio || 1, 2); cv.hidden = false; cv.width = innerWidth * k; cv.height = innerHeight * k; let ant = performance.now();
+    (function f(t) { const s = Math.min(.04, Math.max(0, (t - ant) / 1000)); ant = t; cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight); ps = ps.filter(p => (p.v -= s) > 0 && p.y < innerHeight + 30);
+      for (const p of ps) { p.vy += 640 * s; p.vx *= .985; p.x += p.vx * s; p.y += p.vy * s; p.a += p.g * s; cx.save(); cx.globalAlpha = Math.min(1, p.v * 2); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * p.f); cx.restore(); }
+      if (ps.length) requestAnimationFrame(f); else { vivo = false; cv.hidden = true; } })(ant); }
+  function confeti(x, y, n) { if (quieto) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 150 + Math.random() * 520; ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 320, a, g: Math.random() * 12 - 6, s: 8 + Math.random() * 10, f: .5 + Math.random() * .5, c: COL[i % 4], v: 1.6 + Math.random() * 1.4 }); } anima(); }
+  function migas(x, y) { if (quieto) return; for (let i = 0; i < 2; i++) ps.push({ x, y, vx: Math.random() * 160 - 80, vy: -60 - Math.random() * 120, a: 1, g: 6, s: 4 + Math.random() * 5, f: 1, c: i ? '#E0A458' : '#CB8B3E', v: .7 }); anima(); }
+  if (!quieto) for (let i = 0; i < 14; i++) { const c = nodo('span', 'copo'); c.setAttribute('aria-hidden', 'true'); c.style.cssText = `--s:${8 + i % 4 * 3}px;--x:${(i * 61) % 100}%;--c:${COL[i % 4]};--t:${11 + i % 5 * 2}s;--d:${-i * 1.7}s;--v:${(i % 2 ? 1 : -1) * (20 + i * 3)}px`; $('#juego').prepend(c); }
+  if (PASE) { $('#lema').textContent = 'Gracias por venir. Esta bola es para tu próxima visita.'; }
+  if (document.fonts && document.fonts.load) document.fonts.load('104px Anton');
+  estado();
+})();
+</script>
+</body>
+</html>
