@@ -4,7 +4,9 @@
    lo que se vende en el local (no lo que es "sólo para recoger"). */
 (function () {
   'use strict';
-  const { api, euros, partesMadrid, indexar } = window.OP;
+  const { api, partesMadrid, indexar } = window.OP;
+  // Precios sin el símbolo €: sólo el número (el pie dice que son euros con IVA).
+  const num = c => (c / 100).toFixed(2).replace('.', ',');
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
@@ -23,12 +25,12 @@
   const ALERG_EN = { Gluten: 'Gluten', 'Crustáceos': 'Crustaceans', Moluscos: 'Molluscs', Pescado: 'Fish', Huevos: 'Eggs', Altramuces: 'Lupin', Mostaza: 'Mustard', Cacahuetes: 'Peanuts', 'Frutos de cáscara': 'Tree nuts', Soja: 'Soy', 'Sésamo': 'Sesame', Apio: 'Celery', Leche: 'Milk', Sulfitos: 'Sulphites' };
   const T = {
     es: { cartaDe: 'Carta de', titulo: 'Carta', espec: 'La especialidad de', solo: 'Sólo', hoySi: 'Hoy sí: sólo', los: 'los', y: ' y ', agotado: 'Agotado',
-          alerg: 'Alérgenos', pie: 'Precios con IVA incluido. Pregunta al equipo por los alérgenos si tienes cualquier duda.', pedir: 'Pedir para recoger',
+          alerg: 'Alérgenos', pie: 'Precios en euros, IVA incluido. Pregunta al equipo por los alérgenos si tienes cualquier duda.', pedir: 'Pedir para recoger',
           valora: '¿Qué tal? Valóranos', vacia: 'La carta está vacía ahora mismo.', error: 'No hemos podido cargar la carta. Prueba otra vez en un momento.',
           cargando: 'Cargando la carta…', nuestra: 'Nuestra', carta: 'carta', elige: 'Elige tu local.', sinCarta: 'Ahora mismo no podemos cargar la carta.',
           web: 'Ver la web', otro: 'EN', otroLabel: 'See the menu in English' },
     en: { cartaDe: 'Menu of', titulo: 'Menu', espec: 'The house speciality at', solo: 'Only on', hoySi: 'Today, yes: only on', los: '', y: ' and ', agotado: 'Sold out',
-          alerg: 'Allergens', pie: 'Prices include VAT. Please ask our team about allergens if you have any questions.', pedir: 'Order for pickup',
+          alerg: 'Allergens', pie: 'Prices in euros, VAT included. Please ask our team about allergens if you have any questions.', pedir: 'Order for pickup',
           valora: 'How was it? Rate us', vacia: 'The menu is empty right now.', error: "We couldn't load the menu. Please try again in a moment.",
           cargando: 'Loading the menu…', nuestra: 'Our', carta: 'menu', elige: 'Choose your restaurant.', sinCarta: "We can't load the menu right now.",
           web: 'Go to the website', otro: 'ES', otroLabel: 'Ver la carta en español' }
@@ -111,18 +113,18 @@
     return `<div class="dest-prod" ${ag ? 'style="opacity:.55"' : ''}>
       ${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(tr(p.nombre))}" loading="lazy" data-zoom>` : '<div class="dest-sin"></div>'}
       <div class="dest-txt"><h3>${esc(tr(p.nombre))}</h3>${p.desc ? `<p>${esc(tr(p.desc))}</p>` : ''}
-        <div class="precio">${euros(Number.isInteger(p.precio_local) ? p.precio_local : p.precio)}${ag ? `<span class="etq">${t('agotado')}</span>` : ''}</div></div>
+        <div class="precio">${num(Number.isInteger(p.precio_local) ? p.precio_local : p.precio)}${ag ? `<span class="etq">${t('agotado')}</span>` : ''}</div></div>
     </div>`;
   }
   function tarjeta(p, idx, ag) {
     const extras = p.grupos.map(g => idx.grupos.get(g)).filter(Boolean).filter(g => g.opciones && g.opciones.length)
-      .map(g => `${esc(tr(g.nombre))}: ${g.opciones.slice(0, 6).map(o => esc(tr(o.nombre)) + (o.precio ? ' (+' + euros(o.precio) + ')' : '')).join(', ')}${g.opciones.length > 6 ? '…' : ''}`);
+      .map(g => `${esc(tr(g.nombre))}: ${g.opciones.slice(0, 6).map(o => esc(tr(o.nombre)) + (o.precio ? ' (+' + num(o.precio) + ')' : '')).join(', ')}${g.opciones.length > 6 ? '…' : ''}`);
     return `<div class="prod" ${ag ? 'style="opacity:.55"' : ''}>
       <div>
         <h3>${esc(tr(p.nombre))}</h3>
         ${p.desc ? `<p>${esc(tr(p.desc))}</p>` : ''}
         ${extras.length ? `<p class="extras">${extras.join('<br>')}</p>` : ''}
-        <div class="precio">${euros(Number.isInteger(p.precio_local) ? p.precio_local : p.precio)}${ag ? `<span class="etq">${t('agotado')}</span>` : ''}</div>
+        <div class="precio">${num(Number.isInteger(p.precio_local) ? p.precio_local : p.precio)}${ag ? `<span class="etq">${t('agotado')}</span>` : ''}</div>
         ${p.alergenos && p.alergenos.length ? `<small class="alerg">${t('alerg')}: ${esc(p.alergenos.map(alergNombre).join(', '))}</small>` : ''}
       </div>
       <div class="prod-foto ${p.foto ? '' : 'vacia'}">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(tr(p.nombre))}" loading="lazy" width="104" height="104" data-zoom>` : ''}</div>
