@@ -11,6 +11,8 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const euro = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+  // En la carta, precios sin el símbolo €: sólo el número (el pie dice que son euros con IVA). En el pedido y la cuenta sí va.
+  const num = c => (c / 100).toFixed(2).replace('.', ',');
   const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (_) { return null; } };
   const ss = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch (_) { return null; } };
 
@@ -46,7 +48,7 @@
       oblig: 'Obligatorio', opcional: 'Opcional', hasta: n => `Hasta ${n}`, elige: (a, b) => `Elige ${a}${b > a ? ' a ' + b : ''}`,
       alergTit: '¿Qué no puedes comer?', alergTxt: 'Marca tus alérgenos y atenuamos los platos que los llevan. Lo que aún no tiene alérgenos cerrados sale con «Pregunta al equipo».',
       alergListo: 'Listo', alergBorrar: 'Quitar todos', resena: 'Reseña', insta: 'Instagram', web: 'Web',
-      resenaTxt: 'Déjanos una reseña', alergiasCorto: 'Alergias', precios: 'Precios con IVA incluido.',
+      resenaTxt: 'Déjanos una reseña', alergiasCorto: 'Alergias', precios: 'Precios en euros, IVA incluido.',
       lang: 'Change language to English', langBtn: 'EN', html: 'es', anadido: n => `Añadido: ${n}`, heat: 'Picante'
     },
     en: {
@@ -75,7 +77,7 @@
       oblig: 'Required', opcional: 'Optional', hasta: n => `Up to ${n}`, elige: (a, b) => `Choose ${a}${b > a ? ' to ' + b : ''}`,
       alergTit: "What can't you eat?", alergTxt: "Tick your allergens and we'll fade the dishes that contain them. Dishes whose allergens aren't confirmed yet show “Ask the team”.",
       alergListo: 'Done', alergBorrar: 'Clear all', resena: 'Review', insta: 'Instagram', web: 'Web',
-      resenaTxt: 'Leave us a review', alergiasCorto: 'Allergies', precios: 'Prices include VAT.',
+      resenaTxt: 'Leave us a review', alergiasCorto: 'Allergies', precios: 'Prices in euros, VAT included.',
       lang: 'Cambiar idioma a español', langBtn: 'ES', html: 'en', anadido: n => `Added: ${n}`, heat: 'Heat'
     }
   };
@@ -121,7 +123,7 @@
   const t = k => T[LANG][k];
   const nom = p => (LANG === 'en' && (p.nombre_en || dic(p.corto || p.nombre))) || p.corto || p.nombre;
   const desc = p => (LANG === 'en' && (p.desc_en || dic(p.desc))) || p.desc || '';
-  const catTxt = (c, k) => (LANG === 'en' && (c[k + '_en'] || dic(c[k]))) || c[k];
+  const catTxt = (c, k) => String((LANG === 'en' && (c[k + '_en'] || dic(c[k]))) || c[k] || '').replace(/(\d)\s*€|€\s*(?=\d)/g, '$1');
   const alergNombre = a => LANG === 'en' ? (ALERG_EN[a] || a) : a;
   const agotado = p => p.agotado || agotados.has(p.id);
   const enLocal = !!MESA;
@@ -194,18 +196,18 @@
   function fila(p) {
     const pedir = puedePedir();
     const opc = p.grupos.map(g => idx.grupos.get(g)).filter(g => g && g.min === 0 && g.max === 1 && g.opciones.length <= 3 && !/costra/i.test(g.nombre))
-      .flatMap(g => g.opciones.map(o => `${en(o.nombre)} ${euro(precio(p) + o.precio)}`)).join(' · ');
+      .flatMap(g => g.opciones.map(o => `${en(o.nombre)} ${num(precio(p) + o.precio)}`)).join(' · ');
     const n = cuantos(p.id);
     const foto = p.foto ? `<span class="mini"><img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" width="84" height="84" onerror="this.parentNode.remove()"></span>` : '';
     return `<li class="prod${agotado(p) ? ' agotado' : ''}${foto ? ' con-foto' : ''}" data-uid="${p.id}"><button class="prod-boton" type="button" data-ficha="${p.id}"><span class="txt">
-      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span><span class="puntos"></span><span class="precio">${euro(precio(p))}</span></span>
+      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span><span class="puntos"></span><span class="precio">${num(precio(p))}</span></span>
       ${desc(p) ? `<span class="prod-desc">${esc(desc(p))}${opc ? `<br>${esc(opc)}` : ''}</span>` : ''}${meta(p)}</span>${foto}</button>
       ${pedir ? `<button class="mas" type="button" data-rapido="${p.id}" aria-label="${esc(t('poner')(nom(p)))}"${agotado(p) ? ' disabled' : ''}>${n ? `<b>${n}</b>` : '+'}</button>` : ''}</li>`;
   }
   function filaTaco(p, conPrecio) {
     const r = estadoTaco(p.id), pedir = puedePedir();
     return `<li class="prod taco${agotado(p) ? ' agotado' : ''}" data-uid="${p.id}"><button class="prod-boton" type="button" data-ficha="${p.id}">
-      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span>${conPrecio ? `<span class="puntos"></span><span class="precio">${euro(precio(p))}</span>` : ''}</span>
+      <span class="prod-top"><span class="prod-nombre">${estrella(p)}${esc(nom(p))}${chiles(p)}</span>${conPrecio ? `<span class="puntos"></span><span class="precio">${num(precio(p))}</span>` : ''}</span>
       ${desc(p) ? `<span class="prod-desc">${esc(desc(p))}</span>` : ''}${meta(p)}</button>
       ${pedir ? contador(p, r) + interruptor(p, r) : ''}</li>`;
   }
@@ -228,10 +230,10 @@
       const tramos = [...new Set(ps.map(p => p.tramo || ''))];
       h += tramos.map(tr => {
         const del = ps.filter(p => (p.tramo || '') === tr), precios = [...new Set(del.map(precio))], uno = precios.length === 1;
-        return `<div class="grupo"><div class="grupo-cab"><h3>${esc(tr)}</h3>${uno ? `<span class="precio">${euro(precios[0])} <span class="sr">${esc(t('porUnidad'))}</span></span>` : ''}</div>
+        return `<div class="grupo"><div class="grupo-cab"><h3>${esc(tr)}</h3>${uno ? `<span class="precio">${num(precios[0])} <span class="sr">${esc(t('porUnidad'))}</span></span>` : ''}</div>
           <ul class="lista">${del.map(p => filaTaco(p, !uno)).join('')}</ul></div>`;
       }).join('');
-      if (COSTRA) h += `<p class="extras-pie">${esc(t('costra'))} <b>+${euro(COSTRA.precio)}</b> ${esc(t('porUnidad'))}</p>`;
+      if (COSTRA) h += `<p class="extras-pie">${esc(t('costra'))} <b>+${num(COSTRA.precio)}</b> ${esc(t('porUnidad'))}</p>`;
     } else if (c.clave === 'salsas') h += `<ul class="lista">${ps.map(filaSalsa).join('')}</ul>`;
     else h += `<ul class="lista">${ps.map(fila).join('')}</ul>`;
     if (c.pie) h += `<p class="nota" style="margin-top:12px">${esc(catTxt(c, 'pie'))}</p>`;
@@ -403,7 +405,7 @@
       cuerpo = grupos.map(g => {
         const uno = g.max === 1, regla = g.min >= 1 ? (uno ? t('oblig') : t('elige')(g.min, g.max)) : (uno ? t('opcional') : t('hasta')(g.max));
         return `<fieldset class="grupo-opc" data-grupo="${g.id}"><legend><span>${esc(en(g.nombre))}</span><small>${esc(regla)}</small></legend>
-          ${g.opciones.map(o => `<label class="radio"><input type="${uno ? 'radio' : 'checkbox'}" name="g-${g.id}" value="${o.id}"${pedir ? '' : ' disabled'}> <span>${esc(en(o.nombre))}</span>${o.precio ? `<b>+${euro(o.precio)}</b>` : ''}</label>`).join('')}</fieldset>`;
+          ${g.opciones.map(o => `<label class="radio"><input type="${uno ? 'radio' : 'checkbox'}" name="g-${g.id}" value="${o.id}"${pedir ? '' : ' disabled'}> <span>${esc(en(o.nombre))}</span>${o.precio ? `<b>+${num(o.precio)}</b>` : ''}</label>`).join('')}</fieldset>`;
       }).join('');
       if (pedir) cuerpo += `<label class="campo"><span>${esc(t('nota'))}</span><input id="fi-nota" maxlength="80" placeholder="${esc(t('notaPh'))}"></label>
         <div class="fila-add"><div class="contador"><button type="button" data-fmenos aria-label="−">−</button><output id="fi-cant">1</output><button type="button" data-fmas aria-label="+">+</button></div>
@@ -411,7 +413,7 @@
     }
     dlg.innerHTML = `<div class="ficha-in">${p.foto ? `<div class="foto"><img src="${esc(p.foto)}" alt="${esc(nom(p))}" loading="lazy" decoding="async"></div>` : ''}
       <button class="cerrar" type="button" data-cerrar aria-label="${esc(t('cerrar'))}">×</button>
-      <h2 id="ficha-nombre">${estrella(p)}${esc(nom(p))}</h2><div class="precio">${euro(precio(p))}${esTaco(p) ? ` <small style="font-weight:400">${esc(t('porUnidad'))}</small>` : ''}</div>
+      <h2 id="ficha-nombre">${estrella(p)}${esc(nom(p))}</h2><div class="precio">${num(precio(p))}${esTaco(p) ? ` <small style="font-weight:400">${esc(t('porUnidad'))}</small>` : ''}</div>
       ${desc(p) ? `<p>${esc(desc(p))}</p>` : ''}${tags.length ? `<p class="prod-meta" style="font-size:14px">${tags.join(' · ')}</p>` : ''}
       <h3>${esc(t('tAlerg'))}</h3>${alerg}${cuerpo}
       <button class="boton sec-b" type="button" data-cerrar>${esc(t('seguir'))}</button></div>`;
